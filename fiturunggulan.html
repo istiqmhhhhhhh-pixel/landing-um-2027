@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-54Q86TNT');</script>
+<!-- End Google Tag Manager -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#edf4fb">
+<meta name="description" content="Kenali detail fitur unggulan App Bertumbuh: jadwal dan absen sholat, Daily Activity Usaha Melangit, serta Challenge Tracker Amalan.">
+<title>Fitur Unggulan — App Bertumbuh</title>
+<style>
+:root{
+  --navy:#123b68;--ink:#142e4d;--muted:#6f8298;--paper:#f5f8fc;
+  --line:#dce7f1;--serif:Georgia,"Times New Roman",serif;
+  --sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans)}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1080px,calc(100% - 40px));margin:auto}
+.nav{height:78px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.04em;color:var(--navy)}
+.brand-mark{width:38px;height:38px;border-radius:10px;display:block;object-fit:cover;box-shadow:0 8px 20px #173f6926}
+.back{color:#49627c;font-size:14px;font-weight:700}
+.hero{padding:78px 0 84px;background:radial-gradient(ellipse at 50% 0%,#dceaf8,#f5f8fc 70%);text-align:center}
+.kicker{color:#66819c;font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+.hero h1{font:400 clamp(42px,7vw,68px)/1.05 var(--serif);letter-spacing:-.04em;color:#153657;margin:17px 0}
+.hero p{max-width:740px;margin:0 auto;color:var(--muted);font-size:16px;line-height:1.8}
+.feature{padding:76px 0;border-top:1px solid var(--line);scroll-margin-top:20px}
+.feature-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.82fr);gap:44px;align-items:center}
+.feature-copy{min-width:0}
+.feature:nth-of-type(even) .feature-copy{order:2}
+.feature:nth-of-type(even) .feature-visual{order:1}
+.number{color:#66819c;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.feature h2{font:400 clamp(32px,4vw,44px)/1.13 var(--serif);letter-spacing:-.035em;color:#153657;margin:12px 0}
+.feature h3{font-size:17px;font-weight:400;line-height:1.5;color:#315b80;margin:0 0 14px}
+.feature-copy>p{color:var(--muted);font-size:15px;line-height:1.75}
+.detail-slider{grid-column:2;grid-row:1 / span 2;min-width:0;align-self:start;margin:0}
+.detail-frame{position:relative;overflow:hidden;border:1px solid #dfe9f3;border-radius:28px;background:#fff;box-shadow:0 16px 38px #173b6012}
+.detail-track{display:flex;width:100%;min-width:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.detail-track::-webkit-scrollbar{display:none}
+.detail-slide{flex:0 0 100%;min-width:0;margin:0;scroll-snap-align:start}
+.detail-photo-stage{height:470px;display:flex;align-items:center;justify-content:center;padding:18px;background:linear-gradient(145deg,#edf4fb,#f8fafc)}
+.detail-phone{position:relative;flex:0 1 auto;height:min(440px,100%);aspect-ratio:225/440;max-width:100%;overflow:hidden;border:8px solid #172b40;border-radius:38px;background:#fff;box-shadow:0 28px 55px #173b602d,0 0 0 1px #ffffffa8}
+.detail-phone img{display:block;width:100%;height:100%;object-fit:cover;object-position:center bottom}
+.detail-slide figcaption{min-height:118px;padding:17px 22px 22px;text-align:center}
+.detail-slide figcaption h4{margin:0 0 8px;color:#21476d;font-size:18px;line-height:1.35}
+.detail-slide figcaption p{margin:0;color:#607890;font-size:13px;line-height:1.65}
+.detail-controls{display:flex;align-items:center;justify-content:center;gap:15px;margin-top:16px}
+.detail-arrow{width:40px;height:40px;border:1px solid #cbdbea;border-radius:50%;background:white;color:#173e67;font-size:21px;cursor:pointer}
+.detail-arrow:hover{background:#e8f1fa}
+.detail-arrow:disabled{opacity:.45;cursor:default}
+.detail-dots{display:flex;align-items:center;gap:8px}
+.detail-dot{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:#b8cbdc;cursor:pointer}
+.detail-dot[aria-current="true"]{width:22px;border-radius:8px;background:#245d91}
+.closing{padding:72px 20px;background:linear-gradient(145deg,#12385f,#245b8c);text-align:center;color:white}
+.closing h2{font:400 clamp(30px,5vw,44px)/1.15 var(--serif);margin:0 auto 15px}
+.closing p{max-width:680px;margin:0 auto;color:#d3e2f1;line-height:1.8}
+.button{display:inline-flex;margin-top:24px;padding:13px 20px;border-radius:99px;background:white;color:var(--navy);font-weight:700;font-size:14px}
+@media(max-width:760px){
+  .nav{height:68px}
+  .brand-mark{width:32px;height:32px}
+  .hero{padding:50px 0 56px}
+  .hero p{font-size:15px;line-height:1.7}
+  .feature{padding:44px 0}
+  .feature-grid{grid-template-columns:1fr;gap:22px}
+  .feature:nth-of-type(even) .feature-copy,.feature:nth-of-type(even) .detail-slider{order:initial}
+  .feature-copy{text-align:center}
+  .feature h2{font-size:clamp(30px,7vw,38px)}
+  .feature-copy>p{font-size:14px;line-height:1.7}
+  .detail-slider{grid-column:1;grid-row:auto}
+  .detail-photo-stage{height:390px;padding:12px}
+  .detail-phone{height:min(360px,100%);border-width:7px;border-radius:32px}
+  .detail-slide figcaption{min-height:104px;padding:14px 18px 18px}
+  .detail-slide figcaption h4{font-size:17px}
+  .detail-slide figcaption p{font-size:13px}
+  .detail-controls{margin-top:12px}
+}
+@media(max-width:420px){
+  .wrap{width:calc(100% - 32px)}
+  .brand{gap:8px;font-size:16px}
+  .brand-mark{width:28px;height:28px}
+  .back{font-size:13px}
+  .detail-frame{border-radius:22px}
+  .detail-photo-stage{height:360px}
+  .detail-phone{height:330px}
+  .detail-slide figcaption{padding-inline:14px}
+}
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-54Q86TNT"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<header class="wrap nav">
+  <a class="brand" href="appbertumbuh.html"><img class="brand-mark" src="assets/brand/logo-192.png" alt="Logo Bertumbuh"><span>App Bertumbuh</span></a>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="kicker">Fitur Unggulan</span>
+      <h1>Temani Ibadah & Kebiasaan Baik</h1>
+      <p>Jelajahi cara fitur unggulan Bertumbuh membantu menyusun aktivitas, mencatat ibadah, dan menjaga semangat bertumbuh setiap hari.</p>
+    </div>
+  </section>
+
+  <section class="feature" id="sholat">
+    <div class="wrap feature-grid">
+      <div class="feature-copy">
+        <span class="number">01. Jadwal & Absen</span>
+        <h2>Sholat 5 Waktu, Sunnah & Rawatib</h2>
+        <h3>Jadwal, pencatatan, dan progres ibadah dalam satu fitur.</h3>
+      </div>
+      <div class="detail-slider" data-detail-slider aria-label="Galeri Jadwal dan Absen Sholat">
+        <div class="detail-frame"><div class="detail-track">
+          <figure class="detail-slide"><div class="detail-photo-stage"><div class="detail-phone"><img src="assets/appbertumbuh/myibadah/kamera-sholat.png" alt="Tampilan kamera untuk foto bukti absen sholat"></div></div><figcaption><h4>Absen Langsung atau dengan Foto</h4><p>Pilih cara mencatat sholat yang paling sesuai: absen langsung atau sertakan foto.</p></figcaption></figure>
+          <figure class="detail-slide"><div class="detail-photo-stage"><div class="detail-phone"><img src="assets/appbertumbuh/myibadah/sholat-5-waktu.jpg" alt="Contoh jadwal sholat otomatis"></div></div><figcaption><h4>Jadwal Sholat Otomatis</h4><p>Lihat jadwal sholat yang menyesuaikan lokasi dan ubah lokasi sesuai kebutuhan.</p></figcaption></figure>
+          <figure class="detail-slide"><div class="detail-photo-stage"><div class="detail-phone"><img src="assets/appbertumbuh/myibadah/sunnah.png" alt="Jadwal dan absen sholat sunnah"></div></div><figcaption><h4>Jadwal & Absen Sholat Sunnah</h4><p>Pantau jadwal sholat sunnah dan catat pelaksanaannya.</p></figcaption></figure>
+          <figure class="detail-slide"><div class="detail-photo-stage"><div class="detail-phone"><img src="assets/appbertumbuh/myibadah/rawatib.png" alt="Jadwal dan absen sholat sunnah rawatib"></div></div><figcaption><h4>Jadwal & Absen Sholat Rawatib</h4><p>Catat sholat rawatib dan ikuti progresnya dalam rangkaian ibadah harian.</p></figcaption></figure>
+          <figure class="detail-slide"><div class="detail-photo-stage"><div class="detail-phone"><img src="assets/appbertumbuh/myibadah/rekapsholat.png" alt="Rekap progres absen sholat bulanan"></div></div><figcaption><h4>Rekap Progres Sholat</h4><p>Lihat ringkasan progres absen sholat untuk memantau ibadahmu.</p></figcaption></figure>
+          <figure class="detail-slide"><div class="detail-photo-stage"><div class="detail-phone"><img src="assets/appbertumbuh/myibadah/pdfsholat.png" alt="Laporan PDF progres absen sholat"></div></div><figcaption><h4>Unduh Progres Absen</h4><p>Simpan progres absen sholat dalam bentuk unduhan untuk dokumentasi.</p></figcaption></figure>
+          <figure class="detail-slide"><div class="detail-photo-stage"><div class="detail-phone"><img src="https://asset-9tb.pages.dev/appbertumbuh/arsipsholat.png" alt="Arsip foto absen sholat"></div></div><figcaption><h4>Arsip Foto Absen Sholat</h4><p>Buka kembali kumpulan foto yang tersimpan dari absen sholat.</p></figcaption></figure>
+        </div></div>
+        <div class="detail-controls" aria-label="Kontrol galeri Jadwal dan Absen Sholat">
+          <button class="detail-arrow" type="button" data-detail-prev aria-label="Foto sebelumnya">‹</button>
+          <div class="detail-dots" aria-label="Pilih foto"></div>
+          <button class="detail-arrow" type="button" data-detail-next aria-label="Foto berikutnya">›</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="feature" id="daily-activity">
+    <div class="wrap feature-grid">
+      <div class="feature-copy">
+        <span class="number">02. Usaha Melangit</span>
+        <h2>Daily Activity Usaha Melangit</h2>
+        <h3>Jadwal amalan, pencatatan, dan riwayat dalam satu rangkaian.</h3>
+      </div>
+      <div class="detail-slider" data-detail-slider aria-label="Galeri Usaha Melangit">
+        <div class="detail-frame"><div class="detail-track">
+          <figure class="detail-slide"><div class="detail-photo-stage"><div class="detail-phone"><img src="assets/appbertumbuh/fitur-unggulan/daily.jpg" alt="Jadwal ibadah harian Usaha Melangit"></div></div><figcaption><h4>Jadwal & Absen Ibadah Harian</h4><p>Ikuti jadwal ibadah dari pagi hingga malam dan tandai aktivitas yang sudah dilakukan.</p></figcaption></figure>
+          <figure class="detail-slide"><div class="detail-photo-stage"><div class="detail-phone"><img src="assets/appbertumbuh/myibadah/haid.jpg" alt="Jadwal ibadah Usaha Melangit dalam mode haid"></div></div><figcaption><h4>Ibadah Khusus Mode Haid</h4><p>Gunakan jadwal dan daftar absen yang disesuaikan untuk aktivitas saat haid.</p></figcaption></figure>
+          <figure class="detail-slide"><div class="detail-photo-stage"><div class="detail-phone"><img src="https://asset-9tb.pages.dev/appbertumbuh/rekapamalan.png" alt="Laporan riwayat absen Usaha Melangit"></div></div><figcaption><h4>Riwayat Absen Harian hingga Tahunan</h4><p>Tinjau catatan absen harian dan lihat kembali rangkuman dari waktu ke waktu.</p></figcaption></figure>
+          <figure class="detail-slide"><div class="detail-photo-stage"><div class="detail-phone"><img src="assets/appbertumbuh/fitur-unggulan/pdfmelangit.png" alt="PDF riwayat absen Usaha Melangit"></div></div><figcaption><h4>PDF Riwayat Absen</h4><p>Unduh riwayat absen Usaha Melangit dalam format PDF untuk dokumentasi.</p></figcaption></figure>
+        </div></div>
+        <div class="detail-controls" aria-label="Kontrol galeri Usaha Melangit">
+          <button class="detail-arrow" type="button" data-detail-prev aria-label="Foto sebelumnya">‹</button>
+          <div class="detail-dots" aria-label="Pilih foto"></div>
+          <button class="detail-arrow" type="button" data-detail-next aria-label="Foto berikutnya">›</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="feature" id="challenge-tracker">
+    <div class="wrap feature-grid">
+      <div class="feature-copy">
+        <span class="number">03. Challenge Tracker</span>
+        <h2>Challenge Tracker Amalan</h2>
+        <h3>Pilih tantangan, catat amalan, dan pantau konsistensimu.</h3>
+      </div>
+      <div class="detail-slider" data-detail-slider aria-label="Galeri Challenge Tracker Amalan">
+        <div class="detail-frame"><div class="detail-track">
+          <figure class="detail-slide"><div class="detail-photo-stage"><div class="detail-phone"><img src="assets/appbertumbuh/myibadah/listamalan.png" alt="Pelacak amalan dengan pilihan 20 amalan challenge"></div></div><figcaption><h4>20 Amalan Challenge</h4><p>Pilih dari 20 amalan challenge yang ingin kamu jadikan kebiasaan.</p></figcaption></figure>
+          <figure class="detail-slide"><div class="detail-photo-stage"><div class="detail-phone"><img src="assets/appbertumbuh/fitur-unggulan/kunci.png" alt="Progres mingguan challenge konsistensi"></div></div><figcaption><h4>Konsisten 7 Hari</h4><p>Selesaikan challenge selama 7 hari untuk membuka amalan berikutnya.</p></figcaption></figure>
+          <figure class="detail-slide"><div class="detail-photo-stage"><div class="detail-phone"><img src="assets/appbertumbuh/myibadah/kamera-amalan.png" alt="Tampilan kamera untuk foto bukti absen amalan"></div></div><figcaption><h4>Absen Langsung atau dengan Foto</h4><p>Catat challenge dengan absen langsung atau sertakan foto.</p></figcaption></figure>
+          <figure class="detail-slide"><div class="detail-photo-stage"><div class="detail-phone"><img src="https://asset-9tb.pages.dev/appbertumbuh/sertifikat.png" alt="Sertifikat pencapaian level konsistensi grandmaster"></div></div><figcaption><h4>10 Level Konsistensi</h4><p>Lihat pencapaian level konsistensi selama mengikuti challenge.</p></figcaption></figure>
+          <figure class="detail-slide"><div class="detail-photo-stage"><div class="detail-phone"><img src="assets/appbertumbuh/fitur-unggulan/keutamaan.png" alt="Pelacak amalan dengan bagian keutamaan dan amalan"></div></div><figcaption><h4>Keutamaan & Amalan</h4><p>Kenali keutamaan dan amalan yang menyertai setiap challenge.</p></figcaption></figure>
+          <figure class="detail-slide"><div class="detail-photo-stage"><div class="detail-phone"><img src="assets/appbertumbuh/fitur-unggulan/progrespekan.png" alt="Rekap progres amalan dan challenge bulanan"></div></div><figcaption><h4>Progres Challenge</h4><p>Pantau perkembangan challenge yang sedang kamu jalani.</p></figcaption></figure>
+          <figure class="detail-slide"><div class="detail-photo-stage"><div class="detail-phone"><img src="assets/appbertumbuh/myibadah/amalanpdf.png" alt="Tampilan progres challenge untuk dokumentasi"></div></div><figcaption><h4>Unduh PDF Progres</h4><p>Simpan progres challenge dalam format PDF sebagai dokumentasi.</p></figcaption></figure>
+          <figure class="detail-slide"><div class="detail-photo-stage"><div class="detail-phone"><img src="assets/appbertumbuh/myibadah/arsipamalan.png" alt="Arsip foto absen challenge amalan"></div></div><figcaption><h4>Arsip Foto Absen</h4><p>Buka kembali arsip foto yang disimpan dari absen challenge amalan.</p></figcaption></figure>
+        </div></div>
+        <div class="detail-controls" aria-label="Kontrol galeri Challenge Tracker Amalan">
+          <button class="detail-arrow" type="button" data-detail-prev aria-label="Foto sebelumnya">‹</button>
+          <div class="detail-dots" aria-label="Pilih foto"></div>
+          <button class="detail-arrow" type="button" data-detail-next aria-label="Foto berikutnya">›</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="wrap">
+      <h2>App Bertumbuh</h2>
+      <p>Rawat ibadah dan bangun kebiasaan baik untuk menjadi muslim produktif dengan fitur yang menemani keseharianmu.</p>
+      <a class="button" href="appbertumbuh.html#harga">AKSES APLIKASI SEKARANG</a>
+    </div>
+  </section>
+</main>
+<script>
+document.querySelectorAll("[data-detail-slider]").forEach((slider) => {
+  const track = slider.querySelector(".detail-track");
+  const slides = Array.from(track.querySelectorAll(".detail-slide"));
+  const dotsContainer = slider.querySelector(".detail-dots");
+  const previous = slider.querySelector("[data-detail-prev]");
+  const next = slider.querySelector("[data-detail-next]");
+  let activeIndex = 0;
+
+  const update = () => {
+    const trackLeft = track.getBoundingClientRect().left;
+    const index = slides.reduce((closest, slide, slideIndex) => {
+      const distance = Math.abs(slide.getBoundingClientRect().left - trackLeft);
+      return distance < closest.distance ? { index: slideIndex, distance } : closest;
+    }, { index: 0, distance: Infinity }).index;
+    activeIndex = index;
+    Array.from(dotsContainer.children).forEach((dot, dotIndex) => {
+      dot.setAttribute("aria-current", String(dotIndex === activeIndex));
+    });
+    previous.disabled = activeIndex === 0;
+    next.disabled = activeIndex === slides.length - 1;
+  };
+
+  const showSlide = (index) => {
+    activeIndex = Math.max(0, Math.min(index, slides.length - 1));
+    track.scrollTo({ left: slides[activeIndex].offsetLeft - slides[0].offsetLeft, behavior: "smooth" });
+    update();
+  };
+
+  slides.forEach((slide, index) => {
+    const dot = document.createElement("button");
+    dot.className = "detail-dot";
+    dot.type = "button";
+    dot.setAttribute("aria-label", `Tampilkan foto ${index + 1}`);
+    dot.setAttribute("aria-current", String(index === 0));
+    dot.addEventListener("click", () => showSlide(index));
+    dotsContainer.appendChild(dot);
+  });
+
+  previous.addEventListener("click", () => showSlide(activeIndex - 1));
+  next.addEventListener("click", () => showSlide(activeIndex + 1));
+  track.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  update();
+});
+</script>
+</body>
+</html>

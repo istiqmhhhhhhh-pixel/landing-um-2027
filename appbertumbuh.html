@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-54Q86TNT');</script>
+<!-- End Google Tag Manager -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#edf4fb">
+<meta name="description" content="Bertumbuh — ruang untuk menata ibadah, produktivitas, diri, dan keuangan dalam satu perjalanan.">
+<title>Bertumbuh — Ruang untuk Bertumbuh</title>
+<style>
+:root{
+  --navy:#123b68;--navy2:#1d5689;--ink:#142e4d;--muted:#6f8298;
+  --paper:#f5f8fc;--line:rgba(26,69,111,.12);--blue:#dceaf8;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1160px,calc(100% - 48px));margin:auto}
+.announcement{background:#123b68;color:#eaf3fc;text-align:center;padding:10px 16px;font-size:12px;letter-spacing:.08em}
+.nav{height:82px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:800;letter-spacing:-.04em}
+.brand-mark{width:40px;height:40px;border-radius:10px;display:block;object-fit:cover;box-shadow:0 8px 20px #173f6926}
+.navlinks{display:flex;align-items:center;gap:30px;color:#526b85;font-size:14px}
+.navlinks a:hover{color:var(--navy)}
+.nav-menu{display:contents}
+.nav-feature-links{display:none}
+.mobile-global-links{display:none}
+.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:13px 21px;background:var(--navy);color:white;font-weight:700;font-size:14px;box-shadow:0 10px 24px #123b6826;transition:.25s}
+.nav-cta:hover,.btn:hover{transform:translateY(-2px);background:#20588b}
+.menu{display:none;border:0;background:none;font-size:25px;color:var(--navy);cursor:pointer}
+.hero{position:relative;overflow:hidden;text-align:center;padding:78px 0 0;background:radial-gradient(ellipse at 50% 5%,#d9e8fb 0%,#eaf2fb 42%,#f5f8fc 78%)}
+.eyebrow{font-size:11px;letter-spacing:.22em;font-weight:800;color:#66819c;text-transform:uppercase}
+.hero h1{font-family:var(--serif);font-weight:400;letter-spacing:-.045em;line-height:1.02;font-size:clamp(48px,7.3vw,88px);max-width:900px;margin:22px auto 20px;color:#122e4e}
+.hero h1 em{font-style:italic;color:#356a9b}
+.hero-copy{font-size:17px;line-height:1.7;color:#637991;max-width:620px;margin:0 auto 28px}
+.hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.hero-actions .btn{flex:1 1 0;max-width:220px;min-width:0}
+.btn.secondary{background:#fff;color:var(--navy);border:1px solid var(--line);box-shadow:none}
+.device-stage{height:510px;position:relative;max-width:980px;margin:62px auto 0}
+.phone{position:absolute;width:225px;height:440px;border:8px solid #172b40;border-radius:38px;background:#fff;overflow:hidden;box-shadow:0 28px 55px #173b602d,0 0 0 1px #ffffffa8}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:center bottom}
+.phone:before{content:"";position:absolute;z-index:2;top:7px;left:50%;transform:translateX(-50%);width:78px;height:17px;background:#101820;border-radius:20px}
+.phone.center{width:248px;height:480px;left:50%;transform:translateX(-50%);z-index:3;top:0}
+.phone.left{left:calc(50% - 330px);top:48px;transform:rotate(-8deg);z-index:2}
+.phone.right{right:calc(50% - 330px);top:48px;transform:rotate(8deg);z-index:2}
+.phone.backleft{left:calc(50% - 480px);top:100px;transform:rotate(-13deg) scale(.86);opacity:.8}
+.phone.backright{right:calc(50% - 480px);top:100px;transform:rotate(13deg) scale(.86);opacity:.8}
+.section{padding:105px 0}
+.section#fitur{position:relative}
+.section#fitur:before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:100vw;height:1px;background:var(--line)}
+.section-head{text-align:center;max-width:690px;margin:0 auto 48px}
+.section-head h2{font:400 clamp(38px,5.5vw,62px)/1.05 var(--serif);letter-spacing:-.04em;margin:15px 0;color:#153657}
+.section-head p{color:var(--muted);line-height:1.75;font-size:16px}
+.pill{display:inline-flex;padding:8px 13px;border-radius:99px;background:#e4eef8;color:#416b92;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.feature-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.feature{position:relative;min-height:350px;border-radius:30px;padding:34px;overflow:hidden;border:1px solid #fff;box-shadow:0 16px 45px #204c7410}
+.feature:nth-child(1){background:linear-gradient(135deg,#e2effc,#f4f8fd)}
+.feature:nth-child(2){background:linear-gradient(135deg,#f7eee2,#fff8ed)}
+.feature:nth-child(3){background:linear-gradient(135deg,#e6f2f1,#f6fbfa)}
+.feature:nth-child(4){background:linear-gradient(135deg,#e9eafa,#f8f8ff)}
+.feature:nth-child(5){background:linear-gradient(135deg,#f8eaf0,#fff8fa)}
+.feature .number{font-size:11px;letter-spacing:.18em;color:#6d8399;font-weight:800}
+.feature h3{font-size:31px;letter-spacing:-.04em;margin:12px 0 8px;color:#173a60}
+.feature p{max-width:310px;color:#61788f;line-height:1.6;font-size:14px;margin:0}
+.feature .mini-phone{position:absolute;width:150px;height:285px;right:28px;bottom:-48px;border:6px solid #152e48;border-radius:26px;overflow:hidden;background:white;box-shadow:0 18px 30px #173b602c;transform:rotate(-5deg)}
+.feature:nth-child(even) .mini-phone{transform:rotate(5deg)}
+.mini-phone img{width:100%;height:100%;object-fit:cover;object-position:top}
+.feature .icon{font-size:25px;color:#285b89;margin-bottom:18px}
+.feature-link{display:inline-flex;align-items:center;justify-content:center;margin-top:0;padding:10px 16px;border:1px solid #123b68;border-radius:999px;background:#123b68;color:#fff;font-size:13px;font-weight:700;line-height:1.2;box-shadow:0 5px 12px #123b6826;transition:background .2s,border-color .2s,box-shadow .2s,transform .2s}
+.feature-link:hover{background:#20588b;border-color:#20588b;box-shadow:0 8px 18px #123b6833;transform:translateY(-2px)}
+.feature-link:active{transform:translateY(0)}
+.feature-link:focus-visible{outline:3px solid #7ba9d5;outline-offset:3px}
+.feature.wide{grid-column:1/-1;min-height:310px}
+.feature.wide .mini-phone{right:12%;width:170px;height:315px}
+.split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:70px}
+.split-copy h2{font:400 clamp(38px,5vw,58px)/1.06 var(--serif);letter-spacing:-.04em;margin:16px 0}
+.split-copy p{color:var(--muted);line-height:1.8;max-width:480px}
+.checks{list-style:none;padding:0;margin:25px 0;display:grid;gap:13px;color:#49627c;font-size:14px}
+.checks li:before{content:"✓";display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#dceaf7;color:#1d5689;font-weight:900;margin-right:10px}
+.showcase{min-height:520px;border-radius:36px;background:linear-gradient(145deg,#153e69,#2d6799);position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 25px 60px #173b6028}
+.showcase:before{content:"";position:absolute;width:420px;height:420px;border:1px solid #ffffff30;border-radius:50%;left:-100px;top:-180px}
+.showcase .phone{position:relative;width:215px;height:420px;transform:rotate(7deg);border-color:#102b47}
+.showcase .glow{position:absolute;width:250px;height:250px;background:#b9d7f64a;filter:blur(70px);border-radius:50%}
+.quote-band{padding:75px 25px;background:#e5eff9;text-align:center}
+.quote-band blockquote{font:400 clamp(24px,3vw,36px)/1.3 var(--serif);max-width:850px;margin:0 auto;color:#183a5e;letter-spacing:-.025em}
+.quote-band p{font-size:13px;color:#6d8298;margin-top:20px}
+.class-card{background:linear-gradient(125deg,#12385f,#245b8c);border-radius:34px;padding:55px;color:white;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center;overflow:hidden}
+.class-card h2{font:400 clamp(36px,5vw,56px)/1.05 var(--serif);margin:14px 0}
+.class-card p{color:#d3e2f1;line-height:1.7;max-width:520px}
+.class-card .tag{display:inline-block;padding:8px 13px;background:#f5e7b5;color:#344b60;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:.1em}
+.class-art{display:flex;justify-content:center;align-items:center;gap:12px;transform:rotate(-7deg)}
+.book{width:125px;height:180px;border-radius:9px;background:linear-gradient(145deg,#f6f2e8,#d8e5f0);box-shadow:0 15px 30px #061e3d55;display:flex;align-items:center;justify-content:center;text-align:center;color:#183b60;font:20px var(--serif);padding:15px}
+.book:nth-child(2){transform:translateY(-25px);background:linear-gradient(145deg,#245c8e,#102f52);color:white}
+.cta{padding:100px 20px;text-align:center;background:radial-gradient(ellipse at 50% 100%,#d8e8f8,transparent 65%)}
+.cta h2{font:400 clamp(42px,6vw,68px)/1.05 var(--serif);max-width:800px;margin:18px auto}
+.cta p{color:var(--muted);line-height:1.7;margin:0 auto 25px;max-width:520px}
+footer{background:#102f52;color:#dbe8f5;padding:45px 0 28px}
+.footer-row{display:flex;flex-direction:column;justify-content:center;gap:24px;align-items:center;text-align:center}
+footer .brand{width:max-content;margin-inline:auto;color:white}
+footer p{color:#a9bfd5;font-size:13px;line-height:1.7;max-width:360px;margin:12px auto 0}
+.footer-links{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;font-size:13px;color:#c2d4e5}
+.copyright{border-top:1px solid #ffffff20;margin-top:30px;padding-top:20px;color:#8fa9c2;font-size:11px;text-align:center}
+@media(max-width:760px){
+ .wrap{width:min(100% - 34px,560px)}.nav{position:relative;z-index:10;height:58px;min-height:58px;flex-wrap:nowrap;padding:6px 0}
+ .brand{gap:6px;font-size:15px}.brand-mark{width:28px;height:28px}
+ .nav-menu{position:absolute;top:calc(100% + 8px);left:0;right:0;display:none;max-height:calc(100vh - 82px);overflow-y:auto;flex-direction:column;align-items:stretch;gap:14px;padding:18px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 16px 35px #173b6020}
+ .nav-menu.is-open{display:flex}
+ .navlinks{flex-direction:column;align-items:stretch;gap:0}
+ .navlinks a{padding:12px 4px}
+ .nav-feature-links{display:grid;gap:0;border-top:1px solid var(--line);padding-top:8px}
+ .nav-feature-links a{padding:10px 4px;color:#526b85;font-size:14px}
+ .nav-feature-links a:hover{color:var(--navy)}
+ .mobile-global-links{display:grid;gap:0;border-top:1px solid var(--line);padding-top:8px}
+ .mobile-global-links a{padding:10px 4px;color:#526b85;font-size:14px}
+ .mobile-global-links a:hover{color:var(--navy)}
+ .nav-cta{width:100%;box-shadow:none}
+ .menu{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:#e4eef8;font-size:20px}
+ .hero{padding-top:60px}.hero h1{font-size:clamp(27px,8.5vw,54px);white-space:nowrap;margin:12px auto 10px}.hero-copy{font-size:12px;line-height:1.5;padding:0 8px}
+ .hero-actions{padding:0 12px}.hero-actions .btn{padding:12px 15px;font-size:13px}
+ .device-stage{height:clamp(280px,90vw,470px);margin-top:42px;max-width:100%}
+ .device-stage .phone{width:min(22%,100px);height:auto;aspect-ratio:225/440;border-width:5px;border-radius:clamp(16px,5vw,27px)}
+ .phone.center{width:min(46%,240px);height:auto;left:50%;top:0;transform:translateX(-50%);z-index:3}
+ .phone.left{width:min(28%,145px);left:12%;right:auto;top:10%;transform:rotate(-7deg);z-index:2}
+ .phone.right{width:min(28%,145px);right:12%;left:auto;top:10%;transform:rotate(7deg);z-index:2}
+ .phone.backleft{width:min(20%,100px);left:2%;right:auto;top:24%;transform:rotate(-6deg);z-index:1}
+ .phone.backright{width:min(20%,100px);right:2%;left:auto;top:24%;transform:rotate(6deg);z-index:1}
+ .phone img{object-fit:contain;object-position:top center}
+ .section{padding:75px 0}.section-head{margin-bottom:32px}.feature-grid{grid-template-columns:1fr;gap:14px}
+ .feature{min-height:315px;padding:27px;border-radius:25px}.feature.wide{grid-column:auto}.feature .mini-phone{width:130px;height:250px;right:18px;bottom:-45px}
+ .feature h3{font-size:27px}.feature p{max-width:210px}.split{grid-template-columns:1fr;gap:35px}
+ .showcase{min-height:430px}.showcase .phone{width:min(60vw,215px);height:auto;aspect-ratio:215/420;transform:none}
+ .class-card{grid-template-columns:1fr;padding:34px 27px}.class-art{margin-top:12px;gap:7px;transform:rotate(-4deg)}.book{width:min(26vw,105px);height:min(38vw,150px);padding:10px;font-size:clamp(15px,4vw,20px)}
+ .footer-row{flex-direction:column}.cta{padding:75px 20px}
+}
+
+/* Horizontal feature slides */
+.feature-slider-wrap{position:relative}
+.feature-slider{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:8px 3px 24px}
+.feature-slider::-webkit-scrollbar{display:none}
+.feature-slide{flex:0 0 min(78%,760px);min-height:420px;scroll-snap-align:center;border:1px solid #fff;border-radius:32px;overflow:hidden;display:grid;grid-template-columns:1fr .9fr;align-items:center;background:linear-gradient(135deg,#e2edf9,#f8fbff);box-shadow:0 16px 45px #204c7410}
+.feature-slide:nth-child(2){background:linear-gradient(135deg,#e9f2f8,#dce9f6)}
+.feature-slide:nth-child(3){background:linear-gradient(135deg,#e6f0f3,#f7f9fc)}
+.feature-slide:nth-child(4){background:linear-gradient(135deg,#f7eee2,#fff8ed)}
+.feature-slide:nth-child(5){background:linear-gradient(135deg,#f4eaf0,#fff8fb)}
+.slide-copy{padding:38px}
+.slide-kicker{font-size:11px;letter-spacing:.18em;font-weight:800;color:#66819c}
+.slide-copy h3{font:400 clamp(30px,4vw,45px)/1.06 var(--serif);letter-spacing:-.035em;color:#153657;margin:14px 0}
+.slide-copy p{font-size:14px;line-height:1.75;color:#637991;max-width:330px;margin:0 0 10px}
+.special-list{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px;color:#49627c;font-size:14px;line-height:1.5}
+.special-list li:before{content:"✓";display:inline-grid;place-items:center;width:22px;height:22px;margin-right:10px;border-radius:50%;background:#dceaf7;color:#1d5689;font-weight:900;vertical-align:middle}
+.special-slide{flex:0 0 min(31%,360px);min-height:0;display:flex;flex-direction:column;align-items:stretch;background:#fff;border:1px solid #e2ebf4;border-radius:27px;box-shadow:0 14px 35px #204c7410}
+.special-slide .slide-device{width:100%;height:280px;flex:none;padding:16px;background:linear-gradient(145deg,#dceaf7,#f5f8fc)}
+.special-slide .slide-phone{height:100%;aspect-ratio:828/1792;border-width:5px;border-radius:22px}
+.special-slide .slide-phone img{top:0;height:100%;object-fit:contain;object-position:center}
+.special-slide .slide-copy{padding:22px 24px;min-height:140px}
+.special-slide .slide-copy h3{font-size:21px;line-height:1.2;margin:0 0 10px}
+.special-slide .slide-copy p{font-size:13px;line-height:1.65;margin:0}
+.special-slide .special-list{margin:0;gap:8px;font-size:13px}
+.special-slide .special-list li:before{width:20px;height:20px}
+.special-slide:nth-child(4){background:#fff}
+.launch-offer{width:min(1040px,calc(100% - 48px));margin:18px auto 100px;padding:clamp(28px,6vw,64px);border:1px solid #d6e4f1;border-radius:32px;background:linear-gradient(145deg,#fff,#f4f8fc);box-shadow:0 22px 55px #204c7412}
+.offer-card{text-align:center}
+.offer-kicker{display:flex;align-items:center;justify-content:center;gap:14px;margin:0;color:#153657;font-size:12px;font-weight:800;letter-spacing:.24em;text-transform:uppercase}
+.offer-kicker:before,.offer-kicker:after{content:"";width:min(12vw,90px);height:1px;background:#d6e1eb}
+.offer-old-price{display:block;margin:28px 0 10px;color:#718094;font-size:clamp(24px,4vw,38px);text-decoration:line-through;text-decoration-thickness:2px}
+.offer-price{display:block;color:#102f52;font-size:clamp(58px,10vw,112px);font-weight:850;letter-spacing:-.065em;line-height:1}
+.offer-discount{display:inline-block;margin-top:18px;padding:11px 22px;border-radius:999px;background:#e6eff8;color:#123b68;font-size:clamp(18px,3vw,30px);font-weight:800}
+.offer-savings{margin:24px 0 0;color:#64788e;font-size:clamp(15px,2.2vw,22px);line-height:1.5}
+.date-promo{width:min(560px,100%);margin:28px auto 0;padding:20px;border:1px solid #cbdbea;border-radius:20px;background:#f4f8fc}
+.date-promo[hidden]{display:none}
+.date-promo-label{margin:0 0 10px;color:#245d91;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.date-promo-code{min-height:48px;padding:0 20px;border:1px dashed #91aec8;border-radius:12px;background:#fff;color:#123b68;font:800 18px var(--sans);letter-spacing:.12em;cursor:pointer;transition:.2s}
+.date-promo-code:hover,.date-promo-code[aria-pressed="true"]{background:#e6eff8;border-color:#245d91}
+.date-promo-code:focus-visible{outline:3px solid #7ba9d5;outline-offset:3px}
+.date-promo-instruction{margin:10px 0 0;color:#637991;font-size:13px;line-height:1.5}
+.date-promo-countdown{display:flex;align-items:flex-start;justify-content:center;gap:8px;margin:14px 0 0}
+.date-promo-time-unit{display:grid;gap:5px;text-align:center}
+.date-promo-time-value{display:flex;align-items:flex-start;justify-content:center;gap:2px;height:58px;overflow:visible;color:white;font-size:26px;font-variant-numeric:tabular-nums}
+.date-promo-digit{position:relative;display:block;width:1.25em;height:58px;perspective:600px;isolation:isolate;border-radius:8px;background:#123b68;box-shadow:0 6px 14px #123b6826}
+.date-promo-digit-half{position:absolute;right:0;left:0;height:50%;overflow:hidden}
+.date-promo-digit-face{position:absolute;inset:0;overflow:hidden}
+.date-promo-digit-half-top,.date-promo-digit-face-top{top:0}
+.date-promo-digit-half-bottom,.date-promo-digit-face-bottom{bottom:0}
+.date-promo-digit-half{background:linear-gradient(180deg,#244d76,#123b68)}
+.date-promo-digit-half-top{border-radius:8px 8px 0 0}
+.date-promo-digit-half-bottom{border-radius:0 0 8px 8px;background:linear-gradient(180deg,#123b68,#0e3158)}
+.date-promo-digit-glyph{position:absolute;left:0;display:grid;width:100%;height:200%;place-items:center;color:#fff;font-size:inherit;font-weight:800;line-height:1}
+.date-promo-digit-half-top .date-promo-digit-glyph,.date-promo-digit-face-top .date-promo-digit-glyph{top:0}
+.date-promo-digit-half-bottom .date-promo-digit-glyph,.date-promo-digit-face-bottom .date-promo-digit-glyph{top:-100%}
+.date-promo-digit-flap{position:absolute;right:0;left:0;z-index:3;height:50%;overflow:hidden;visibility:hidden;transform-style:preserve-3d;backface-visibility:hidden}
+.date-promo-digit-flap-top{top:0;transform-origin:50% 100%}
+.date-promo-digit-flap-bottom{bottom:0;z-index:2;transform:rotateX(90deg);transform-origin:50% 0}
+.date-promo-digit-face{background:#123b68;backface-visibility:hidden;transform-style:preserve-3d}
+.date-promo-digit-face-top{border-radius:8px 8px 0 0;background:linear-gradient(180deg,#244d76,#123b68)}
+.date-promo-digit-face-bottom{border-radius:0 0 8px 8px;background:linear-gradient(180deg,#123b68,#0e3158)}
+.date-promo-digit-face-back{transform:rotateX(180deg)}
+.date-promo-digit-flap-top:after,.date-promo-digit-flap-bottom:after{position:absolute;inset:0;content:"";pointer-events:none}
+.date-promo-digit-flap-top:after{background:linear-gradient(180deg,#ffffff22,#00000044)}
+.date-promo-digit-flap-bottom:after{background:linear-gradient(180deg,#00000030,#ffffff12)}
+.date-promo-digit:after{position:absolute;top:50%;right:0;left:0;z-index:4;border-top:1px solid #ffffff3b;content:"";pointer-events:none}
+.date-promo-digit.is-flipping .date-promo-digit-flap{visibility:visible}
+.date-promo-digit.is-flipping .date-promo-digit-flap-top{animation:date-promo-fold .32s ease-in forwards}
+.date-promo-digit.is-flipping .date-promo-digit-flap-bottom{animation:date-promo-unfold .32s ease-out .32s forwards}
+@keyframes date-promo-fold{
+  0%{transform:rotateX(0)}
+  100%{transform:rotateX(-180deg)}
+}
+@keyframes date-promo-unfold{
+  0%{transform:rotateX(90deg)}
+  100%{transform:rotateX(0)}
+}
+.date-promo-time-label{color:#637991;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.date-promo-time-separator{padding-top:14px;color:#245d91;font-size:24px;font-weight:800}
+@media(prefers-reduced-motion:reduce){.date-promo-digit-flap{animation:none!important}}
+.offer-divider{height:1px;margin:36px 0;background:#dce5ed}
+.offer-benefits-title{margin:0 0 18px;color:#153657;font-size:20px;font-weight:800}
+.offer-benefits{max-width:800px;margin:0 auto;padding:0;list-style:none;display:grid;gap:15px;text-align:left;color:#263b50;font-size:clamp(15px,2vw,20px);line-height:1.5}
+.offer-benefits li{position:relative;padding-left:42px}
+.offer-benefits li:before{content:"✓";position:absolute;left:0;top:0;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:#e6eff8;color:#123b68;font-size:17px;font-weight:900}
+.offer-buy-button{display:flex;min-height:70px;align-items:center;justify-content:center;gap:12px;border-radius:999px;background:#102f52;color:#fff;font-size:clamp(18px,2.7vw,28px);font-weight:800;box-shadow:0 10px 24px #123b6826;transition:.2s}
+.offer-buy-button:hover{transform:translateY(-2px);background:#20588b}
+.offer-payment-note{margin:28px 0 0;color:#64788e;font-size:clamp(13px,1.8vw,18px);line-height:1.5}
+.faq-section{width:min(1040px,calc(100% - 48px));margin:0 auto 100px}
+.faq-heading{text-align:center;margin:0 auto 32px;max-width:680px}
+.faq-kicker{display:inline-block;color:#66819c;font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+.faq-heading h2{margin:12px 0;font:400 clamp(34px,5vw,52px)/1.08 var(--serif);letter-spacing:-.04em;color:#153657}
+.faq-heading p{margin:0;color:#637991;font-size:15px;line-height:1.7}
+.faq-list{border-top:1px solid #dce5ed}
+.faq-list details{border-bottom:1px solid #dce5ed}
+.faq-list summary{position:relative;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:20px 4px;list-style:none;color:#183a5e;font-size:16px;font-weight:750;line-height:1.45;cursor:pointer}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary:after{content:"+";flex:none;width:28px;height:28px;display:grid;place-items:center;border:1px solid #cbdbea;border-radius:50%;color:#245d91;font-size:20px;font-weight:400;line-height:1;transition:transform .2s,background .2s}
+.faq-list details[open] summary:after{content:"−";background:#e6eff8}
+.faq-list summary:focus-visible{outline:3px solid #7ba9d5;outline-offset:3px;border-radius:6px}
+.faq-answer{padding:0 50px 20px 4px;color:#637991;font-size:14px;line-height:1.75}
+.faq-answer p{margin:0}
+.faq-answer strong{color:#244b70}
+.slide-device{height:380px;display:flex;align-items:center;justify-content:center;padding:18px;overflow:hidden}
+.slide-phone{position:relative;height:100%;aspect-ratio:225/440;overflow:hidden;border:7px solid #142c45;border-radius:31px;box-shadow:0 18px 35px #173b6028;background:white}
+.slide-phone img{position:relative;top:-6%;display:block;width:100%;height:auto;max-width:none;border:0;border-radius:0;object-fit:contain;object-position:top center}
+.slider-controls{display:flex;align-items:center;justify-content:center;gap:12px;margin:6px auto 0}
+.slider-btn{width:42px;height:42px;border-radius:50%;border:1px solid #cbdbea;background:white;color:#173e67;font-size:20px;cursor:pointer}
+.slider-dots{display:flex;gap:7px}
+.slider-dot{width:7px;height:7px;border:0;border-radius:10px;background:#c1d1e1;padding:0;cursor:pointer}
+.slider-dot.active{width:24px;background:#245d91}
+.core-section{padding:95px 0;background:linear-gradient(180deg,#edf4fb 0%,#f7f9fc 100%)}
+.core-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.core-card{background:white;border:1px solid #e2ebf4;border-radius:27px;overflow:hidden;box-shadow:0 14px 35px #204c7410}
+.core-image{height:310px;background:linear-gradient(145deg,#dceaf7,#f5f8fc);display:flex;align-items:flex-end;justify-content:center;padding:20px 20px 0;overflow:hidden}
+.core-image img{height:100%;max-width:100%;object-fit:contain;object-position:bottom;border:6px solid #142c45;border-bottom:0;border-radius:25px 25px 0 0;box-shadow:0 12px 25px #173b6028}
+.core-copy{padding:24px}
+.core-copy .slide-kicker{color:#66819c}
+.core-copy h3{font-size:21px;line-height:1.2;margin:10px 0;color:#173a60;letter-spacing:-.03em}
+.core-copy p{font-size:13px;line-height:1.65;color:#6b8096;margin:0}
+.core-detail-link{display:inline-flex;margin-top:12px;color:#245d91;font-size:13px;font-weight:700}
+.core-detail-link:hover{text-decoration:underline}
+.core-slider-controls{display:none}
+.core-slider-controls .slider-btn:disabled{opacity:.45;cursor:default}
+.core-cta{display:flex;justify-content:center;margin-top:12px}
+.core-cta .feature-link{margin-inline:auto;padding:14px 24px;font-size:15px;text-align:center}
+.core-slider-hint{display:none}
+@media(max-width:760px){
+ .core-section{padding-bottom:58px}
+ .launch-offer{width:calc(100% - 34px);margin:8px auto 72px;padding:30px 22px;border-radius:26px}
+ .offer-kicker{gap:8px;font-size:10px;letter-spacing:.15em}
+ .offer-kicker:before,.offer-kicker:after{width:18px}
+ .offer-old-price{margin:25px 0 8px;font-size:clamp(24px,7vw,34px)}
+ .offer-price{font-size:clamp(58px,16vw,86px)}
+ .offer-discount{margin-top:14px;padding:9px 18px;font-size:20px}
+ .offer-savings{margin-top:18px;font-size:15px}
+ .date-promo{margin-top:22px;padding:16px 12px;border-radius:18px}
+ .date-promo-code{min-height:44px;font-size:16px}
+ .date-promo-instruction{font-size:12px}
+ .date-promo-countdown{gap:6px}
+ .date-promo-time-value{height:52px;font-size:23px}
+ .date-promo-digit{width:1.3em;height:52px}
+ .date-promo-time-separator{padding-top:12px;font-size:21px}
+ .date-promo-time-label{font-size:9px}
+ .offer-divider{margin:26px 0}
+ .offer-benefits-title{font-size:19px}
+ .offer-benefits{gap:14px;font-size:15px}
+ .offer-benefits li{padding-left:36px}
+ .offer-benefits li:before{width:25px;height:25px;font-size:15px}
+ .offer-buy-button{min-height:58px;font-size:17px}
+ .offer-payment-note{margin-top:20px;font-size:13px}
+ .faq-section{width:calc(100% - 34px);margin:0 auto 72px}
+ .faq-heading{margin-bottom:22px}
+ .faq-heading h2{font-size:clamp(32px,9vw,42px)}
+ .faq-heading p{font-size:14px}
+ .faq-list summary{gap:12px;padding:16px 2px;font-size:14px}
+ .faq-list summary:after{width:26px;height:26px}
+ .faq-answer{padding:0 38px 16px 2px;font-size:13px}
+ .quote-band blockquote{font-size:clamp(20px,5.5vw,26px)}
+ .feature-slide{flex:0 0 88%;grid-template-columns:1fr;min-height:0}
+ .slide-copy{padding:27px 26px 4px;text-align:center}
+ .slide-copy h3{margin:0 0 6px}
+ .slide-copy p{margin:0 auto 10px}
+ .special-list{width:max-content;max-width:100%;margin:16px auto 0;text-align:left;gap:9px;font-size:13px}
+ .slide-device{height:clamp(210px,56vw,260px);padding:8px 12px 0;align-items:flex-start}
+ .slide-phone{width:min(42vw,230px);height:auto;aspect-ratio:225/440;box-sizing:border-box}
+ .special-slide{flex:0 0 88%}
+ .special-slide .slide-device{height:clamp(230px,70vw,290px);padding:14px}
+ .special-slide .slide-phone{width:auto;height:100%;aspect-ratio:828/1792}
+ .special-slide .slide-copy{padding:20px 22px;min-height:0;text-align:left}
+ .special-slide .slide-copy h3{font-size:19px;margin:0 0 8px}
+ .special-slide .special-list{width:auto;max-width:none;margin:0;text-align:left;gap:8px;font-size:13px}
+ .core-slider-hint{display:block;font-size:13px!important}
+ .core-grid{display:flex;gap:16px;margin-inline:-17px;padding:4px 17px 40px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:17px;scrollbar-width:none}
+ .core-cta{margin-top:30px}
+ .core-cta{margin-top:18px}
+ .core-grid::-webkit-scrollbar{display:none}
+ .core-card{display:grid;flex:0 0 88%;grid-template-columns:42% 1fr;min-height:220px;scroll-snap-align:start}
+ .core-image{height:100%;min-height:220px;padding:14px 10px;align-items:center}
+ .core-image img{height:auto;max-height:100%;max-width:100%;object-fit:contain;border:5px solid #142c45;border-radius:20px}
+ .core-copy{padding:22px 16px;min-width:0}
+ .core-copy h3{font-size:18px}
+ .core-slider-controls{display:flex;align-items:center;justify-content:center;gap:12px;margin:-20px auto 12px}
+}
+@media(max-width:420px){
+ .nav{gap:8px}.brand{gap:5px;font-size:14px}.brand-mark{width:26px;height:26px}
+ .nav-cta{padding:12px 16px;font-size:12px;white-space:nowrap}
+ .eyebrow{font-size:9px;letter-spacing:.16em}
+ .hero-actions{gap:6px;flex-wrap:nowrap}.hero-actions .btn{padding:10px 6px;font-size:clamp(10px,2.8vw,11px);white-space:nowrap}
+ .feature-slide{flex-basis:94%}.slide-copy{padding:24px 22px 4px}
+ .special-slide{flex-basis:94%}
+ .core-card{flex-basis:94%;grid-template-columns:1fr}
+ .date-promo-countdown{gap:4px}
+ .date-promo-time-value{height:46px;font-size:19px}
+ .date-promo-digit{width:1.05em;height:44px}
+ .date-promo-time-separator{padding-top:10px;font-size:18px}
+ .core-image{height:clamp(230px,70vw,290px);min-height:0;padding:14px}
+ .core-copy{padding:20px}
+ .book{width:min(21vw,80px);height:min(32vw,122px);padding:8px;font-size:clamp(13px,3.8vw,15px)}
+}
+@media(max-width:360px){
+ .brand{font-size:13px}
+}
+
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-54Q86TNT"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<header class="wrap nav">
+  <a class="brand" href="#"><img class="brand-mark" src="assets/brand/logo-192.png" alt="Logo Bertumbuh"><span>App Bertumbuh</span></a>
+  <div class="nav-menu" id="navMenu">
+    <nav class="navlinks" aria-label="Navigasi utama">
+      <a href="#fitur">Fitur</a><a href="#kelas">Fitur Spesial</a>
+    </nav>
+    <nav class="nav-feature-links" aria-label="Halaman fitur">
+      <a href="fiturunggulan.html">Fitur Unggulan</a>
+      <a href="myibadah.html">MyIbadah</a>
+      <a href="myproduktif.html">MyProduktif</a>
+      <a href="myfitrah.html">MyFitrah</a>
+      <a href="myfinance.html">MyFinance</a>
+      <a href="mygames.html">MyGames</a>
+      <a href="https://www.instagram.com/istiqmhhhhhhh" target="_blank" rel="noopener noreferrer">Follow Developer App Bertumbuh ↗</a>
+    </nav>
+    <nav class="mobile-global-links" aria-label="Navigasi website">
+      <a href="index.html#tentang">Tentang</a>
+      <a href="index.html#karya">Karya &amp; Produk</a>
+      <a href="index.html#nilai">Nilai Kami</a>
+      <a href="founder.html">Founder</a>
+      <a href="index.html#program">Program Bertumbuh</a>
+      <a href="appbertumbuh.html">Aplikasi Bertumbuh</a>
+      <a href="freebook.html">Ebook Gratis</a>
+    </nav>
+    <a class="nav-cta" href="#harga">Unduh App ↗</a>
+  </div>
+  <button class="menu" id="menuToggle" type="button" aria-label="Buka menu" aria-controls="navMenu" aria-expanded="false">☰</button>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">APLIKASI MUSLIMAH PRODUKTIF</div>
+    <h1>Produktif Dunianya,<br><em>Terjaga Ibadahnya.</em></h1>
+    <p class="hero-copy">Kelola ibadah, waktu, aktivitas, dan keuangan dalam satu aplikasi</p>
+    <div class="hero-actions"><a class="btn" href="#harga">Unduh App</a><a class="btn secondary" href="#fitur">Lihat Fitur</a></div>
+  </div>
+  <div class="device-stage" aria-label="Contoh tampilan aplikasi Bertumbuh">
+    <div class="phone backleft"><img src="assets/appbertumbuh/akademi/kelas-dan-materi.jpg" alt="Contoh tampilan kelas Bertumbuh"></div>
+    <div class="phone left"><img src="assets/appbertumbuh/fitur-unggulan/challenge-tracker-amalan.jpg" alt="Contoh tampilan tracker amalan"></div>
+    <div class="phone center"><img src="assets/appbertumbuh/beranda/home.png" alt="Beranda aplikasi Bertumbuh"></div>
+    <div class="phone right"><img src="assets/appbertumbuh/fitur-unggulan/daily-activity-usaha-melangit.jpg" alt="Contoh tampilan Usaha Melangit"></div>
+    <div class="phone backright"><img src="assets/appbertumbuh/myibadah/sholat-5-waktu.jpg" alt="Contoh tampilan sholat"></div>
+  </div>
+</section>
+
+<section class="core-section" id="fitur-utama">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="pill">Fitur unggulan</span>
+      <h2>Rawat ibadah, bangun Istiqomah</h2>
+      <p>Pantau sholat, catat amalan harian & belajar konsistensi melalui challenge harian</p>
+    </div>
+    <div class="core-grid" id="coreGrid">
+      <article class="core-card">
+        <div class="core-image"><img src="assets/appbertumbuh/myibadah/sholat-5-waktu.jpg" alt="Absen sholat lima waktu, sunnah dan rawatib"></div>
+        <div class="core-copy"><div class="slide-kicker">JADWAL & ABSEN</div><h3>Sholat 5 Waktu, Sunnah & Rawatib</h3><p>Pantau & absen sholat fardhu, sunnah, dan rawatib dalam satu tampilan.</p><a class="core-detail-link" href="fiturunggulan.html#sholat">Lihat detail ↗</a></div>
+      </article>
+      <article class="core-card">
+        <div class="core-image"><img src="assets/appbertumbuh/fitur-unggulan/daily-activity-usaha-melangit.jpg" alt="Daily Activity Usaha Melangit"></div>
+        <div class="core-copy"><div class="slide-kicker">USAHA MELANGIT</div><h3>Daily Activity Usaha Melangit</h3><p>Susunan aktivitas & amalan harian, mulai dari tahajud hingga malam hari. Sudah termasuk aktivitas khusus mode haid.</p><a class="core-detail-link" href="fiturunggulan.html#daily-activity">Lihat detail ↗</a></div>
+      </article>
+      <article class="core-card">
+        <div class="core-image"><img src="assets/appbertumbuh/fitur-unggulan/challenge-tracker-amalan.jpg" alt="Challenge Tracker Amalan"></div>
+        <div class="core-copy"><div class="slide-kicker">TRACKER CHALLENGE</div><h3>Challenge Tracker Amalan</h3><p>Ikuti tantangan amalan, kumpulkan streak, dan naik level bersama amalan konsistensimu.</p><a class="core-detail-link" href="fiturunggulan.html#challenge-tracker">Lihat detail ↗</a></div>
+      </article>
+    </div>
+    <div class="core-slider-controls" aria-label="Navigasi fitur unggulan">
+      <button class="slider-btn" id="corePrev" type="button" aria-label="Foto fitur unggulan sebelumnya" disabled>‹</button>
+      <button class="slider-btn" id="coreNext" type="button" aria-label="Foto fitur unggulan berikutnya">›</button>
+    </div>
+    <div class="core-cta"><a class="feature-link" href="fiturunggulan.html">Lihat Fitur Unggulan ↗</a></div>
+  </div>
+</section>
+
+<section class="section wrap" id="fitur">
+  <div class="section-head">
+    <span class="pill">Fitur Bertumbuh</span>
+    <h2>Semua Kebutuhan dalam Satu Aplikasi</h2>
+    <p>Setiap fitur dirancang untuk menemani kebutuhan produktivitas & ibadah harianmu</p>
+  </div>
+  <div class="feature-slider-wrap">
+    <div class="feature-slider" id="featureSlider">
+      <article class="feature-slide">
+        <div class="slide-copy"><h3>MyIbadah</h3><p>Kelola kalender haid dan pantau perjalanan tilawah serta hafalan Al-Qur'an lewat Quran Tracker.</p><a class="feature-link" href="myibadah.html">Lihat fitur Ibadah ↗</a></div>
+        <div class="slide-device"><div class="slide-phone"><img src="assets/appbertumbuh/myibadah/khatamquran.png" alt="Contoh layar MyIbadah"></div></div>
+      </article>
+      <article class="feature-slide">
+        <div class="slide-copy"><h3>MyProduktif</h3><p>Kelola waktu, tugas, kelas, dan aktivitas harian agar langkahmu lebih terarah.</p><a class="feature-link" href="myproduktif.html">Jelajahi Fitur Produktif ↗</a></div>
+        <div class="slide-device"><div class="slide-phone"><img src="assets/appbertumbuh/myproduktif/todo.png" alt="Contoh layar MyProduktif"></div></div>
+      </article>
+      <article class="feature-slide">
+        <div class="slide-copy"><h3>MyFitrah</h3><p>Kenali perasaan, rawat diri, dan kuatkan pikiran dengan lebih sadar.</p><a class="feature-link" href="myfitrah.html">Lihat Fitur Fitrah ↗</a></div>
+        <div class="slide-device"><div class="slide-phone"><img src="assets/appbertumbuh/myfitrah/moodtracker.png" alt="Contoh tampilan Mood Tracker MyFitrah"></div></div>
+      </article>
+      <article class="feature-slide">
+        <div class="slide-copy"><h3>MyFinance</h3><p>Catat pemasukan dan pengeluaran, lalu susun tujuan keuangan dengan lebih bijak.</p><a class="feature-link" href="myfinance.html">Jelajahi Fitur Finansial ↗</a></div>
+        <div class="slide-device"><div class="slide-phone"><img src="assets/appbertumbuh/myfinance/ringkasankeuangan.png" alt="Contoh ringkasan keuangan MyFinance"></div></div>
+      </article>
+      <article class="feature-slide">
+        <div class="slide-copy"><h3>MyGames</h3><p>Belajar hal baik dan membangun pemahaman melalui pengalaman yang menyenangkan.</p><a class="feature-link" href="mygames.html">Lihat Fitur Games↗</a></div>
+        <div class="slide-device"><div class="slide-phone"><img src="assets/appbertumbuh/mygames/games3.png" alt="Contoh permainan MyGames"></div></div>
+      </article>
+    </div>
+    <div class="slider-controls">
+      <button class="slider-btn" id="slidePrev" aria-label="Slide sebelumnya">‹</button>
+      <div class="slider-dots" id="sliderDots" aria-label="Pilih slide"></div>
+      <button class="slider-btn" id="slideNext" aria-label="Slide berikutnya">›</button>
+    </div>
+  </div>
+</section>
+
+<section class="quote-band">
+  <blockquote>“Di tengah kesibukan dunia, jangan sampai kita kehilangan waktu untuk mempersiapkan bekal akhirat.”</blockquote>
+  <p>by @istiqmhhhhhhh</p>
+</section>
+
+<section class="section wrap" id="kelas">
+  <div class="section-head">
+    <span class="pill">Fitur Spesial</span>
+    <h2>Belajar & Beribadah Lebih Mudah</h2>
+    <p>Temukan dukungan belajar dan aktivitas harian yang dirancang untuk menemani perjalananmu.</p>
+  </div>
+  <div class="feature-slider-wrap">
+    <div class="feature-slider" id="specialSlider">
+      <article class="feature-slide special-slide">
+        <div class="slide-device"><div class="slide-phone"><img src="assets/appbertumbuh/akademi/kelas.png" alt="Materi dan progres kelas Bertumbuh"></div></div>
+        <div class="slide-copy">
+          <h3>Kelas Bertumbuh</h3>
+          <ul class="special-list">
+            <li>Akses materi pembelajaran terstruktur</li>
+            <li>Unduh modul pembelajaran</li>
+            <li>Dapatkan sertifikat kelas</li>
+            <li>Pantau hasil belajar melalui raport</li>
+          </ul>
+        </div>
+      </article>
+      <article class="feature-slide special-slide">
+        <div class="slide-device"><div class="slide-phone"><img src="assets/appbertumbuh/akademi/buku.png" alt="Pilihan buku, e-book, dan mini class Bertumbuh"></div></div>
+        <div class="slide-copy">
+          <h3>Pembelajaran Bertumbuh</h3>
+          <ul class="special-list">
+            <li>Buku fisik</li>
+            <li>E-book</li>
+            <li>Mini class</li>
+          </ul>
+        </div>
+      </article>
+      <article class="feature-slide special-slide">
+        <div class="slide-device"><div class="slide-phone"><img src="assets/appbertumbuh/myibadah/absen.png" alt="Tampilan aktivitas harian dan mode haid"></div></div>
+        <div class="slide-copy">
+          <h3>Fitur Absen Haid Otomatis</h3>
+          <p>Fitur spesial muslimah yang otomatis muncul setiap hari saat membuka aplikasi. Tinggal pilih status haid, suci, atau istihadhah, dan pencatatan ibadah menyesuaikan.</p>
+        </div>
+      </article>
+      <article class="feature-slide special-slide">
+        <div class="slide-device"><div class="slide-phone"><img src="assets/appbertumbuh/beranda/bahasa.png" alt="Pilihan mode bahasa: Bahasa Indonesia dan English"></div></div>
+        <div class="slide-copy">
+          <h3>Fitur Pilihan Bahasa</h3>
+          <p>Tersedia dua pilihan bahasa, Bahasa Indonesia dan English, yang bisa kamu pilih sesuai preferensi untuk menggunakan aplikasi dengan lebih nyaman.</p>
+        </div>
+      </article>
+    </div>
+    <div class="slider-controls">
+      <button class="slider-btn" id="specialPrev" aria-label="Slide spesial sebelumnya">‹</button>
+      <div class="slider-dots" id="specialDots" aria-label="Pilih fitur spesial"></div>
+      <button class="slider-btn" id="specialNext" aria-label="Slide spesial berikutnya">›</button>
+    </div>
+  </div>
+</section>
+
+<section class="launch-offer wrap" id="harga" aria-labelledby="launchOfferTitle">
+  <div class="offer-card">
+    <h2 class="offer-kicker" id="launchOfferTitle">Akses Lengkap: Bertumbuh Hari Ini</h2>
+    <span class="offer-old-price">Rp199.000</span>
+    <span class="offer-price" id="offerPrice">Rp99.000</span>
+    <span class="offer-discount" id="offerDiscount">Hemat 50%</span>
+    <p class="offer-savings" id="offerSavings">Hemat Rp100.000 dari harga awal.</p>
+    <div class="date-promo" id="datePromo" hidden>
+      <p class="date-promo-label" id="datePromoLabel">Promo tanggal cantik</p>
+      <button class="date-promo-code" id="datePromoCode" type="button" aria-pressed="false"></button>
+      <p class="date-promo-instruction" id="datePromoInstruction">Pilih kode untuk mengaktifkan harga promo Rp79.000.</p>
+      <p class="date-promo-instruction">Promo berakhir dalam:</p>
+      <div class="date-promo-countdown" id="datePromoCountdown" role="timer" aria-label="Waktu promo tersisa">
+        <span class="date-promo-time-unit"><span class="date-promo-time-value" id="datePromoDays">00</span><span class="date-promo-time-label">Hari</span></span>
+        <span class="date-promo-time-separator" aria-hidden="true">:</span>
+        <span class="date-promo-time-unit"><span class="date-promo-time-value" id="datePromoHours">00</span><span class="date-promo-time-label">Jam</span></span>
+        <span class="date-promo-time-separator" aria-hidden="true">:</span>
+        <span class="date-promo-time-unit"><span class="date-promo-time-value" id="datePromoMinutes">00</span><span class="date-promo-time-label">Menit</span></span>
+        <span class="date-promo-time-separator" aria-hidden="true">:</span>
+        <span class="date-promo-time-unit"><span class="date-promo-time-value" id="datePromoSeconds">00</span><span class="date-promo-time-label">Detik</span></span>
+      </div>
+    </div>
+    <div class="offer-divider"></div>
+    <h2 class="offer-benefits-title">Keuntungan yang Kamu Dapatkan</h2>
+    <ul class="offer-benefits">
+      <li>Akses seluruh fitur App Bertumbuh.</li>
+      <li>Satu kali pembayaran, akses seumur hidup.</li>
+      <li>Tidak ada biaya langganan bulanan.</li>
+      <li>Mendapatkan setiap pembaruan dan pengembangan fitur ke depannya.</li>
+    </ul>
+    <div class="offer-divider"></div>
+    <a class="offer-buy-button" href="http://lynk.id/istiqmhhhhhhh/vy9vdk5r2rv9/checkout">Beli Sekarang</a>
+    <p class="offer-payment-note">Pembayaran melalui Lynk · 1x beli</p>
+  </div>
+</section>
+
+<section class="faq-section" aria-labelledby="faqTitle">
+  <div class="faq-heading">
+    <span class="faq-kicker">Frequently Asked Questions</span>
+    <h2 id="faqTitle">Masih Ada yang Ingin Ditanyakan?</h2>
+  </div>
+  <div class="faq-list">
+    <details>
+      <summary>Apakah akses berlaku seumur hidup?</summary>
+      <div class="faq-answer"><p>Ya, cukup satu kali pembelian untuk mendapatkan lisensi akses seumur hidup selama layanan App Bertumbuh tetap beroperasi.</p></div>
+    </details>
+    <details>
+      <summary>Apakah bisa digunakan di HP dan laptop?</summary>
+      <div class="faq-answer"><p>Bisa! App Bertumbuh dapat diakses melalui browser di smartphone, tablet, maupun laptop.</p></div>
+    </details>
+    <details>
+      <summary>Apakah perlu mengunduh aplikasi?</summary>
+      <div class="faq-answer"><p>Tidak perlu. Kamu bisa langsung mengakses App Bertumbuh melalui browser menggunakan link aplikasi.</p></div>
+    </details>
+    <details>
+      <summary>Bagaimana cara mendapatkan akses setelah pembayaran?</summary>
+      <div class="faq-answer"><p>Setelah pembayaran berhasil, ikuti petunjuk aktivasi yang diberikan untuk mulai menggunakan akun App Bertumbuh.</p></div>
+    </details>
+    <details>
+      <summary>Apakah akan ada pembaruan fitur?</summary>
+      <div class="faq-answer"><p>Ya, App Bertumbuh akan terus dikembangkan dengan penyempurnaan dan penambahan fitur baru.</p></div>
+    </details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-row">
+      <div><a class="brand" href="#"><img class="brand-mark" src="assets/brand/logo-192.png" alt="Logo Bertumbuh"><span>App Bertumbuh</span></a><p>Teman perjalanan muslimah untuk hidup lebih produktif, terencana, dan penuh makna.</p></div>
+    </div>
+    <div class="copyright">© 2026 Usaha Bertumbuh by istiqomah. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const menu=document.getElementById('navMenu');
+  const menuToggle=document.getElementById('menuToggle');
+  const closeMenu=()=>{
+    menu.classList.remove('is-open');
+    menuToggle.setAttribute('aria-expanded','false');
+    menuToggle.setAttribute('aria-label','Buka menu');
+  };
+  menuToggle.addEventListener('click',()=>{
+    const isOpen=menu.classList.toggle('is-open');
+    menuToggle.setAttribute('aria-expanded',String(isOpen));
+    menuToggle.setAttribute('aria-label',isOpen?'Tutup menu':'Buka menu');
+  });
+  menu.querySelectorAll('a').forEach(link=>link.addEventListener('click',closeMenu));
+  document.addEventListener('click',event=>{
+    if(!menu.contains(event.target)&&!menuToggle.contains(event.target))closeMenu();
+  });
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape')closeMenu();
+  });
+  window.addEventListener('resize',()=>{
+    if(window.innerWidth>760)closeMenu();
+  });
+
+  const setupSlider=(sliderId,dotsId,prevId,nextId)=>{
+    const slider=document.getElementById(sliderId);
+    const dots=document.getElementById(dotsId);
+    if(!slider||!dots)return;
+    const slides=[...slider.children];
+    slides.forEach((_,i)=>{
+      const b=document.createElement('button');
+      b.className='slider-dot'+(i===0?' active':'');
+      b.setAttribute('aria-label','Buka slide '+(i+1));
+      b.addEventListener('click',()=>slides[i].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'}));
+      dots.appendChild(b);
+    });
+    const update=()=>{
+      const center=slider.scrollLeft+slider.clientWidth/2;
+      let active=0,best=Infinity;
+      slides.forEach((s,i)=>{
+        const c=s.offsetLeft+s.offsetWidth/2,dist=Math.abs(center-c);
+        if(dist<best){best=dist;active=i;}
+      });
+      [...dots.children].forEach((d,i)=>d.classList.toggle('active',i===active));
+    };
+    document.getElementById(prevId).addEventListener('click',()=>slider.scrollBy({left:-slider.clientWidth*.82,behavior:'smooth'}));
+    document.getElementById(nextId).addEventListener('click',()=>slider.scrollBy({left:slider.clientWidth*.82,behavior:'smooth'}));
+    slider.addEventListener('scroll',update,{passive:true});
+    window.addEventListener('resize',update);
+    update();
+  };
+  setupSlider('featureSlider','sliderDots','slidePrev','slideNext');
+  setupSlider('specialSlider','specialDots','specialPrev','specialNext');
+
+  const datePromo=document.getElementById('datePromo');
+  const datePromoLabel=document.getElementById('datePromoLabel');
+  const datePromoCode=document.getElementById('datePromoCode');
+  const datePromoInstruction=document.getElementById('datePromoInstruction');
+  const datePromoDays=document.getElementById('datePromoDays');
+  const datePromoHours=document.getElementById('datePromoHours');
+  const datePromoMinutes=document.getElementById('datePromoMinutes');
+  const datePromoSeconds=document.getElementById('datePromoSeconds');
+  const offerPrice=document.getElementById('offerPrice');
+  const offerDiscount=document.getElementById('offerDiscount');
+  const offerSavings=document.getElementById('offerSavings');
+  const jakartaDateFormatter=new Intl.DateTimeFormat('en',{timeZone:'Asia/Jakarta',year:'numeric',month:'numeric',day:'numeric'});
+  let activePromoCode='';
+  let expiredPromoCode='';
+  let promoEndMonotonic=0;
+  let promoSelected=false;
+  const updateOfferPrice=()=>{
+    offerPrice.textContent=promoSelected?'Rp79.000':'Rp99.000';
+    offerDiscount.textContent=promoSelected?'Hemat 60%':'Hemat 50%';
+    offerSavings.textContent=promoSelected?'Hemat Rp120.000 dari harga awal.':'Hemat Rp100.000 dari harga awal.';
+    datePromoCode.setAttribute('aria-pressed',String(promoSelected));
+    datePromoInstruction.textContent=promoSelected
+      ?'Kode dipilih. Masukkan kode ini saat checkout Lynk.'
+      :'Pilih kode untuk mengaktifkan harga promo Rp79.000.';
+  };
+  const createDigitHalf=(classes,value)=>{
+    const half=document.createElement('span');
+    half.className=classes;
+    const glyph=document.createElement('span');
+    glyph.className='date-promo-digit-glyph';
+    glyph.textContent=value;
+    half.appendChild(glyph);
+    return half;
+  };
+  const createDigitCard=value=>{
+    const digit=document.createElement('span');
+    digit.className='date-promo-digit';
+    digit.dataset.value=value;
+    digit.setAttribute('aria-hidden','true');
+    digit.appendChild(createDigitHalf('date-promo-digit-half date-promo-digit-half-top',value));
+    digit.appendChild(createDigitHalf('date-promo-digit-half date-promo-digit-half-bottom',value));
+    return digit;
+  };
+  const createDigitFlap=(position,current,next)=>{
+    const flap=document.createElement('span');
+    flap.className='date-promo-digit-flap date-promo-digit-flap-'+position;
+    if(position==='top'){
+      flap.appendChild(createDigitHalf('date-promo-digit-face date-promo-digit-face-top date-promo-digit-face-front',current));
+      flap.appendChild(createDigitHalf('date-promo-digit-face date-promo-digit-face-top date-promo-digit-face-back',next));
+    }else{
+      flap.appendChild(createDigitHalf('date-promo-digit-face date-promo-digit-face-bottom date-promo-digit-face-front',next));
+    }
+    return flap;
+  };
+  const setDigitCardValue=(digit,value)=>{
+    digit.querySelector('.date-promo-digit-half-top .date-promo-digit-glyph').textContent=value;
+    digit.querySelector('.date-promo-digit-half-bottom .date-promo-digit-glyph').textContent=value;
+    digit.dataset.value=value;
+  };
+  const clearDigitFlaps=digit=>{
+    digit.classList.remove('is-flipping');
+    digit.dataset.nextValue='';
+    digit.querySelectorAll('.date-promo-digit-flap').forEach(flap=>flap.remove());
+  };
+  const setTimerValueLabel=(element,value)=>{
+    const label=element.parentElement.querySelector('.date-promo-time-label').textContent.toLowerCase();
+    element.setAttribute('aria-label',value+' '+label);
+  };
+  const updateTimerValue=(element,value)=>{
+    if(!element.dataset.value){
+      element.textContent='';
+      for(const digit of value)element.appendChild(createDigitCard(digit));
+      element.dataset.value=value;
+      setTimerValueLabel(element,value);
+      return;
+    }
+    if(element.dataset.value===value)return;
+    const digits=Array.from(element.children);
+    if(digits.length!==value.length){
+      element.textContent='';
+      for(const digit of value)element.appendChild(createDigitCard(digit));
+      element.dataset.value=value;
+      setTimerValueLabel(element,value);
+      return;
+    }
+    const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    digits.forEach((digit,index)=>{
+      const next=value[index];
+      const current=digit.dataset.value;
+      if(current===next){
+        if(!digit.classList.contains('is-flipping')&&digit.querySelector('.date-promo-digit-flap')){
+          clearDigitFlaps(digit);
+          setDigitCardValue(digit,current);
+        }
+        return;
+      }
+      clearDigitFlaps(digit);
+      setDigitCardValue(digit,current);
+      if(reduceMotion){
+        setDigitCardValue(digit,next);
+        return;
+      }
+      digit.dataset.nextValue=next;
+      const topFlap=createDigitFlap('top',current,next);
+      const bottomFlap=createDigitFlap('bottom',current,next);
+      bottomFlap.addEventListener('animationend',()=>{
+        if(!digit.isConnected||!digit.classList.contains('is-flipping')||digit.dataset.nextValue!==next)return;
+        setDigitCardValue(digit,next);
+        clearDigitFlaps(digit);
+      },{once:true});
+      digit.appendChild(topFlap);
+      digit.appendChild(bottomFlap);
+      digit.classList.add('is-flipping');
+    });
+    element.dataset.value=value;
+    setTimerValueLabel(element,value);
+  };
+  const getActivePromo=(now)=>{
+    const specialLaunchStart=Date.UTC(2026,10,23)-7*60*60*1000;
+    const specialLaunchEnd=Date.UTC(2026,11,1)-7*60*60*1000;
+    if(now>=specialLaunchStart&&now<specialLaunchEnd){
+      return {code:'APPBERTUMBUH01',label:'Special Launching · November 2026',end:specialLaunchEnd};
+    }
+    const dateParts=jakartaDateFormatter.formatToParts(new Date(now));
+    const year=Number(dateParts.find(part=>part.type==='year').value);
+    const month=Number(dateParts.find(part=>part.type==='month').value);
+    const promoStart=Date.UTC(year,month-1,month)-7*60*60*1000;
+    const promoEnd=promoStart+72*60*60*1000;
+    if(now<promoStart||now>=promoEnd)return null;
+    const date=String(month).padStart(2,'0')+'/'+String(month).padStart(2,'0');
+    return {code:'BERTUMBUH'+String(month).padStart(2,'0'),label:'Promo tanggal cantik '+date,end:promoEnd};
+  };
+  const updateDatePromo=()=>{
+    const now=Date.now();
+    const candidatePromo=getActivePromo(now);
+    const candidateCode=candidatePromo?candidatePromo.code:'';
+    if(expiredPromoCode&&candidateCode!==expiredPromoCode)expiredPromoCode='';
+    const promo=candidateCode===expiredPromoCode?null:candidatePromo;
+    const code=promo?promo.code:'';
+    if(code!==activePromoCode){
+      activePromoCode=code;
+      promoSelected=false;
+      if(promo){
+        datePromoLabel.textContent=promo.label;
+        datePromoCode.textContent=code;
+        datePromoCode.setAttribute('aria-label','Pilih kode promo '+code);
+        promoEndMonotonic=performance.now()+Math.max(0,promo.end-now);
+      }else{
+        promoEndMonotonic=0;
+      }
+      updateOfferPrice();
+    }
+    datePromo.hidden=!promo;
+    if(promo){
+      const remainingMs=promoEndMonotonic-performance.now();
+      if(remainingMs<=0){
+        expiredPromoCode=promo.code;
+        activePromoCode='';
+        promoSelected=false;
+        promoEndMonotonic=0;
+        updateOfferPrice();
+        datePromo.hidden=true;
+        return;
+      }
+      const remainingSeconds=Math.ceil(remainingMs/1000);
+      const days=String(Math.floor(remainingSeconds/86400)).padStart(2,'0');
+      const hours=String(Math.floor(remainingSeconds%86400/3600)).padStart(2,'0');
+      const minutes=String(Math.floor(remainingSeconds%3600/60)).padStart(2,'0');
+      const seconds=String(remainingSeconds%60).padStart(2,'0');
+      updateTimerValue(datePromoDays,days);
+      updateTimerValue(datePromoHours,hours);
+      updateTimerValue(datePromoMinutes,minutes);
+      updateTimerValue(datePromoSeconds,seconds);
+    }
+  };
+  datePromoCode.addEventListener('click',()=>{
+    if(!activePromoCode)return;
+    promoSelected=!promoSelected;
+    updateOfferPrice();
+  });
+  updateDatePromo();
+  setInterval(updateDatePromo,1000);
+
+})();
+</script>
+
+</body>
+</html>

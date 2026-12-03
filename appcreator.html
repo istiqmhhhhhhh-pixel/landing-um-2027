@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#edf4fb">
+<meta name="description" content="Creator Bertumbuh membantumu merencanakan konten, mengembangkan akun, membangun personal brand, dan mengelola peluang dalam satu workspace.">
+<title>Creator Bertumbuh — Satu Workspace, Banyak Kemungkinan</title>
+<style>
+:root{
+  --navy:#123b68;--navy2:#1d5689;--ink:#142e4d;--muted:#6f8298;
+  --paper:#f5f8fc;--line:rgba(26,69,111,.12);--blue:#dceaf8;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1160px,calc(100% - 48px));margin:auto}
+.announcement{background:#123b68;color:#eaf3fc;text-align:center;padding:10px 16px;font-size:12px;letter-spacing:.08em}
+.nav{height:82px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:800;letter-spacing:-.04em}
+.brand-mark{width:40px;height:40px;border-radius:10px;display:block;object-fit:cover;box-shadow:0 8px 20px #173f6926}
+.navlinks{display:flex;align-items:center;gap:30px;color:#526b85;font-size:14px}
+.navlinks a:hover{color:var(--navy)}
+.nav-menu{display:contents}
+.nav-feature-links{display:none}
+.mobile-global-links{display:none}
+.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:13px 21px;background:var(--navy);color:white;font-weight:700;font-size:14px;box-shadow:0 10px 24px #123b6826;transition:.25s}
+.nav-cta:hover,.btn:hover{transform:translateY(-2px);background:#20588b}
+.menu{display:none;border:0;background:none;font-size:25px;color:var(--navy);cursor:pointer}
+.hero{position:relative;overflow:hidden;text-align:center;padding:78px 0 0;background:radial-gradient(ellipse at 50% 5%,#d9e8fb 0%,#eaf2fb 42%,#f5f8fc 78%)}
+.eyebrow{font-size:11px;letter-spacing:.22em;font-weight:800;color:#66819c;text-transform:uppercase}
+.hero h1{font-family:var(--serif);font-weight:400;letter-spacing:-.045em;line-height:1.02;font-size:clamp(48px,7.3vw,88px);max-width:900px;margin:22px auto 20px;color:#122e4e}
+.hero h1 em{font-style:italic;color:#356a9b}
+.hero-copy{font-size:17px;line-height:1.7;color:#637991;max-width:620px;margin:0 auto 28px}
+.hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.hero-actions .btn{flex:1 1 0;max-width:220px;min-width:0}
+.btn.secondary{background:#fff;color:var(--navy);border:1px solid var(--line);box-shadow:none}
+.device-stage{height:510px;position:relative;max-width:980px;margin:62px auto 0}
+.phone{position:absolute;width:225px;height:440px;border:8px solid #172b40;border-radius:38px;background:#fff;overflow:hidden;box-shadow:0 28px 55px #173b602d,0 0 0 1px #ffffffa8}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:center bottom}
+.phone:before{content:"";position:absolute;z-index:2;top:7px;left:50%;transform:translateX(-50%);width:78px;height:17px;background:#101820;border-radius:20px}
+.phone.center{width:248px;height:480px;left:50%;transform:translateX(-50%);z-index:3;top:0}
+.phone.left{left:calc(50% - 330px);top:48px;transform:rotate(-8deg);z-index:2}
+.phone.right{right:calc(50% - 330px);top:48px;transform:rotate(8deg);z-index:2}
+.phone.backleft{left:calc(50% - 480px);top:100px;transform:rotate(-13deg) scale(.86);opacity:.8}
+.phone.backright{right:calc(50% - 480px);top:100px;transform:rotate(13deg) scale(.86);opacity:.8}
+.section{padding:105px 0}
+.section#fitur{position:relative}
+.section#fitur:before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:100vw;height:1px;background:var(--line)}
+.section-head{text-align:center;max-width:690px;margin:0 auto 48px}
+.section-head h2{font:400 clamp(38px,5.5vw,62px)/1.05 var(--serif);letter-spacing:-.04em;margin:15px 0;color:#153657}
+.section-head p{color:var(--muted);line-height:1.75;font-size:16px}
+.pill{display:inline-flex;padding:8px 13px;border-radius:99px;background:#e4eef8;color:#416b92;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.feature-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.feature{position:relative;min-height:350px;border-radius:30px;padding:34px;overflow:hidden;border:1px solid #fff;box-shadow:0 16px 45px #204c7410}
+.feature:nth-child(1){background:linear-gradient(135deg,#e2effc,#f4f8fd)}
+.feature:nth-child(2){background:linear-gradient(135deg,#f7eee2,#fff8ed)}
+.feature:nth-child(3){background:linear-gradient(135deg,#e6f2f1,#f6fbfa)}
+.feature:nth-child(4){background:linear-gradient(135deg,#e9eafa,#f8f8ff)}
+.feature:nth-child(5){background:linear-gradient(135deg,#f8eaf0,#fff8fa)}
+.feature .number{font-size:11px;letter-spacing:.18em;color:#6d8399;font-weight:800}
+.feature h3{font-size:31px;letter-spacing:-.04em;margin:12px 0 8px;color:#173a60}
+.feature p{max-width:310px;color:#61788f;line-height:1.6;font-size:14px;margin:0}
+.feature .mini-phone{position:absolute;width:150px;height:285px;right:28px;bottom:-48px;border:6px solid #152e48;border-radius:26px;overflow:hidden;background:white;box-shadow:0 18px 30px #173b602c;transform:rotate(-5deg)}
+.feature:nth-child(even) .mini-phone{transform:rotate(5deg)}
+.mini-phone img{width:100%;height:100%;object-fit:cover;object-position:top}
+.feature .icon{font-size:25px;color:#285b89;margin-bottom:18px}
+.feature-link{display:inline-flex;align-items:center;justify-content:center;margin-top:0;padding:10px 16px;border:1px solid #123b68;border-radius:999px;background:#123b68;color:#fff;font-size:13px;font-weight:700;line-height:1.2;box-shadow:0 5px 12px #123b6826;transition:background .2s,border-color .2s,box-shadow .2s,transform .2s}
+.feature-link:hover{background:#20588b;border-color:#20588b;box-shadow:0 8px 18px #123b6833;transform:translateY(-2px)}
+.feature-link:active{transform:translateY(0)}
+.feature-link:focus-visible{outline:3px solid #7ba9d5;outline-offset:3px}
+.feature.wide{grid-column:1/-1;min-height:310px}
+.feature.wide .mini-phone{right:12%;width:170px;height:315px}
+.split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:70px}
+.split-copy h2{font:400 clamp(38px,5vw,58px)/1.06 var(--serif);letter-spacing:-.04em;margin:16px 0}
+.split-copy p{color:var(--muted);line-height:1.8;max-width:480px}
+.checks{list-style:none;padding:0;margin:25px 0;display:grid;gap:13px;color:#49627c;font-size:14px}
+.checks li:before{content:"✓";display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#dceaf7;color:#1d5689;font-weight:900;margin-right:10px}
+.showcase{min-height:520px;border-radius:36px;background:linear-gradient(145deg,#153e69,#2d6799);position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 25px 60px #173b6028}
+.showcase:before{content:"";position:absolute;width:420px;height:420px;border:1px solid #ffffff30;border-radius:50%;left:-100px;top:-180px}
+.showcase .phone{position:relative;width:215px;height:420px;transform:rotate(7deg);border-color:#102b47}
+.showcase .glow{position:absolute;width:250px;height:250px;background:#b9d7f64a;filter:blur(70px);border-radius:50%}
+.quote-band{padding:75px 25px;background:#e5eff9;text-align:center}
+.quote-band blockquote{font:400 clamp(24px,3vw,36px)/1.3 var(--serif);max-width:850px;margin:0 auto;color:#183a5e;letter-spacing:-.025em}
+.quote-band p{font-size:13px;color:#6d8298;margin-top:20px}
+.class-card{background:linear-gradient(125deg,#12385f,#245b8c);border-radius:34px;padding:55px;color:white;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center;overflow:hidden}
+.class-card h2{font:400 clamp(36px,5vw,56px)/1.05 var(--serif);margin:14px 0}
+.class-card p{color:#d3e2f1;line-height:1.7;max-width:520px}
+.class-card .tag{display:inline-block;padding:8px 13px;background:#f5e7b5;color:#344b60;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:.1em}
+.class-art{display:flex;justify-content:center;align-items:center;gap:12px;transform:rotate(-7deg)}
+.book{width:125px;height:180px;border-radius:9px;background:linear-gradient(145deg,#f6f2e8,#d8e5f0);box-shadow:0 15px 30px #061e3d55;display:flex;align-items:center;justify-content:center;text-align:center;color:#183b60;font:20px var(--serif);padding:15px}
+.book:nth-child(2){transform:translateY(-25px);background:linear-gradient(145deg,#245c8e,#102f52);color:white}
+.cta{padding:100px 20px;text-align:center;background:radial-gradient(ellipse at 50% 100%,#d8e8f8,transparent 65%)}
+.cta h2{font:400 clamp(42px,6vw,68px)/1.05 var(--serif);max-width:800px;margin:18px auto}
+.cta p{color:var(--muted);line-height:1.7;margin:0 auto 25px;max-width:520px}
+footer{background:#102f52;color:#dbe8f5;padding:45px 0 28px}
+.footer-row{display:flex;flex-direction:column;justify-content:center;gap:24px;align-items:center;text-align:center}
+footer .brand{width:max-content;margin-inline:auto;color:white}
+footer p{color:#a9bfd5;font-size:13px;line-height:1.7;max-width:360px;margin:12px auto 0}
+.footer-links{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;font-size:13px;color:#c2d4e5}
+.copyright{border-top:1px solid #ffffff20;margin-top:30px;padding-top:20px;color:#8fa9c2;font-size:11px;text-align:center}
+@media(max-width:760px){
+ .wrap{width:min(100% - 34px,560px)}.nav{position:relative;z-index:10;height:58px;min-height:58px;flex-wrap:nowrap;padding:6px 0}
+ .brand{gap:6px;font-size:15px}.brand-mark{width:28px;height:28px}
+ .nav-menu{position:absolute;top:calc(100% + 8px);left:0;right:0;display:none;max-height:calc(100vh - 82px);overflow-y:auto;flex-direction:column;align-items:stretch;gap:14px;padding:18px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 16px 35px #173b6020}
+ .nav-menu.is-open{display:flex}
+ .navlinks{flex-direction:column;align-items:stretch;gap:0}
+ .navlinks a{padding:12px 4px}
+ .nav-feature-links{display:grid;gap:0;border-top:1px solid var(--line);padding-top:8px}
+ .nav-feature-links a{padding:10px 4px;color:#526b85;font-size:14px}
+ .nav-feature-links a:hover{color:var(--navy)}
+ .mobile-global-links{display:grid;gap:0;border-top:1px solid var(--line);padding-top:8px}
+ .mobile-global-links a{padding:10px 4px;color:#526b85;font-size:14px}
+ .mobile-global-links a:hover{color:var(--navy)}
+ .nav-cta{width:100%;box-shadow:none}
+ .menu{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:#e4eef8;font-size:20px}
+ .hero{padding-top:60px}.hero h1{font-size:clamp(27px,8.5vw,54px);white-space:nowrap;margin:12px auto 10px}.hero-copy{font-size:12px;line-height:1.5;padding:0 8px}
+ .hero-actions{padding:0 12px}.hero-actions .btn{padding:12px 15px;font-size:13px}
+ .device-stage{height:clamp(280px,90vw,470px);margin-top:42px;max-width:100%}
+ .device-stage .phone{width:min(22%,100px);height:auto;aspect-ratio:225/440;border-width:5px;border-radius:clamp(16px,5vw,27px)}
+ .phone.center{width:min(46%,240px);height:auto;left:50%;top:0;transform:translateX(-50%);z-index:3}
+ .phone.left{width:min(28%,145px);left:12%;right:auto;top:10%;transform:rotate(-7deg);z-index:2}
+ .phone.right{width:min(28%,145px);right:12%;left:auto;top:10%;transform:rotate(7deg);z-index:2}
+ .phone.backleft{width:min(20%,100px);left:2%;right:auto;top:24%;transform:rotate(-6deg);z-index:1}
+ .phone.backright{width:min(20%,100px);right:2%;left:auto;top:24%;transform:rotate(6deg);z-index:1}
+ .phone img{object-fit:contain;object-position:top center}
+ .section{padding:75px 0}.section-head{margin-bottom:32px}.feature-grid{grid-template-columns:1fr;gap:14px}
+ .feature{min-height:315px;padding:27px;border-radius:25px}.feature.wide{grid-column:auto}.feature .mini-phone{width:130px;height:250px;right:18px;bottom:-45px}
+ .feature h3{font-size:27px}.feature p{max-width:210px}.split{grid-template-columns:1fr;gap:35px}
+ .showcase{min-height:430px}.showcase .phone{width:min(60vw,215px);height:auto;aspect-ratio:215/420;transform:none}
+ .class-card{grid-template-columns:1fr;padding:34px 27px}.class-art{margin-top:12px;gap:7px;transform:rotate(-4deg)}.book{width:min(26vw,105px);height:min(38vw,150px);padding:10px;font-size:clamp(15px,4vw,20px)}
+ .footer-row{flex-direction:column}.cta{padding:75px 20px}
+}
+
+/* Horizontal feature slides */
+.feature-slider-wrap{position:relative}
+.feature-slider{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:8px 3px 24px}
+.feature-slider::-webkit-scrollbar{display:none}
+.feature-slide{flex:0 0 min(78%,760px);min-height:420px;scroll-snap-align:center;border:1px solid #fff;border-radius:32px;overflow:hidden;display:grid;grid-template-columns:1fr .9fr;align-items:center;background:linear-gradient(135deg,#e2edf9,#f8fbff);box-shadow:0 16px 45px #204c7410}
+.feature-slide:nth-child(2){background:linear-gradient(135deg,#e9f2f8,#dce9f6)}
+.feature-slide:nth-child(3){background:linear-gradient(135deg,#e6f0f3,#f7f9fc)}
+.feature-slide:nth-child(4){background:linear-gradient(135deg,#f7eee2,#fff8ed)}
+.feature-slide:nth-child(5){background:linear-gradient(135deg,#f4eaf0,#fff8fb)}
+.slide-copy{padding:38px}
+.slide-kicker{font-size:11px;letter-spacing:.18em;font-weight:800;color:#66819c}
+.slide-copy h3{font:400 clamp(30px,4vw,45px)/1.06 var(--serif);letter-spacing:-.035em;color:#153657;margin:14px 0}
+.slide-copy p{font-size:14px;line-height:1.75;color:#637991;max-width:330px;margin:0 0 10px}
+.special-list{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px;color:#49627c;font-size:14px;line-height:1.5}
+.special-list li:before{content:"✓";display:inline-grid;place-items:center;width:22px;height:22px;margin-right:10px;border-radius:50%;background:#dceaf7;color:#1d5689;font-weight:900;vertical-align:middle}
+.special-slide{flex:0 0 min(31%,360px);min-height:0;display:flex;flex-direction:column;align-items:stretch;background:#fff;border:1px solid #e2ebf4;border-radius:27px;box-shadow:0 14px 35px #204c7410}
+.special-slide .slide-device{width:100%;height:280px;flex:none;padding:16px;background:linear-gradient(145deg,#dceaf7,#f5f8fc)}
+.special-slide .slide-phone{height:100%;aspect-ratio:828/1792;border-width:5px;border-radius:22px}
+.special-slide .slide-phone img{top:0;height:100%;object-fit:contain;object-position:center}
+.special-slide .slide-copy{padding:22px 24px;min-height:140px}
+.special-slide .slide-copy h3{font-size:21px;line-height:1.2;margin:0 0 10px}
+.special-slide .slide-copy p{font-size:13px;line-height:1.65;margin:0}
+.special-slide .special-list{margin:0;gap:8px;font-size:13px}
+.special-slide .special-list li:before{width:20px;height:20px}
+.slide-device{height:380px;display:flex;align-items:center;justify-content:center;padding:18px;overflow:hidden}
+.slide-phone{position:relative;height:100%;aspect-ratio:225/440;overflow:hidden;border:7px solid #142c45;border-radius:31px;box-shadow:0 18px 35px #173b6028;background:white}
+.slide-phone img{position:relative;top:-6%;display:block;width:100%;height:auto;max-width:none;border:0;border-radius:0;object-fit:contain;object-position:top center}
+.slider-controls{display:flex;align-items:center;justify-content:center;gap:12px;margin:6px auto 0}
+.slider-btn{width:42px;height:42px;border-radius:50%;border:1px solid #cbdbea;background:white;color:#173e67;font-size:20px;cursor:pointer}
+.slider-dots{display:flex;gap:7px}
+.slider-dot{width:7px;height:7px;border:0;border-radius:10px;background:#c1d1e1;padding:0;cursor:pointer}
+.slider-dot.active{width:24px;background:#245d91}
+.core-section{padding:95px 0;background:linear-gradient(180deg,#edf4fb 0%,#f7f9fc 100%)}
+.core-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.core-card{background:white;border:1px solid #e2ebf4;border-radius:27px;overflow:hidden;box-shadow:0 14px 35px #204c7410}
+.core-image{height:310px;background:linear-gradient(145deg,#dceaf7,#f5f8fc);display:flex;align-items:flex-end;justify-content:center;padding:20px 20px 0;overflow:hidden}
+.core-image img{height:100%;max-width:100%;object-fit:contain;object-position:bottom;border:6px solid #142c45;border-bottom:0;border-radius:25px 25px 0 0;box-shadow:0 12px 25px #173b6028}
+.core-copy{padding:24px}
+.core-copy .slide-kicker{color:#66819c}
+.core-copy h3{font-size:21px;line-height:1.2;margin:10px 0;color:#173a60;letter-spacing:-.03em}
+.core-copy p{font-size:13px;line-height:1.65;color:#6b8096;margin:0}
+.core-slider-controls{display:none}
+.core-slider-controls .slider-btn:disabled{opacity:.45;cursor:default}
+.core-cta{display:flex;justify-content:center;margin-top:12px}
+.core-cta .feature-link{margin-inline:auto;padding:14px 24px;font-size:15px;text-align:center}
+.carousel-controls{display:none}
+.carousel-controls button{width:38px;height:38px;border:1px solid #cbdbea;border-radius:50%;background:#fff;color:#173e67;font-size:21px;line-height:1;cursor:pointer}
+.carousel-controls button:disabled{opacity:.42;cursor:default}
+.carousel-gesture{display:flex;align-items:center;gap:7px;color:#6f8298;font-size:13px}
+@media(max-width:760px){
+ .core-section{padding-bottom:58px}
+ .quote-band blockquote{font-size:clamp(20px,5.5vw,26px)}
+ .feature-slide{flex:0 0 88%;grid-template-columns:1fr;min-height:0}
+ .slide-copy{padding:27px 26px 4px;text-align:center}
+ .slide-copy h3{margin:0 0 6px}
+ .slide-copy p{margin:0 auto 10px}
+ .special-list{width:max-content;max-width:100%;margin:16px auto 0;text-align:left;gap:9px;font-size:13px}
+ .slide-device{height:clamp(210px,56vw,260px);padding:8px 12px 0;align-items:flex-start}
+ .slide-phone{width:min(42vw,230px);height:auto;aspect-ratio:225/440;box-sizing:border-box}
+ .special-slide{flex:0 0 88%}
+ .special-slide .slide-device{height:clamp(230px,70vw,290px);padding:14px}
+ .special-slide .slide-phone{width:auto;height:100%;aspect-ratio:828/1792}
+ .special-slide .slide-copy{padding:20px 22px;min-height:0;text-align:left}
+ .special-slide .slide-copy h3{font-size:19px;margin:0 0 8px}
+ .special-slide .special-list{width:auto;max-width:none;margin:0;text-align:left;gap:8px;font-size:13px}
+ .core-grid{display:flex;gap:16px;margin-inline:-17px;padding:4px 17px 40px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:17px;scrollbar-width:none}
+ .core-cta{margin-top:30px}
+ .core-cta{margin-top:18px}
+ .core-grid::-webkit-scrollbar{display:none}
+ .core-card{display:grid;flex:0 0 88%;grid-template-columns:42% 1fr;min-height:220px;scroll-snap-align:start}
+ .core-image{height:100%;min-height:220px;padding:14px 10px;align-items:center}
+ .core-image img{height:auto;max-height:100%;max-width:100%;object-fit:contain;border:5px solid #142c45;border-radius:20px}
+ .core-copy{padding:22px 16px;min-width:0}
+ .core-copy h3{font-size:18px}
+ .carousel-controls{display:flex;align-items:center;justify-content:center;gap:14px;margin:-20px auto 30px}
+ .core-cta{margin-top:0}
+}
+@media(max-width:420px){
+ .nav{gap:8px}.brand{gap:5px;font-size:14px}.brand-mark{width:26px;height:26px}
+ .nav-cta{padding:12px 16px;font-size:12px;white-space:nowrap}
+ .eyebrow{font-size:9px;letter-spacing:.16em}
+ .hero-actions{gap:6px;flex-wrap:nowrap}.hero-actions .btn{padding:10px 6px;font-size:clamp(10px,2.8vw,11px);white-space:nowrap}
+ .feature-slide{flex-basis:94%}.slide-copy{padding:24px 22px 4px}
+ .special-slide{flex-basis:94%}
+ .core-card{flex-basis:94%;grid-template-columns:1fr}
+ .core-image{height:clamp(230px,70vw,290px);min-height:0;padding:14px}
+ .core-copy{padding:20px}
+ .book{width:min(21vw,80px);height:min(32vw,122px);padding:8px;font-size:clamp(13px,3.8vw,15px)}
+}
+@media(max-width:360px){
+ .brand{font-size:13px}
+}
+
+/* Creator Bertumbuh landing page */
+.hero h1{white-space:normal}
+.core-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.core-image img{width:auto;max-width:100%;object-fit:contain;object-position:top;border:5px solid #142c45;border-bottom:0;border-radius:22px 22px 0 0}
+.core-copy{display:flex;flex-direction:column;align-items:flex-start}
+.core-copy h3{margin:8px 0 10px;color:#173a60;font-size:23px;line-height:1.2}
+.core-copy p{font-size:14px;line-height:1.7}
+.more-section{padding:95px 0;background:#fff}
+.more-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.more-card{overflow:hidden;border:1px solid #e2ebf4;border-radius:25px;background:#fff;box-shadow:0 14px 35px #204c7410}
+.more-image{height:300px;display:flex;align-items:flex-end;justify-content:center;padding:14px 14px 0;overflow:hidden;background:linear-gradient(145deg,#dceaf7,#f5f8fc)}
+.more-image img{height:100%;width:auto;max-width:100%;object-fit:contain;object-position:top;border:5px solid #142c45;border-bottom:0;border-radius:22px 22px 0 0;box-shadow:0 12px 25px #173b6028}
+.more-copy{padding:22px}
+.more-copy h3{font-size:20px;line-height:1.25;color:#173a60;margin:0 0 9px}
+.more-copy p{color:#6b8096;font-size:13px;line-height:1.7;margin:0}
+.more-hint{display:none}
+.cta .pill{background:transparent;color:#123b68}
+.cta h2{color:#153657}
+.cta .btn{margin-top:5px}
+.quote-band strong{display:block;margin-top:24px;color:#183a5e;font-size:13px;letter-spacing:.14em}
+.quote-band .tagline{margin:7px 0 0;font-size:12px;letter-spacing:.1em}
+@media(max-width:760px){
+ .core-grid{display:flex;gap:16px;margin-inline:-17px;padding:4px 17px 40px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:17px;scrollbar-width:none}
+ .core-grid::-webkit-scrollbar{display:none}
+ .core-card{display:flex;flex-direction:column;flex:0 0 88%;scroll-snap-align:start}
+ .core-image{height:280px;min-height:0;padding:14px 10px 0;align-items:flex-end}
+ .core-image img{height:100%;max-height:100%;max-width:100%}
+ .core-copy{padding:22px}
+ .core-slider-controls{display:none}
+ .more-section{padding:70px 0 55px}
+ .more-grid{display:flex;gap:16px;margin-inline:-17px;padding:4px 17px 32px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:17px;scrollbar-width:none}
+ .more-grid::-webkit-scrollbar{display:none}
+ .more-card{display:flex;flex:0 0 82%;flex-direction:column;scroll-snap-align:start}
+ .more-image{height:280px}
+ .more-hint{display:block;margin:-15px 0 15px;text-align:center;color:#6f8298;font-size:13px}
+ .hero h1{font-size:clamp(34px,8vw,58px)}
+}
+@media(max-width:420px){
+ .core-card{flex-basis:94%}
+ .core-image{height:250px}
+ .more-card{flex-basis:92%}
+ .more-image{height:250px}
+ .hero h1{font-size:clamp(30px,8.8vw,38px)}
+}
+
+/* Promo card */
+.launch-offer{
+ width:min(1040px,calc(100% - 48px));margin:18px auto 64px;padding:clamp(28px,6vw,64px);
+ border:1px solid #d6e4f1;border-radius:32px;background:linear-gradient(145deg,#fff,#f4f8fc);
+ box-shadow:0 22px 55px #204c7412
+}
+.offer-card{text-align:center}
+.offer-kicker{display:flex;align-items:center;justify-content:center;gap:14px;margin:0;color:#153657;font-size:12px;font-weight:800;letter-spacing:.24em;text-transform:uppercase}
+.offer-kicker:before,.offer-kicker:after{content:"";width:min(12vw,90px);height:1px;background:#d6e1eb}
+.offer-old-price{display:block;margin:28px 0 10px;color:#718094;font-size:clamp(24px,4vw,38px);text-decoration:line-through;text-decoration-thickness:2px}
+.offer-price{display:block;color:#102f52;font-size:clamp(58px,10vw,112px);font-weight:850;letter-spacing:-.065em;line-height:1}
+.offer-discount{display:inline-block;margin-top:18px;padding:11px 22px;border-radius:999px;background:#e6eff8;color:#123b68;font-size:clamp(18px,3vw,30px);font-weight:800}
+.offer-savings{margin:24px 0 0;color:#64788e;font-size:clamp(15px,2.2vw,22px);line-height:1.5}
+.date-promo{width:min(560px,100%);margin:28px auto 0;padding:20px;border:1px solid #cbdbea;border-radius:20px;background:#f4f8fc}
+.date-promo[hidden]{display:none}
+.date-promo-label{margin:0 0 10px;color:#245d91;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.date-promo-code{min-height:48px;padding:0 20px;border:1px dashed #91aec8;border-radius:12px;background:#fff;color:#123b68;font:800 18px var(--sans);letter-spacing:.12em;cursor:pointer;transition:.2s}
+.date-promo-code:hover,.date-promo-code[aria-pressed="true"]{border-color:#245d91;background:#e6eff8}
+.date-promo-code:focus-visible{outline:3px solid #7ba9d5;outline-offset:3px}
+.date-promo-instruction{margin:10px 0 0;color:#637991;font-size:13px;line-height:1.5}
+.date-promo-countdown{display:flex;align-items:flex-start;justify-content:center;gap:8px;margin:14px 0 0}
+.date-promo-time-unit{display:grid;gap:5px;text-align:center}
+.date-promo-time-value{display:grid;min-width:52px;height:58px;place-items:center;border-radius:8px;background:#123b68;box-shadow:0 6px 14px #123b6826;color:#fff;font-size:26px;font-variant-numeric:tabular-nums;font-weight:800}
+.date-promo-time-label{color:#637991;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.date-promo-time-separator{padding-top:14px;color:#245d91;font-size:24px;font-weight:800}
+.offer-divider{height:1px;margin:36px 0;background:#dce5ed}
+.offer-benefits-title{margin:0 0 18px;color:#153657;font-size:20px;font-weight:800}
+.offer-benefits{display:grid;max-width:800px;gap:15px;margin:0 auto;padding:0;list-style:none;text-align:left;color:#263b50;font-size:clamp(15px,2vw,20px);line-height:1.5}
+.offer-benefits li{position:relative;padding-left:42px}
+.offer-benefits li:before{position:absolute;top:0;left:0;display:grid;width:28px;height:28px;place-items:center;border-radius:50%;background:#e6eff8;color:#123b68;content:"✓";font-size:17px;font-weight:900}
+.offer-buy-button{display:flex;min-height:70px;align-items:center;justify-content:center;gap:12px;border-radius:999px;background:#102f52;color:#fff;font-size:clamp(18px,2.7vw,28px);font-weight:800;box-shadow:0 10px 24px #123b6826;transition:.2s}
+.offer-buy-button:hover{transform:translateY(-2px);background:#20588b}
+.offer-buy-button:focus-visible{outline:3px solid #7ba9d5;outline-offset:4px}
+.offer-payment-note{margin:28px 0 0;color:#64788e;font-size:clamp(13px,1.8vw,18px);line-height:1.5}
+@media(max-width:760px){
+ .launch-offer{width:calc(100% - 34px);margin:8px auto 48px;padding:30px 22px;border-radius:26px}
+ .offer-kicker{gap:8px;font-size:10px;letter-spacing:.15em}
+ .offer-kicker:before,.offer-kicker:after{width:18px}
+ .offer-old-price{margin:25px 0 8px;font-size:clamp(24px,7vw,34px)}
+ .offer-price{font-size:clamp(58px,16vw,86px)}
+ .offer-discount{margin-top:14px;padding:9px 18px;font-size:20px}
+ .offer-savings{margin-top:18px;font-size:15px}
+ .date-promo{margin-top:22px;padding:16px 12px;border-radius:18px}
+ .date-promo-code{min-height:44px;font-size:16px}
+ .date-promo-instruction{font-size:12px}
+ .date-promo-countdown{gap:6px}
+ .date-promo-time-value{min-width:46px;height:52px;font-size:23px}
+ .date-promo-time-separator{padding-top:12px;font-size:21px}
+ .date-promo-time-label{font-size:9px}
+ .offer-divider{margin:26px 0}
+ .offer-benefits-title{font-size:19px}
+ .offer-benefits{gap:14px;font-size:15px}
+ .offer-benefits li{padding-left:36px}
+ .offer-benefits li:before{width:25px;height:25px;font-size:15px}
+ .offer-buy-button{min-height:58px;font-size:17px}
+ .offer-payment-note{margin-top:20px;font-size:13px}
+}
+@media(max-width:420px){
+ .date-promo-countdown{gap:4px}
+ .date-promo-time-value{min-width:38px;height:46px;font-size:19px}
+ .date-promo-time-separator{padding-top:10px;font-size:18px}
+}
+.offer-faq{width:min(880px,calc(100% - 48px));margin:0 auto 100px}
+.offer-faq h2{margin:0 0 24px;text-align:center;color:#153657;font:400 clamp(28px,4vw,38px)/1.15 var(--serif)}
+.offer-faq-list{border-top:1px solid #dce5ed}
+.offer-faq-item{border-bottom:1px solid #dce5ed}
+.offer-faq-item summary{position:relative;padding:19px 42px 19px 0;color:#173a60;font-size:16px;font-weight:700;line-height:1.5;list-style:none;cursor:pointer}
+.offer-faq-item summary::-webkit-details-marker{display:none}
+.offer-faq-item summary:after{position:absolute;top:50%;right:5px;color:#245d91;content:"+";font-size:24px;font-weight:400;line-height:1;transform:translateY(-50%);transition:transform .2s}
+.offer-faq-item[open] summary:after{transform:translateY(-50%) rotate(45deg)}
+.offer-faq-item summary:focus-visible{outline:3px solid #7ba9d5;outline-offset:3px}
+.offer-faq-item p{margin:0;padding:0 42px 19px 0;color:#637991;font-size:15px;line-height:1.7}
+@media(max-width:760px){
+ .offer-faq{width:calc(100% - 40px);margin:0 auto 72px}
+ .offer-faq h2{margin-bottom:18px}
+ .offer-faq-item summary{padding:16px 36px 16px 0;font-size:15px}
+ .offer-faq-item p{padding:0 36px 16px 0;font-size:14px}
+}
+
+</style>
+</head>
+<body>
+<header class="wrap nav">
+  <a class="brand" href="#"><img class="brand-mark" src="assets/creator/beranda/logo.png" alt="Logo Creator Bertumbuh"><span>APP CREATOR</span></a>
+  <div class="nav-menu" id="navMenu">
+    <nav class="navlinks" aria-label="Navigasi utama">
+      <a href="#fitur-unggulan">Fitur Unggulan</a><a href="#fitur-lainnya">Fitur Lainnya</a><a href="#tentang">Tentang App Creator</a>
+    </nav>
+    <nav class="mobile-global-links" aria-label="Navigasi website">
+      <a href="index.html#tentang">Tentang</a>
+      <a href="index.html#karya">Karya &amp; Produk</a>
+      <a href="index.html#nilai">Nilai Kami</a>
+      <a href="founder.html">Founder</a>
+      <a href="index.html#program">Program Bertumbuh</a>
+      <a href="appbertumbuh.html">Aplikasi Bertumbuh</a>
+      <a href="freebook.html">Ebook Gratis</a>
+    </nav>
+    <a class="nav-cta" href="#harga">UNDUH APP CREATOR ↗</a>
+  </div>
+  <button class="menu" id="menuToggle" type="button" aria-label="Buka menu" aria-controls="navMenu" aria-expanded="false">☰</button>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">YOUR APP CREATOR WORKSPACE</div>
+    <h1>Jadi Content Creator,<br><em>Berkarya Tanpa Batas.</em></h1>
+    <p class="hero-copy">Satu workspace untuk merencanakan konten, mengembangkan akun, membangun personal brand, dan membuka peluang penghasilan.</p>
+    <div class="hero-actions"><a class="btn" href="#harga">UNDUH APP</a><a class="btn secondary" href="#fitur-unggulan">JELAJAHI FITUR</a></div>
+  </div>
+  <div class="device-stage" aria-label="Preview workspace Creator Bertumbuh">
+    <div class="phone backleft"><img src="assets/creator/konten/Bank%20Konten%20dengan%20Filter%20Lengkap.png" alt="Preview Bank Konten Creator Bertumbuh"></div>
+    <div class="phone left"><img src="assets/creator/konten/template%20naskah.png" alt="Preview workspace Buat Konten"></div>
+    <div class="phone center"><img src="assets/creator/beranda/Dasbor%20Creator%20Bertumbuh_%20Streak%2020%20Hari.png" alt="Preview Beranda Creator Bertumbuh"></div>
+    <div class="phone right"><img src="assets/creator/kalender-konten/Kalender%20Konten%20November%202026.png" alt="Preview Kalender Konten"></div>
+    <div class="phone backright"><img src="assets/creator/media-kit/Kartu%20Tarif%20Kolaborasi%20Rania%20Putri.png" alt="Preview Creator Media Kit dan Rate Card"></div>
+  </div>
+</section>
+
+<section class="core-section" id="fitur-unggulan">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="pill">Fitur unggulan</span>
+      <h2>Semua Kebutuhan Content Creator dalam Satu Workspace</h2>
+      <p>Mulai dari mencari ide hingga mempublikasikan konten. Kelola perjalanan kreatifmu dengan lebih terorganisir.</p>
+    </div>
+    <div class="core-grid" id="coreGrid">
+      <article class="core-card">
+        <div class="core-image"><img src="assets/creator/beranda/Dasbor%20Creator%20Bertumbuh_%20Streak%2020%20Hari.png" alt="Preview Beranda Creator Bertumbuh"></div>
+        <div class="core-copy"><div class="slide-kicker">01. BERANDA</div><h3>Semua Aktivitas Creator dalam Satu Tampilan</h3><p>Pantau progres berkarya, target harian, checklist aktivitas, jadwal terdekat, hingga ringkasan perkembangan akun dalam satu dashboard.</p></div>
+      </article>
+      <article class="core-card">
+        <div class="core-image"><img src="assets/creator/konten/template%20naskah.png" alt="Preview Workspace Buat Konten"></div>
+        <div class="core-copy"><div class="slide-kicker">02. BUAT KONTEN</div><h3>Dari Ide Menjadi Konten Siap Publikasi</h3><p>Susun naskah konten berdasarkan format Reels, Carousel, Single Post, dan Story. Simpan hook, poin pembahasan, serta CTA agar proses produksi lebih terarah.</p></div>
+      </article>
+      <article class="core-card">
+        <div class="core-image"><img src="assets/creator/kalender-konten/Kalender%20Konten%20November%202026.png" alt="Preview Kalender Konten"></div>
+        <div class="core-copy"><div class="slide-kicker">03. KALENDER KONTEN</div><h3>Atur Jadwal, Jaga Konsistensi Posting</h3><p>Rencanakan publikasi konten melalui tampilan kalender, daftar, dan papan Kanban. Pantau tahapan dari Draft, Dijadwalkan, Editing, Siap Publish, hingga Terpublikasi.</p></div>
+      </article>
+      <article class="core-card">
+        <div class="core-image"><img src="assets/creator/konten/Bank%20Konten%20dengan%20Filter%20Lengkap.png" alt="Preview Bank Konten"></div>
+        <div class="core-copy"><div class="slide-kicker">04. BANK KONTEN</div><h3>Jangan Biarkan Ide Bagus Hilang Begitu Saja</h3><p>Simpan dan organisasikan seluruh ide, naskah, referensi, serta konsep konten dalam satu tempat. Kapan pun siap berkarya, semua bahan sudah tersedia.</p></div>
+      </article>
+    </div>
+    <div class="carousel-controls" data-carousel-controls="coreGrid" aria-label="Navigasi fitur unggulan">
+      <button type="button" data-carousel-direction="-1" aria-label="Foto fitur sebelumnya">‹</button>
+      <span class="carousel-gesture">Geser foto</span>
+      <button type="button" data-carousel-direction="1" aria-label="Foto fitur berikutnya">›</button>
+    </div>
+    <div class="core-cta"><a class="feature-link" href="creator-fiturunggulan.html">Jelajahi Semua Fitur Unggulan ↗</a></div>
+  </div>
+</section>
+
+<section class="more-section" id="fitur-lainnya">
+  <div class="wrap">
+  <div class="section-head">
+    <span class="pill">Fitur lainnya</span>
+    <h2>Kembangkan Akun, Bangun Peluang, Tingkatkan Penghasilan</h2>
+    <p>Bukan hanya membantu membuat konten, Creator Bertumbuh juga menemani perjalananmu membangun personal brand dan mengembangkan bisnis sebagai content creator.</p>
+  </div>
+  <div class="more-grid" id="moreGrid">
+    <article class="more-card">
+      <div class="more-image"><img src="assets/creator/target/Dasbor%20Analisis%20Target%20Kreator.png" alt="Preview Target Creator"></div>
+      <div class="more-copy"><div class="slide-kicker">TARGET CREATOR</div><h3>Punya Target, Punya Arah Pertumbuhan</h3><p>Tetapkan target posting, pertumbuhan followers, reach, penjualan produk, hingga kerja sama brand. Catat perkembangan dan evaluasi pencapaian secara berkala.</p></div>
+    </article>
+    <article class="more-card">
+      <div class="more-image"><img src="assets/creator/akademi/edukasi.png" alt="Preview Creator Academy"></div>
+      <div class="more-copy"><div class="slide-kicker">CREATOR ACADEMY</div><h3>Belajar Berkarya dan Menghasilkan dari Konten</h3><p>Ruang belajar untuk memahami dunia content creator. Pelajari strategi membuat konten, membangun audiens, mengembangkan akun, endorsement, affiliate, dan monetisasi.</p></div>
+    </article>
+    <article class="more-card">
+      <div class="more-image"><img src="assets/creator/riset/Tampilan%20Competitor%20Tips%20Konten.png" alt="Preview Research dan Competitor"></div>
+      <div class="more-copy"><div class="slide-kicker">RESEARCH &amp; COMPETITOR</div><h3>Riset Lebih Terarah, Temukan Peluang Konten</h3><p>Catat akun kompetitor, amati strategi konten, pelajari performa, dan kumpulkan inspirasi untuk menemukan peluang pengembangan akunmu.</p></div>
+    </article>
+    <article class="more-card">
+      <div class="more-image"><img src="assets/creator/kolaborasi/Dasbor%20Kolaborasi%20Creator%20Bertumbuh.png" alt="Preview Collaboration Manager"></div>
+      <div class="more-copy"><div class="slide-kicker">COLLABORATION</div><h3>Kelola Kerja Sama Brand Lebih Profesional</h3><p>Catat setiap kerja sama mulai dari penawaran, brief, deliverables, timeline, hingga pembayaran. Pantau paid partnership, barter value, dan riwayat kolaborasi dalam satu tempat.</p></div>
+    </article>
+    <article class="more-card">
+      <div class="more-image"><img src="assets/creator/media-kit/Kartu%20Tarif%20Kolaborasi%20Rania%20Putri.png" alt="Preview Creator Media Kit dan Rate Card"></div>
+      <div class="more-copy"><div class="slide-kicker">RATE CARD</div><h3>Tampilkan Nilai dan Profesionalitasmu</h3><p>Buat media kit dan rate card digital berisi profil creator, statistik akun, daftar layanan, harga kerja sama, serta ketentuan kolaborasi. Siap dibagikan kepada calon brand partner.</p></div>
+    </article>
+    <article class="more-card">
+      <div class="more-image"><img src="assets/creator/iklan/Dashboard%20Analitik%20Iklan%20Creator%20Bertumbuh.png" alt="Preview Ads Budgeting"></div>
+      <div class="more-copy"><div class="slide-kicker">ADS BUDGETING</div><h3>Kelola Anggaran, Evaluasi Performa Iklan</h3><p>Catat budget iklan, pengeluaran harian, performa campaign, klik, konversi, hingga ROAS. Bantu evaluasi penggunaan anggaran agar strategi promosi lebih terukur.</p></div>
+    </article>
+  </div>
+  <div class="carousel-controls" data-carousel-controls="moreGrid" aria-label="Navigasi fitur lainnya">
+    <button type="button" data-carousel-direction="-1" aria-label="Foto fitur sebelumnya">‹</button>
+    <span class="carousel-gesture">Geser foto</span>
+    <button type="button" data-carousel-direction="1" aria-label="Foto fitur berikutnya">›</button>
+  </div>
+  <div class="core-cta"><a class="feature-link" href="fiturlain.html">Jelajahi Semua Fitur Lainnya ↗</a></div>
+  </div>
+</section>
+
+<section class="cta" id="tentang">
+  <div class="wrap">
+    <span class="pill">Satu workspace, banyak kemungkinan</span>
+    <h2>Bangun Perjalanan Creatormu Bersama App Creator Bertumbuh</h2>
+    <p>Tidak harus langsung punya jutaan followers untuk mulai menjadi creator yang profesional. Mulai dari satu ide, satu konten, satu langkah kecil yang konsisten. Susun strategi, kenali perkembangan akun, dan buka lebih banyak peluang untuk bertumbuh.</p>
+    <a class="btn" href="#harga">DAPATKAN APP CREATOR BERTUMBUH</a>
+  </div>
+</section>
+
+<section class="launch-offer" id="harga" aria-labelledby="launchOfferTitle">
+  <div class="offer-card">
+    <h2 class="offer-kicker" id="launchOfferTitle">Waktunya Creator Naik Level</h2>
+    <span class="offer-old-price">Rp399.000</span>
+    <span class="offer-price" id="offerPrice">Rp129.000</span>
+    <span class="offer-discount" id="offerDiscount">Hemat 68%</span>
+    <p class="offer-savings" id="offerSavings">Hemat Rp270.000 dari harga awal.</p>
+
+    <div class="date-promo" id="datePromo" hidden>
+      <p class="date-promo-label" id="datePromoLabel">Promo tanggal cantik</p>
+      <button class="date-promo-code" id="datePromoCode" type="button" aria-pressed="false"></button>
+      <p class="date-promo-instruction" id="datePromoInstruction">Pilih kode untuk mengaktifkan harga promo Rp99.000.</p>
+      <p class="date-promo-instruction">Promo berakhir dalam:</p>
+      <div class="date-promo-countdown" id="datePromoCountdown" role="timer" aria-label="Waktu promo tersisa">
+        <span class="date-promo-time-unit"><span class="date-promo-time-value" id="datePromoDays">00</span><span class="date-promo-time-label">Hari</span></span>
+        <span class="date-promo-time-separator" aria-hidden="true">:</span>
+        <span class="date-promo-time-unit"><span class="date-promo-time-value" id="datePromoHours">00</span><span class="date-promo-time-label">Jam</span></span>
+        <span class="date-promo-time-separator" aria-hidden="true">:</span>
+        <span class="date-promo-time-unit"><span class="date-promo-time-value" id="datePromoMinutes">00</span><span class="date-promo-time-label">Menit</span></span>
+        <span class="date-promo-time-separator" aria-hidden="true">:</span>
+        <span class="date-promo-time-unit"><span class="date-promo-time-value" id="datePromoSeconds">00</span><span class="date-promo-time-label">Detik</span></span>
+      </div>
+    </div>
+
+    <div class="offer-divider"></div>
+    <h2 class="offer-benefits-title">Keuntungan yang Kamu Dapatkan</h2>
+    <ul class="offer-benefits">
+      <li>Akses seluruh fitur App Creator</li>
+      <li>Tools praktis untuk mengelola aktivitas content creator.</li>
+      <li>Satu kali pembayaran, akses seumur hidup.</li>
+      <li>Tanpa biaya langganan bulanan.</li>
+      <li>Mendapatkan update dan pengembangan fitur ke depannya.</li>
+    </ul>
+    <div class="offer-divider"></div>
+    <a class="offer-buy-button" href="https://lynk.id/istiqmhhhhhhh/glg4AXq/checkout">Beli Sekarang</a>
+    <p class="offer-payment-note">Pembayaran melalui Lynk · 1x beli</p>
+  </div>
+</section>
+
+<section class="offer-faq" aria-labelledby="offerFaqTitle">
+  <h2 id="offerFaqTitle">Pertanyaan yang Sering Ditanyakan</h2>
+  <div class="offer-faq-list">
+    <details class="offer-faq-item">
+      <summary>Apakah Creator Bertumbuh bisa digunakan di semua perangkat?</summary>
+      <p>Ya! Bisa diakses melalui smartphone, tablet, laptop, maupun desktop.</p>
+    </details>
+    <details class="offer-faq-item">
+      <summary>Apakah data bisa diakses dari beberapa perangkat?</summary>
+      <p>Bisa. Data tersimpan secara online sehingga kamu dapat membuka aplikasi dari beberapa perangkat dengan data yang sama.</p>
+    </details>
+    <details class="offer-faq-item">
+      <summary>Apakah akses berlaku selamanya?</summary>
+      <p>Ya, cukup satu kali pembayaran untuk mendapatkan akses seumur hidup.</p>
+    </details>
+    <details class="offer-faq-item">
+      <summary>Apakah ada biaya langganan bulanan?</summary>
+      <p>Tidak ada biaya langganan bulanan maupun tahunan.</p>
+    </details>
+    <details class="offer-faq-item">
+      <summary>Apakah akan mendapatkan pembaruan fitur?</summary>
+      <p>Ya, kamu akan mendapatkan pembaruan dan pengembangan fitur Creator Bertumbuh ke depannya.</p>
+    </details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-row">
+      <div><a class="brand" href="#"><img class="brand-mark" src="assets/creator/beranda/logo.png" alt="Logo Creator Bertumbuh"><span>APP CREATOR BERTUMBUH</span></a><p>Create. Grow. Earn.</p></div>
+    </div>
+    <div class="copyright">© 2026 Creator Bertumbuh by istiqomah. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const menu=document.getElementById('navMenu');
+  const menuToggle=document.getElementById('menuToggle');
+  const closeMenu=()=>{
+    menu.classList.remove('is-open');
+    menuToggle.setAttribute('aria-expanded','false');
+    menuToggle.setAttribute('aria-label','Buka menu');
+  };
+  menuToggle.addEventListener('click',()=>{
+    const isOpen=menu.classList.toggle('is-open');
+    menuToggle.setAttribute('aria-expanded',String(isOpen));
+    menuToggle.setAttribute('aria-label',isOpen?'Tutup menu':'Buka menu');
+  });
+  menu.querySelectorAll('a').forEach(link=>link.addEventListener('click',closeMenu));
+  document.addEventListener('click',event=>{
+    if(!menu.contains(event.target)&&!menuToggle.contains(event.target))closeMenu();
+  });
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape')closeMenu();
+  });
+  window.addEventListener('resize',()=>{
+    if(window.innerWidth>760)closeMenu();
+  });
+
+  document.querySelectorAll('[data-carousel-controls]').forEach(controls=>{
+    const slider=document.getElementById(controls.dataset.carouselControls);
+    if(!slider)return;
+    const buttons=[...controls.querySelectorAll('[data-carousel-direction]')];
+    const update=()=>{
+      const maxScroll=slider.scrollWidth-slider.clientWidth;
+      buttons.forEach(button=>{
+        const direction=Number(button.dataset.carouselDirection);
+        button.disabled=direction<0?slider.scrollLeft<=1:slider.scrollLeft>=maxScroll-1;
+      });
+    };
+    buttons.forEach(button=>button.addEventListener('click',()=>{
+      const direction=Number(button.dataset.carouselDirection);
+      slider.scrollBy({left:direction*slider.clientWidth*.82,behavior:'auto'});
+    }));
+    slider.addEventListener('scroll',update,{passive:true});
+    window.addEventListener('resize',update);
+    update();
+  });
+})();
+</script>
+
+<script>
+(() => {
+  const datePromo = document.getElementById('datePromo');
+  const datePromoLabel = document.getElementById('datePromoLabel');
+  const datePromoCode = document.getElementById('datePromoCode');
+  const datePromoInstruction = document.getElementById('datePromoInstruction');
+  const offerPrice = document.getElementById('offerPrice');
+  const offerDiscount = document.getElementById('offerDiscount');
+  const offerSavings = document.getElementById('offerSavings');
+  const timerValues = [
+    document.getElementById('datePromoDays'),
+    document.getElementById('datePromoHours'),
+    document.getElementById('datePromoMinutes'),
+    document.getElementById('datePromoSeconds')
+  ];
+  const wibOffset = 7 * 60 * 60 * 1000;
+  let activePromoCode = '';
+  let promoSelected = false;
+
+  const updateOfferPrice = () => {
+    offerPrice.textContent = promoSelected ? 'Rp99.000' : 'Rp129.000';
+    offerDiscount.textContent = promoSelected ? 'Hemat 75%' : 'Hemat 68%';
+    offerSavings.textContent = promoSelected
+      ? 'Hemat Rp300.000 dari harga awal.'
+      : 'Hemat Rp270.000 dari harga awal.';
+    datePromoCode.setAttribute('aria-pressed', String(promoSelected));
+    datePromoInstruction.textContent = promoSelected
+      ? 'Kode dipilih. Masukkan kode ini saat checkout Lynk.'
+      : 'Pilih kode untuk mengaktifkan harga promo Rp99.000.';
+  };
+
+  const getActivePromo = now => {
+    const launchStart = Date.UTC(2026, 10, 23) - wibOffset;
+    const launchEnd = Date.UTC(2026, 11, 1) - wibOffset;
+    if (now >= launchStart && now < launchEnd) {
+      return {
+        code: 'APPCREATOR01',
+        label: 'Special Launching · November 2026',
+        end: launchEnd
+      };
+    }
+
+    const wibDate = new Date(now + wibOffset);
+    const year = wibDate.getUTCFullYear();
+    const month = wibDate.getUTCMonth() + 1;
+    const start = Date.UTC(year, month - 1, month) - wibOffset;
+    const end = Date.UTC(year, month - 1, month + 3) - wibOffset;
+    if (now >= start && now < end) {
+      const monthCode = String(month).padStart(2, '0');
+      return {
+        code: 'CREATOR' + monthCode,
+        label: 'Promo tanggal cantik · ' + month + '.' + month,
+        end
+      };
+    }
+
+    return null;
+  };
+
+  const updateDatePromo = () => {
+    const now = Date.now();
+    const promo = getActivePromo(now);
+    datePromo.hidden = !promo;
+    if (!promo) {
+      if (activePromoCode) {
+        activePromoCode = '';
+        promoSelected = false;
+        updateOfferPrice();
+      }
+      return;
+    }
+
+    if (promo.code !== activePromoCode) {
+      activePromoCode = promo.code;
+      promoSelected = false;
+      updateOfferPrice();
+    }
+    datePromoLabel.textContent = promo.label;
+    datePromoCode.textContent = promo.code;
+    datePromoCode.setAttribute('aria-label', 'Pilih kode promo ' + promo.code);
+    const remaining = Math.ceil((promo.end - now) / 1000);
+    const values = [
+      Math.floor(remaining / 86400),
+      Math.floor(remaining % 86400 / 3600),
+      Math.floor(remaining % 3600 / 60),
+      remaining % 60
+    ];
+    timerValues.forEach((element, index) => {
+      const value = String(values[index]).padStart(2, '0');
+      element.textContent = value;
+      element.setAttribute('aria-label', value + ' ' + element.parentElement.querySelector('.date-promo-time-label').textContent.toLowerCase());
+    });
+  };
+
+  datePromoCode.addEventListener('click', () => {
+    if (datePromo.hidden) return;
+    promoSelected = !promoSelected;
+    updateOfferPrice();
+  });
+
+  updateDatePromo();
+  window.setInterval(updateDatePromo, 1000);
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-54Q86TNT');</script>
+<!-- End Google Tag Manager -->
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#edf5ff"><title>Morning Checklist — Usaha Bertumbuh</title>
+<style>
+:root{--navy:#173454;--blue:#5685b3;--blue2:#dcecff;--paper:#f7faff;--muted:#71839a;--line:#dce8f5;--white:#fff;--green:#6f987d}
+*{box-sizing:border-box}body{margin:0;color:var(--navy);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f8fbff}
+.hidden{display:none!important}
+.premium-icon{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.page{max-width:760px;margin:auto;min-height:100vh;background:linear-gradient(180deg,#f9fbff 0,#eaf3ff 42%,#f8fbff 100%);padding-bottom:42px}
+.nav{height:76px;padding:0 23px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #dfe9f4;background:#ffffffc9}
+.brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:-.5px;font-size:14px;color:inherit;text-decoration:none}.logo{width:42px;height:42px;border:1px solid #dce8f5;border-radius:12px;display:block;object-fit:cover;background:#fff;box-shadow:0 6px 16px #668da91a}
+.navsmall{font-size:10px;letter-spacing:1.6px;color:#6d8fb2;font-weight:850}
+.wrap{padding:22px 20px}.eyebrow{font-size:10px;letter-spacing:2.2px;font-weight:850;color:#638bb5;text-transform:uppercase}
+h1,h2,h3,p{margin-top:0}.muted{color:var(--muted);font-size:12px;line-height:1.55}.panel{background:#ffffffd9;border:1px solid #fff;border-radius:23px;padding:19px;margin:14px 0;box-shadow:0 12px 35px #6c94bd13;backdrop-filter:blur(10px)}
+button{border:0;border-radius:12px;padding:11px 14px;background:var(--navy);color:white;font-weight:800;font-size:12px;cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}.quiet{background:transparent;color:#66819d;border:1px solid var(--line)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.actions button{flex:1}
+.message{font-size:12px;margin-top:10px}.error{color:#ad4d55}
+.hero{padding:25px 22px 21px;border-radius:24px;background:linear-gradient(140deg,#eaf3ff,#dcecff);border:1px solid #fff;position:relative;overflow:hidden}.hero>*{position:relative;z-index:1}.hero-sun{position:absolute;right:18px;top:12px;width:72px;height:72px;color:#fff;opacity:.9;stroke-width:1}.hello{font:500 30px Georgia,serif;margin:8px 0 4px}.hero p{font-size:12px;color:#70839a;margin:0;max-width:440px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:13px 0}.stat{background:#ffffffd9;border:1px solid #fff;border-radius:15px;padding:12px}.stat strong{font:500 24px Georgia,serif;color:#5685b3;display:block}.stat span{font-size:10px;color:var(--muted)}
+.progressbox{background:#fff;border:1px solid #e3edf8;border-radius:17px;padding:15px;margin:12px 0}.progresshead{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:800}.track{height:8px;background:#e8eff6;border-radius:20px;overflow:hidden;margin-top:9px}.bar{height:100%;background:linear-gradient(90deg,#7ba8d5,#315f8c);width:0;transition:width .2s;border-radius:20px}
+.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:22px 0 8px}.sectionhead h2{font:500 25px Georgia,serif;margin:0}.sectionhead p{font-size:11px;color:var(--muted);margin:3px 0 0}
+.days{display:flex;gap:7px;overflow:auto;padding:5px 0 11px}.day{white-space:nowrap;background:#edf4fc;color:#315b84;border:1px solid #dce9f8;padding:9px 12px}.day.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.task{background:#fff;border:1px solid #e1ebf5;border-radius:17px;padding:15px;margin:10px 0;box-shadow:0 5px 16px #6c94bd09;cursor:pointer;transition:border-color .15s,box-shadow .15s}.task:hover{border-color:#bdd2e6;box-shadow:0 7px 18px #6c94bd16}.task:focus-visible{outline:2px solid #6b9bd0;outline-offset:2px}.task.done{border-color:#bfd6c6;background:#fbfdfb}.tasktop{display:flex;align-items:flex-start;gap:10px}.number{width:32px;height:32px;border-radius:11px;background:#e8f1fc;color:#315b84;display:grid;place-items:center;font-weight:850;font-size:12px;flex:none}.tasktitle{flex:1}.tasktitle b{display:block;font-size:13px;color:var(--navy)}.tasktitle small{font-size:11px;color:var(--muted)}.check-display{width:22px;height:22px;flex:none;display:grid;place-items:center;margin:4px 1px 0 4px;border:2px solid #8da7bd;border-radius:6px;background:#fff}.check-display.checked{background:var(--green);border-color:var(--green)}.check-display.checked:after{content:"";width:6px;height:11px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg) translate(-1px,-1px)}.taskbody{margin:13px 0 0 42px}.arabic{font-family:"Noto Naskh Arabic","Amiri","Times New Roman",serif;font-size:25px;line-height:1.9;text-align:right;direction:rtl;background:#f5f9ff;border-radius:12px;padding:9px 12px;color:var(--navy)}.latin{font-size:12px;font-style:italic;color:#4b6682;margin:8px 0 3px}.meaning{font-size:12px;color:var(--muted);margin:0}.affirm{background:linear-gradient(145deg,#f3f8ff,#eef5ff);border:1px solid #e3edf8;border-radius:14px;padding:16px 17px;margin:6px 0;font-size:clamp(15px,4vw,17px);line-height:1.75;color:#3e5874}
+.task-detail-content{font-size:13px;color:#4b6682;line-height:1.6}.task-detail-content .arabic{font-size:29px;margin:8px 0}.task-detail-content .affirm{margin:8px 0}.challenge-complete{display:flex;align-items:center;gap:11px;padding:15px 0 4px;margin-top:18px;border-top:1px solid #e8eff7;font-size:14px;font-weight:750;color:#31506f;cursor:pointer}.challenge-complete input{width:22px;height:22px;flex:none;accent-color:var(--green);cursor:pointer}.challenge-complete input:disabled{cursor:not-allowed;opacity:.55}
+.fieldlabel{display:block;font-size:12px;font-weight:800;color:#435c78;margin:13px 0 6px}.field{width:100%;border:1px solid #dce6f0;background:#fbfdff;border-radius:12px;padding:12px 13px;font:inherit;font-size:14px;color:var(--navy);outline:none}.field:focus{border-color:#7da5ce;box-shadow:0 0 0 3px #e4f0ff}.priorityrow{display:flex;align-items:center;gap:8px}.priorityrow .field{flex:1;min-width:0}.priorityrow button{white-space:nowrap;min-height:44px}.savedpriority{display:flex;gap:12px;align-items:center;padding:11px 2px;border-bottom:1px solid #edf2f7;font-size:14px;color:#273d54}.savedpriority span{flex:1;min-width:0;overflow-wrap:anywhere}.savedpriority.done span{text-decoration:line-through;color:var(--muted)}.priority-check{width:21px;height:21px;flex:none;accent-color:var(--green);cursor:pointer}.savedpriority button{background:transparent;color:#a66b70;border:1px solid #eadfe2;padding:7px 12px}.priority-empty{padding:17px 3px;color:var(--muted);font-size:13px}.add-priority{display:block;width:100%;margin-top:12px;background:transparent;color:#587993;font-size:14px;font-weight:700}
+.priority-list-in-card{margin:8px 0 0 52px;border-top:1px solid #edf2f7;padding-top:5px}.priority-list-in-card .savedpriority{font-size:12px;padding:8px 0}.priority-list-in-card .priority-empty{padding:10px 0;font-size:11px}.priority-list-in-card .add-priority{width:auto;margin:5px 0 0;padding:7px 0;text-align:left}
+.priority-modal{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center;padding-top:24px;background:#1834514d}.priority-modal.hidden{display:none}.priority-sheet{width:min(100%,480px);max-height:90vh;overflow:auto;padding:24px 22px 18px;background:#fbfdff;border:1px solid #e6eff8;border-radius:26px 26px 0 0;box-shadow:0 -12px 40px #17345424}.priority-modalhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}.priority-modalhead h2{margin:0;font:500 27px Georgia,serif}.priority-close{width:42px;height:42px;padding:0;border-radius:50%;background:transparent;color:var(--navy);border:1px solid var(--line);font-size:21px}.priority-sheet .fieldlabel{margin-top:0;text-transform:uppercase;letter-spacing:.3px}
+.view-intro{margin:8px 0 15px;text-align:center}.view-intro h1{font:500 29px Georgia,serif;margin:7px 0;color:#315f8c}.view-intro p{max-width:420px;margin:0 auto}.community-batch-note{display:inline-block;margin-top:8px!important;padding:7px 12px;border:1px solid #dce8f5;border-radius:20px;background:#f4f8ff;color:#315b84!important;font-size:11px!important;font-weight:750}.back-link{display:inline-flex;align-items:center;gap:7px;background:transparent;color:#315f8c;border:1px solid var(--line);padding:9px 12px}.community-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 0}.community-card{background:#fff;border:1px solid #e8f0f8;border-radius:19px;padding:14px;text-align:center;box-shadow:0 8px 22px #6c94bd12}.community-card .premium-icon{width:24px;height:24px;color:#6b9bd0}.community-card strong{display:block;font:500 25px Georgia,serif;margin:4px 0;color:#173454}.community-card span{font-size:10px;line-height:1.35;color:var(--muted)}.participation-layout{display:flex;align-items:center;gap:18px;margin:16px 0}.ring{--rate:0;width:112px;height:112px;flex:none;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#659bd0 calc(var(--rate)*1%),#e5eef7 0);position:relative}.ring:before{content:"";position:absolute;inset:10px;border-radius:50%;background:#fff}.ring strong{position:relative;font:600 23px Georgia,serif;color:#315f8c}.community-search{position:relative;margin:14px 0}.community-search .premium-icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:#6b86a4}.community-search .field{padding-left:40px}.person{display:flex;align-items:center;gap:9px;padding:10px 0;border-top:1px solid var(--line)}.avatar{width:34px;height:34px;border-radius:50%;background:#e4effc;color:#315b84;display:grid;place-items:center;font-weight:850;font-size:12px;flex:none}.personname{flex:1;font-size:12px;font-weight:750}.personname small{display:block;color:var(--muted);font-size:10px;font-weight:500}.pill{font-size:10px;background:#e8f4e9;color:#40794e;border-radius:20px;padding:5px 8px;font-weight:800}
+.footer{text-align:center;padding:20px 15px;color:#8b9caf;font-size:10px}
+@media(max-width:480px){.nav{height:70px;padding:0 16px}.wrap{padding:16px 13px}.panel{padding:16px}.hero{padding:22px 18px}.taskbody{margin-left:0}.stats{gap:6px}.stat{padding:10px}.stat strong{font-size:21px}}
+.page{max-width:480px;background:linear-gradient(180deg,#f9fbff 0,#eaf3ff 48%,#f8fbff 100%)}
+.nav{height:64px;padding:0 15px;position:relative}
+.brand{gap:7px;font-size:11px;letter-spacing:-.2px}
+.logo{width:35px;height:35px;border-radius:10px}
+.brand-copy{display:grid;gap:1px}
+.brand-copy b{font-size:11px;letter-spacing:-.2px}
+.brand-copy small{font:italic 11px Georgia,serif;color:#315f8c}
+.nav-profile{display:flex;align-items:center;gap:7px;border:1px solid #dce8f5;border-radius:24px;padding:7px 10px;background:#fff;color:#29486b;font-size:11px}
+.nav-profile .premium-icon{width:16px;height:16px}
+.nav-back{display:none;align-items:center;justify-content:center;width:34px;height:34px;padding:0;border-radius:50%;background:transparent;color:#315f8c}
+.nav-back .premium-icon{width:20px;height:20px}
+.nav.community-nav{justify-content:space-between}
+.nav.community-nav .brand{position:static;left:auto;transform:none;white-space:nowrap}
+.nav.community-nav .nav-back{display:flex;position:static;order:2}
+.nav.community-nav .nav-profile{display:none}
+.wrap{padding:15px 13px}
+.hero{padding:20px 16px 17px;text-align:center;border-radius:23px;background:linear-gradient(145deg,#eef6ff,#e1efff);box-shadow:0 9px 28px #6c94bd12}
+.hero .eyebrow{letter-spacing:3px}
+.hello{font:italic 500 31px Georgia,serif;color:#173f6c;margin:8px 0}
+.hero-leaf{width:20px;height:20px;color:#8ab665;vertical-align:middle}
+.hero p{font-size:12px;line-height:1.55;margin:5px auto;max-width:360px}
+.hero-subtext{color:#71839a}
+.hero-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px}
+.date-pill,.day-pill{display:flex;align-items:center;gap:7px;min-height:36px;border-radius:24px;padding:8px 11px;background:#ffffffd9;color:#31506f;font-size:11px;font-weight:750;box-shadow:0 4px 12px #6586a612}
+.date-pill .premium-icon{width:17px;height:17px;color:#315f8c}
+.day-pill{background:#dcecff;white-space:nowrap}
+.progressbox{padding:15px 17px;border-radius:19px;box-shadow:0 7px 20px #6c94bd12}
+.progresshead{font:700 14px Georgia,serif}
+.progresshead span:last-child{font:600 25px Georgia,serif;color:#173f6c}
+.track{height:9px;background:#e0e8ef}
+.bar{background:linear-gradient(90deg,#7ba8d5,#315f8c)}
+.sectionhead{align-items:center;margin:15px 0 9px}
+.sectionhead h2{font-size:19px;color:#173f6c}
+#checklistCard{padding:15px 13px;border-radius:22px}
+.task{padding:9px 10px;margin:6px 0;border-radius:16px;box-shadow:0 3px 11px #6c94bd0b}
+.tasktop{align-items:center;gap:9px}
+.taskicon{width:43px;height:43px;display:grid;place-items:center;flex:none;border-radius:50%;background:#eef5ff;color:#315f8c}
+.taskicon .premium-icon{width:22px;height:22px}
+.tasktitle b{font:700 14px Georgia,serif}
+.tasktitle small{display:block;margin-top:2px;font-size:10px;line-height:1.35}
+.check{width:21px;height:21px;margin:0 1px 0 4px;flex:none}
+#checklistCard .tasktop{pointer-events:none}
+.priority-modalhead .priority-close{font-size:22px}
+@media(min-width:520px){.priority-modal{align-items:center}.priority-sheet{border-radius:26px}}
+#weekPanel{padding:14px 15px;border-radius:20px}
+#weekPanel .sectionhead{margin:0 0 7px}
+#weekPanel .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;padding:4px 0 0}
+#weekPanel .day{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;padding:8px 3px;border-radius:11px;background:#fff;border-color:#e0eaf5;box-shadow:0 3px 10px #6c94bd0b}
+#weekPanel button.day{font:inherit;cursor:pointer}
+#weekPanel button.day:focus-visible{outline:2px solid #6b9bd0;outline-offset:2px}
+#weekPanel .day strong{font-size:11px}
+#weekPanel .day small{font-size:9px;color:#71839a}
+#weekPanel .day.active{background:#e7f1ff;color:#173f6c;border:1px solid #315f8c}
+#weekPanel .day.active small{color:#315f8c}
+#challengePage .actions button{min-height:44px;border-radius:24px}
+#challengePage #openCommunity{min-height:50px;border:1px solid #496d8f;border-radius:16px;background:linear-gradient(115deg,#173454,#284e73 60%,#315f8c);box-shadow:0 9px 22px #1734542a,inset 0 1px 0 #ffffff38;font-size:13px;letter-spacing:.15px;transition:transform .16s,box-shadow .16s}
+#challengePage #openCommunity:hover{transform:translateY(-1px);box-shadow:0 12px 25px #17345435,inset 0 1px 0 #ffffff38}
+#challengePage #openCommunity:focus-visible{outline:2px solid #7da5ce;outline-offset:3px}
+.view-intro{margin:16px 0}
+.view-intro h1{font-size:29px;font-style:italic}
+.community-grid{gap:8px}
+.community-card{padding:12px 8px;border-radius:18px}
+.community-card strong{font-size:23px}
+.community-week-progress{grid-column:1/-1;text-align:left;padding:14px 16px}
+.community-week-heading{display:flex;align-items:center;gap:12px}
+.community-week-heading>strong{min-width:50px;margin:0;color:#315f8c;font:600 24px Georgia,serif}
+.community-week-copy{min-width:0}
+.community-week-copy span{display:block;color:#526b83;font-size:11px;font-weight:800}
+.community-week-copy small{display:block;margin-top:3px;color:var(--muted);font-size:9px}
+.community-week-track{height:7px;margin-top:10px;overflow:hidden;border-radius:20px;background:#e8eff6}
+.community-week-bar{width:0;height:100%;border-radius:20px;background:linear-gradient(90deg,#7ba8d5,#315f8c);transition:width .2s}
+.participation-layout{gap:15px}
+.ring{width:100px;height:100px}
+.person{padding:8px 0}
+.footer{padding:22px 15px}
+@media(max-width:480px){.nav{height:62px;padding:0 12px}.wrap{padding:13px 11px}.hero{padding:18px 13px 15px}.hello{font-size:29px}.date-pill,.day-pill{font-size:10px;padding:7px 9px}.task{padding:8px}.taskicon{width:40px;height:40px}.check-display{width:21px;height:21px;margin:0 1px 0 4px}.community-card span{font-size:9px}}
+</style></head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-54Q86TNT"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+ <defs>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 5.8a5.2 5.2 0 00-7.4 0L12 7.2l-1.4-1.4a5.2 5.2 0 00-7.4 7.4L12 22l8.8-8.8a5.2 5.2 0 000-7.4Z"/></symbol>
+  <symbol id="i-flower" viewBox="0 0 24 24"><path d="M12 12c-4-5.5-1.5-9 2-8 3 1 2.5 5.5-2 8ZM12 12c5.5-4 9-1.5 8 2-1 3-5.5 2.5-8-2ZM12 12c4 5.5 1.5 9-2 8-3-1-2.5-5.5 2-8ZM12 12C6.5 16 3 13.5 4 10c1-3 5.5-2.5 8 2Z"/><circle cx="12" cy="12" r="2"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18M9 16l2 2 4-4"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 3 6-7"/><path d="M17 6h4v4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+  <symbol id="i-prayer" viewBox="0 0 24 24"><path d="M12 21v-8M8 13l-2-2a2 2 0 0 1 3-3l3 3 3-3a2 2 0 0 1 3 3l-2 2M8 13v3l4 4 4-4v-3M5 21h14"/></symbol>
+  <symbol id="i-beads" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" stroke-dasharray="1 3"/><circle cx="12" cy="3.5" r="1"/><circle cx="20.5" cy="12" r="1"/><circle cx="12" cy="20.5" r="1"/><circle cx="3.5" cy="12" r="1"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 4c-9 0-15 4-15 11a5 5 0 0 0 5 5c7 0 11-7 10-16Z"/><path d="M4 21c3-5 7-8 12-11"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5M8 9h2"/></symbol>
+ </defs>
+</svg>
+<main class="page">
+<header class="nav" id="mainNav"><button class="nav-back" id="backToChallenge" type="button" aria-label="Kembali ke challenge"><svg class="premium-icon" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><a class="brand" href="index.html"><img class="logo" src="assets/brand/logo-192.png" alt="Logo Usaha Bertumbuh"><span class="brand-copy"><b>USAHA BERTUMBUH</b><small>Morning Challenge</small></span></a><div class="nav-profile"><svg class="premium-icon"><use href="#i-user"/></svg><span id="profileName">Peserta</span><svg class="premium-icon"><use href="#i-chevron"/></svg></div></header>
+<div class="wrap">
+ <section id="loading" class="panel" role="status"><div class="eyebrow">MEMUAT CHECKLIST</div><p class="muted" id="loadingMessage" style="margin:8px 0 0">Memeriksa absen hari ini...</p></section>
+ <section id="checklistPanel" class="hidden">
+  <section id="challengePage">
+  <section class="hero">
+   <div class="eyebrow">CHALLENGE 7 HARI</div><h1 class="hello">Muslimah Produktif <svg class="premium-icon hero-leaf" aria-hidden="true"><use href="#i-leaf"/></svg></h1>
+   <p>Yuk, selesaikan 5 tantangan pagi hari ini.</p><p class="hero-subtext">Satu hari, satu langkah kecil menuju versi diri yang lebih baik. ♡</p>
+   <div class="hero-meta"><span class="date-pill"><svg class="premium-icon"><use href="#i-calendar"/></svg><span id="todayDate">Memuat tanggal...</span></span><span class="day-pill" id="challengeDayLabel">Hari ke-1 dari 7</span></div>
+  </section>
+  <section class="progressbox">
+   <div class="progresshead"><span id="progressHeading">Progres Hari Ini</span><span id="progressText">0/5</span></div>
+   <div class="track"><div class="bar" id="progressBar"></div></div>
+   <div class="muted" id="progressMessage" style="margin-top:8px">Pelan-pelan, yang penting mulai.</div>
+  </section>
+  <section class="panel" id="checklistCard">
+   <div id="tasks"></div>
+  </section>
+  <div class="priority-modal hidden" id="taskDetailModal" role="dialog" aria-modal="true" aria-labelledby="taskDetailTitle" aria-hidden="true">
+   <div class="priority-sheet">
+    <div class="priority-modalhead"><h2 id="taskDetailTitle">Detail tantangan</h2><button class="priority-close" id="closeTaskDetailModal" type="button" aria-label="Tutup">×</button></div>
+    <div class="task-detail-content" id="taskDetailContent"></div>
+    <label class="challenge-complete"><input id="taskCompletionCheck" type="checkbox"><span id="taskCompletionLabel"></span></label>
+   </div>
+  </div>
+  <section class="panel" id="weekPanel"><div class="sectionhead"><div><h2>Progres 7 Hari</h2><p id="batchScheduleLabel">Ringkasan progres setiap hari challenge.</p></div></div><div class="days" id="days" aria-label="Ringkasan progres 7 hari"></div></section>
+  <div class="actions"><button id="openCommunity" type="button">Lihat Progres Teman Bertumbuh</button></div>
+  <div class="actions"><button class="quiet" id="logout">Kembali ke halaman absen</button></div>
+  </section>
+  <section id="communityPage" class="hidden">
+   <div class="view-intro"><div class="eyebrow">MUSLIMAH PRODUKTIF COMMUNITY</div><h1>Teman Bertumbuh</h1><p class="muted">Lihat progres dan semangat teman-teman seperjuangan di Challenge 7 Hari Muslimah Produktif.</p><p class="community-batch-note" id="communityBatchNote">Menampilkan progres khusus batch ini.</p></div>
+   <div class="community-grid">
+    <div class="community-card"><svg class="premium-icon"><use href="#i-users"/></svg><strong id="communityTotal">—</strong><span>Peserta Terdaftar</span></div>
+    <div class="community-card"><svg class="premium-icon"><use href="#i-calendar"/></svg><strong id="communityCheckins">—</strong><span>Sudah Absen Hari Ini</span></div>
+    <div class="community-card"><svg class="premium-icon"><use href="#i-chart"/></svg><strong id="participationRate">0%</strong><span>Tingkat Partisipasi Hari Ini</span></div>
+    <div class="community-card"><svg class="premium-icon"><use href="#i-heart"/></svg><strong id="completedChecklistCount">0</strong><span>Total Checklist Terselesaikan</span></div>
+    <div class="community-card community-week-progress"><div class="community-week-heading"><strong id="weekProgressRate">0%</strong><div class="community-week-copy"><span id="weekProgressTitle">Total Progres Semua Peserta</span><small id="weekProgressSummary">0 dari 0 checklist tantangan selesai</small></div></div><div class="community-week-track"><div class="community-week-bar" id="weekProgressBar"></div></div></div>
+   </div>
+   <section class="panel">
+    <div class="sectionhead"><div><h2>Daftar Teman Bertumbuh</h2><p>Kalau sudah selesai jangan lupa semangati teman-teman yang lain ya</p></div></div>
+    <label class="community-search"><svg class="premium-icon" aria-hidden="true"><use href="#i-search"/></svg><input class="field" id="participantSearch" type="search" placeholder="Cari nama peserta..." autocomplete="off"></label>
+    <div id="communityList"></div>
+   </section>
+  </section>
+ </section>
+</div><footer class="footer"><span style="display:inline-flex;align-items:center;gap:6px">USAHA BERTUMBUH · Produktif dunianya, terjaga ibadahnya. <svg class="premium-icon" style="width:14px;height:14px"><use href="#i-heart"/></svg></span></footer>
+</main>
+<script>
+/* Tempel URL Web App Apps Script yang sama dengan landing page pendaftaran. */
+const API_URL = "https://script.google.com/macros/s/AKfycbzSNGjTI5gMJlRD2-JfPPbvDGLOeTor56EzmtsD2_BXDv5vO1OEU0UU7qfoPnbj3iC7XQ/exec";
+const STORAGE_KEY="ubMorningParticipantId";
+const $=id=>document.getElementById(id);
+const DAYS=["Hari 1","Hari 2","Hari 3","Hari 4","Hari 5","Hari 6","Hari 7"];
+const TASKS=[
+ {title:"Doa Memulai Aktivitas",subtitle:"Membaca doa sebelum memulai kegiatan.",target:"1x",icon:"i-prayer",arabic:"اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ هَذَا الْيَوْمِ، فَتْحَهُ وَنَصْرَهُ وَنُورَهُ وَبَرَكَتَهُ وَهُدَاهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِيهِ وَشَرِّ مَا بَعْدَهُ.",latin:"Allāhumma innī as’aluka khaira hādzal yaum, fat-ḥahu wa naṣrahu wa nūrahu wa barakatahu wa hudāh, wa a‘ūdzu bika min syarri mā fīhi wa syarri mā ba‘dah.",meaning:"Ya Allah, sesungguhnya aku memohon kepada-Mu kebaikan hari ini, pembukaannya (kemenangan/rahmatnya), pertolongannya, cahayanya, keberkahannya, dan petunjuknya. Dan aku berlindung kepada-Mu dari keburukan apa yang ada di dalamnya serta keburukan yang datang sesudahnya."},
+ {title:"Istighfar 100x",subtitle:"Mengawali hari dengan mengingat Allah.",target:"100x",icon:"i-beads",arabic:"أَسْتَغْفِرُ اللَّهَ",latin:"Astaghfirullāh.",meaning:"Aku memohon ampun kepada Allah.",note:"Target 100x merupakan target latihan challenge."},
+ {title:"Sholawat 100x",subtitle:"Mengirimkan sholawat untuk Rasulullah ﷺ.",target:"100x",icon:"i-heart",arabic:"اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ",latin:"Allāhumma ṣalli ‘alā Muḥammad.",meaning:"Ya Allah, limpahkanlah sholawat kepada Nabi Muhammad."},
+ {title:"Afirmasi Positif Pagi",subtitle:"Membaca kalimat penguat diri dan niat baik hari ini.",target:"1x",icon:"i-leaf",affirmations:["Bismillah... Di pagi yang penuh berkah ini, aku siap membuka hati dan mengizinkan diriku untuk menerima segala kebaikan yang telah Allah siapkan.\n\nAku siap diliputi keberuntungan, kemudahan dalam setiap urusan, dan rezeki yang halal lagi berlimpah.\n\nAku siap melangkah dengan hati yang lapang, damai, dan bahagia.\n\nHari ini, aku siap melepaskan semua kecemasan dan menarik energi positif ke dalam hidupku."]},
+ {title:"Menulis 1 Prioritas Hari Ini",subtitle:"Menentukan satu hal terpenting yang ingin diusahakan.",target:"Minimal 1 prioritas",icon:"i-note"}
+];
+const TASK_ORDER=[4,1,3,0,2];
+let user=null,day=1,data=null,activeTaskIndex=null,activeTaskTrigger=null;
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+async function api(action,p={}){if(!API_URL)throw Error("Landing page belum dihubungkan ke Google Apps Script. Isi API_URL terlebih dahulu.");const r=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action,...p})});const j=await r.json();if(!j.ok)throw Error(j.error||"Terjadi kesalahan");return j}
+function dayData(){return data?.progress?.[user.id+"_"+day]||{checks:{},priorities:[],date:new Date().toISOString().slice(0,10)}}
+function canEditSelectedDay(){return day>=1&&day<=7&&Number(data?.activeChallengeDay)===day}
+function formatBatchRange(){
+ const batch=data?.participant?.batch||"Batch 1";
+ let start=data?.batchStartDate,end=data?.batchEndDate;
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(start||"")||!/^\d{4}-\d{2}-\d{2}$/.test(end||"")){
+  const match=/^Batch\s+(\d+)$/i.exec(batch),number=match?Number(match[1]):0;
+  if(number===1)start="2027-01-01";
+  else if(number===2)start="2027-01-18";
+  else if(number>=3){
+   const monthOffset=1+Math.floor((number-3)/2),startDay=number%2===1?1:15;
+   start=new Date(Date.UTC(2027,monthOffset,startDay)).toISOString().slice(0,10);
+  }
+  if(start)end=new Date(Date.parse(start+"T00:00:00Z")+6*86400000).toISOString().slice(0,10);
+ }
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(start||"")||!/^\d{4}-\d{2}-\d{2}$/.test(end||""))return"";
+ const dateFormat=new Intl.DateTimeFormat("id-ID",{day:"numeric",month:"long",timeZone:"UTC"}),endDateFormat=new Intl.DateTimeFormat("id-ID",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
+ return `${batch}: ${dateFormat.format(new Date(start+"T00:00:00Z"))} - ${endDateFormat.format(new Date(end+"T00:00:00Z"))}`;
+}
+function renderDays(){const progress=data?.progress||{},editable=canEditSelectedDay();$("challengeDayLabel").textContent=editable?`Day ${day} · Hari ini`:`Day ${day} · Lihat saja`;$("progressHeading").textContent=editable?"Progres Hari Ini":`Progres Day ${day}`;$("days").innerHTML=DAYS.map((x,i)=>{const saved=progress[user.id+"_"+(i+1)],completed=saved?Object.values(saved.checks||{}).filter(Boolean).length:0;return `<button class="day ${day===i+1?"active":""}" type="button" data-day="${i+1}" aria-pressed="${day===i+1}" aria-label="Pilih Day ${i+1}: ${completed} dari 5 tantangan selesai"><strong>Day ${i+1}</strong><small>${completed?completed+"/5":"—"}</small></button>`}).join("");document.querySelectorAll("[data-day]").forEach(button=>button.onclick=()=>{const selected=Number(button.dataset.day);if(selected===day)return;if(!$("taskDetailModal").classList.contains("hidden"))closeTaskDetailModal();day=selected;renderDays();renderTasks()})}
+function renderTasks(){const p=dayData(),editable=canEditSelectedDay();$("tasks").innerHTML=TASK_ORDER.map(i=>{const t=TASKS[i],role=i===4?"group":"button",hasPriority=normalizePriorities(p).length>0,priorityContent=i===4?`<div class="priority-list-in-card"><div id="priorityList"></div>${hasPriority||!editable?"":'<button class="add-priority" id="openPriorityTaskForm" type="button" aria-haspopup="dialog" aria-controls="taskDetailModal">＋ Tambah tugas</button>'}</div>`:"";return `<article class="task ${p.checks[i]?"done":""}" role="${role}" tabindex="0" aria-haspopup="dialog" aria-label="Buka detail ${t.title}. Status ${p.checks[i]?"selesai":"belum selesai"}" data-task-detail="${i}"><div class="tasktop"><div class="taskicon"><svg class="premium-icon"><use href="#${t.icon}"/></svg></div><div class="tasktitle"><b>${t.title}</b><small>${t.subtitle}</small></div><span class="check-display ${p.checks[i]?"checked":""}" aria-hidden="true"></span></div>${priorityContent}</article>`}).join("");document.querySelectorAll("[data-task-detail]").forEach(card=>{card.onclick=e=>{if(e.target.closest("button,input"))return;openTaskDetail(+card.dataset.taskDetail,card)};card.onkeydown=e=>{if(e.target!==card)return;if(e.key==="Enter"||e.key===" "){e.preventDefault();openTaskDetail(+card.dataset.taskDetail,card)}}});renderPriority(p);progressUI(p)}
+const COMPLETION_LABELS=["Challenge doa selesai dibaca","Challenge istighfar selesai dilakukan","Challenge sholawat selesai dibaca","Challenge afirmasi selesai dibaca","Challenge prioritas hari ini selesai dibuat"];
+function taskDetailMarkup(index,p){const t=TASKS[index];if(index<3)return `<div class="arabic">${esc(t.arabic)}</div><p class="latin">${esc(t.latin)}</p><p class="meaning"><b>Artinya:</b> ${esc(t.meaning)}</p><p class="muted"><b>Target:</b> ${esc(t.target)}</p>${t.note?`<p class="muted">${esc(t.note)}</p>`:""}`;if(index===3)return t.affirmations.map(text=>`<div class="affirm">${esc(text).replace(/\n/g,"<br>")}</div>`).join("");if(normalizePriorities(p).length)return `<p>${esc(t.subtitle)}</p><p class="muted">Prioritas untuk Day ${day} sudah ditambahkan. Detailnya dapat dilihat pada card ini.</p>`;if(!canEditSelectedDay())return `<p>${esc(t.subtitle)}</p><p class="muted">Day ${day} hanya dapat dilihat. Prioritas hanya bisa ditambahkan pada hari challenge yang sedang berlangsung.</p>`;return `<p>${esc(t.subtitle)}</p><form id="priorityForm"><label class="fieldlabel" for="priorityInput">Apa satu prioritas terpentingmu hari ini?</label><div class="priorityrow"><input class="field" id="priorityInput" maxlength="180" placeholder="Contoh: Membaca 10 halaman..." autocomplete="off" required><button type="submit">Tambah</button></div></form>`}
+function openTaskDetail(index,trigger){activeTaskIndex=index;activeTaskTrigger=trigger;const p=dayData(),checkbox=$("taskCompletionCheck");$("taskDetailTitle").textContent=TASKS[index].title;$("taskDetailContent").innerHTML=taskDetailMarkup(index,p);$("taskCompletionLabel").textContent=COMPLETION_LABELS[index];checkbox.checked=!!p.checks[index];checkbox.disabled=!canEditSelectedDay()||index===4&&!normalizePriorities(p).length;const form=$("priorityForm");if(form)form.onsubmit=async e=>{e.preventDefault();if(!canEditSelectedDay())return;const input=$("priorityInput"),value=input.value.trim();if(!value){input.focus();return}const current=dayData(),priorities=normalizePriorities(current);if(priorities.length)return;const updated={...current,checks:{...(current.checks||{})},priorities};updated.priorities.push({text:value,done:false});updated.checks[4]=false;const submit=form.querySelector('button[type="submit"]');submit.disabled=true;input.disabled=true;if(await save(updated)){$("taskDetailContent").innerHTML=taskDetailMarkup(4,dayData());checkbox.checked=false;checkbox.disabled=false;checkbox.focus()}else{submit.disabled=false;input.disabled=false;input.focus()}};$("taskDetailModal").classList.remove("hidden");$("taskDetailModal").setAttribute("aria-hidden","false");$(index===4&&form?"priorityInput":checkbox.disabled?"closeTaskDetailModal":"taskCompletionCheck").focus()}
+function closeTaskDetailModal(){$("taskDetailModal").classList.add("hidden");$("taskDetailModal").setAttribute("aria-hidden","true");const trigger=activeTaskTrigger?.isConnected?activeTaskTrigger:document.querySelector(`[data-task-detail="${activeTaskIndex}"]`);if(trigger)trigger.focus();activeTaskIndex=null;activeTaskTrigger=null}
+function normalizePriorities(p){return (p.priorities||[]).map(item=>typeof item==="string"?{text:item,done:false}:{text:item.text||"",done:!!item.done})}
+function renderPriority(p){const editable=canEditSelectedDay();p.priorities=normalizePriorities(p);$("priorityList").innerHTML=p.priorities.length?p.priorities.map((item,j)=>`<div class="savedpriority ${item.done?"done":""}"><input class="priority-check" type="checkbox" aria-label="Tandai selesai: ${esc(item.text)}" data-priority-check="${j}" ${item.done?"checked":""} ${editable?"":"disabled"}><span>${esc(item.text)}</span><button type="button" data-remove="${j}" aria-label="Hapus ${esc(item.text)}" ${editable?"":"disabled"}>Hapus</button></div>`).join(""):`<p class="priority-empty">${editable?"Belum ada tugas. Tambahkan tugas pertamamu.":`Belum ada tugas tersimpan untuk Day ${day}.`}</p>`;const addButton=$("openPriorityTaskForm");if(addButton)addButton.onclick=e=>{e.stopPropagation();openTaskDetail(4,e.currentTarget)};document.querySelectorAll("[data-priority-check]").forEach(x=>x.onchange=()=>{if(!canEditSelectedDay())return;const updated=dayData();updated.priorities=normalizePriorities(updated);updated.priorities[+x.dataset.priorityCheck].done=x.checked;save(updated)});document.querySelectorAll("[data-remove]").forEach(x=>x.onclick=()=>{if(!canEditSelectedDay())return;const updated=dayData();updated.priorities=normalizePriorities(updated);updated.priorities.splice(+x.dataset.remove,1);if(!updated.priorities.length)updated.checks[4]=false;save(updated)})}
+function progressUI(p){const n=Object.values(p.checks||{}).filter(Boolean).length,editable=canEditSelectedDay();$("progressHeading").textContent=editable?"Progres Hari Ini":`Progres Day ${day}`;$("progressText").textContent=n+"/5 selesai";$("progressBar").style.width=(n*20)+"%";$("progressMessage").textContent=n===5?"MasyaAllah! Semua tantangan hari ini selesai.":n===0?editable?"Pelan-pelan, yang penting mulai.":`Belum ada progres tersimpan untuk Day ${day}.`:"Kamu sudah menyelesaikan "+n+" tantangan. Semangat lanjutkan!"}
+async function save(p){if(!canEditSelectedDay()){alert("Checklist hanya dapat diubah pada hari challenge yang sedang berlangsung.");return false}try{data=await api("saveProgress",{id:user.id,day:day,progress:p});renderDays();renderTasks();renderCommunity();return true}catch(e){alert("Progres belum tersimpan: "+e.message);return false}}
+async function refresh(){data=await api("getDashboard",{id:user.id});user.name=data.participant?.name||"Teman";if(Number(data.activeChallengeDay)>=1)day=Number(data.activeChallengeDay);$("profileName").textContent=user.name;const batchRange=formatBatchRange(),batchName=data.participant?.batch||"batch ini";$("communityBatchNote").textContent=batchRange||"Jadwal batch belum tersedia";$("weekProgressTitle").textContent=`Total Progres Semua Peserta di ${batchName} · Selama 7 Hari`;$("communityTotal").textContent=data.totalParticipants??"—";$("communityCheckins").textContent=data.todayCheckins??"—";$("todayDate").textContent=new Intl.DateTimeFormat("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date());$("batchScheduleLabel").textContent=batchRange||"Jadwal batch belum tersedia";renderDays();renderTasks();renderCommunity()}
+function renderCommunity(){
+ const today=new Date().toISOString().slice(0,10),attendees=new Set(data.attendees||[]),total=data.totalParticipants||0,checkedIn=data.todayCheckins||0,participants=data.participants||[],progress=data.progress||{};
+ let completedToday=0,completedWeek=0;
+ Object.values(progress).forEach(v=>{if(v.date===today)completedToday+=Object.values(v.checks||{}).filter(Boolean).length});
+ participants.forEach(participant=>{for(let challengeDay=1;challengeDay<=7;challengeDay++){const saved=progress[participant.id+"_"+challengeDay];if(saved)completedWeek+=TASKS.reduce((count,_,index)=>count+(saved.checks?.[index]?1:0),0)}});
+ const weekPossible=participants.length*7*TASKS.length,weekRate=weekPossible?Math.round(completedWeek/weekPossible*100):0,rate=total?Math.round(checkedIn/total*100):0;
+ $("participationRate").textContent=rate+"%";
+ $("completedChecklistCount").textContent=completedToday.toLocaleString("id-ID");
+ $("weekProgressRate").textContent=weekRate+"%";
+ $("weekProgressSummary").textContent=completedWeek.toLocaleString("id-ID")+" dari "+weekPossible.toLocaleString("id-ID")+" checklist tantangan selesai";
+ $("weekProgressBar").style.width=weekRate+"%";
+ const rows=participants.map(p=>{let n=0;Object.entries(progress).forEach(([k,v])=>{if(k.startsWith(p.id+"_")&&v.date===today)n=Math.max(n,Object.values(v.checks||{}).filter(Boolean).length)});return {...p,n,checkedIn:attendees.has(p.id)}}).sort((a,b)=>b.n-a.n||Number(b.checkedIn)-Number(a.checkedIn)||a.name.localeCompare(b.name,"id"));
+ const query=$("participantSearch").value.trim().toLocaleLowerCase("id"),visible=rows.filter(p=>p.name.toLocaleLowerCase("id").includes(query));
+ $("communityList").innerHTML=visible.map(p=>`<div class="person"><div class="avatar">${esc((p.name||"?")[0].toUpperCase())}</div><div class="personname">${esc(p.name)}<small>${p.checkedIn?"Sudah absen hari ini":"Belum absen hari ini"}</small></div><span class="pill">${p.n}/5</span></div>`).join("")||(query?'<p class="muted">Nama peserta tidak ditemukan.</p>':'<p class="muted">Belum ada peserta terdaftar.</p>');
+}
+function showPage(page){const community=page==="community";$("challengePage").classList.toggle("hidden",community);$("communityPage").classList.toggle("hidden",!community);$("mainNav").classList.toggle("community-nav",community);window.scrollTo({top:0,behavior:"smooth"})}
+async function initialize(){const id=sessionStorage.getItem(STORAGE_KEY);if(!id){location.replace("dashboard.html");return}user={id};try{await refresh();$("loading").classList.add("hidden");$("checklistPanel").classList.remove("hidden")}catch(e){$("loadingMessage").textContent=e.message+" ";const link=document.createElement("a");link.href="dashboard.html";link.textContent="Kembali ke halaman absen";link.style.color="#5685b3";$("loadingMessage").appendChild(link)}}
+$("openCommunity").onclick=()=>showPage("community");
+$("backToChallenge").onclick=()=>showPage("challenge");
+$("participantSearch").addEventListener("input",renderCommunity);
+$("logout").onclick=()=>{sessionStorage.removeItem(STORAGE_KEY);location.href="dashboard.html"};
+$("closeTaskDetailModal").onclick=closeTaskDetailModal;
+$("taskDetailModal").onclick=e=>{if(e.target===$("taskDetailModal"))closeTaskDetailModal()};
+$("taskCompletionCheck").onchange=async e=>{if(activeTaskIndex===null)return;const index=activeTaskIndex,current=dayData(),previous=!!current.checks[index],updated={...current,checks:{...(current.checks||{})},priorities:normalizePriorities(current)};updated.checks[index]=e.target.checked;if(!(await save(updated)))e.target.checked=previous};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("taskDetailModal").classList.contains("hidden"))closeTaskDetailModal()});
+initialize();
+</script></body></html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-54Q86TNT');</script>
+<!-- End Google Tag Manager -->
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#edf5ff"><title>Morning Challenge — Usaha Bertumbuh</title>
+<style>
+:root{--navy:#173454;--blue:#5685b3;--muted:#71839a;--line:#dce8f5}
+*{box-sizing:border-box}
+html,body{min-height:100%;margin:0}
+body{color:var(--navy);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f1f7ff}
+.premium-icon{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.page{min-height:100vh;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#fff 0,#f6faff 40%,transparent 78%),linear-gradient(180deg,#f5f9ff 0,#edf5ff 75%,#e6f1ff 100%)}
+.page:before,.page:after{content:"";position:absolute;z-index:0;border-radius:50%;pointer-events:none}
+.page:before{width:500px;height:500px;right:-240px;top:90px;background:radial-gradient(circle,#d9eaff70,transparent 70%)}
+.page:after{width:430px;height:430px;left:-255px;top:270px;background:radial-gradient(circle,#d8eaff65,transparent 70%)}
+.nav{height:66px;padding:0 clamp(18px,5.7vw,46px);display:flex;align-items:center;justify-content:space-between;gap:16px;position:relative;z-index:2;border-bottom:1px solid #dfe9f4;background:#ffffff8c}
+.brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;min-width:0}
+.logo{width:30px;height:30px;object-fit:contain;display:block}
+.brand-name{font-size:14px;font-weight:850;letter-spacing:-.45px;white-space:nowrap}
+.navsmall{font:italic 15px Georgia,"Times New Roman",serif;color:#5685b3;white-space:nowrap}
+.content{position:relative;z-index:1;padding:49px 18px 150px}
+.welcome{text-align:center}
+.welcome-kicker{display:flex;align-items:center;justify-content:center;gap:18px;color:#315b84;font-size:12px;font-weight:850;letter-spacing:4.2px}
+.welcome-kicker:before,.welcome-kicker:after{content:"";width:57px;height:1px;background:#9bb8d1}
+.title{margin:19px 0 0;font:500 clamp(43px,7.5vw,59px)/.93 Georgia,"Times New Roman",serif;letter-spacing:-1.6px;color:#173454}
+.title em{display:block;margin-top:4px;color:#5d8fc2;font-weight:500}
+.title-underline{width:180px;height:14px;margin:9px auto 0;border-top:3px solid #8eb6e2;border-radius:50%;transform:rotate(-4deg)}
+.date-pill{width:max-content;max-width:100%;margin:22px auto 0;padding:11px 22px;display:flex;align-items:center;justify-content:center;gap:12px;border:1px solid #e5effa;border-radius:40px;background:#eaf3ffb8;color:#244b76;font-size:15px}
+.date-pill svg{width:23px;height:23px;flex:none}
+.form-card{width:min(100%,608px);margin:32px auto 0;padding:30px 36px 32px;border:1px solid #fff;border-radius:27px;background:#ffffffb8;box-shadow:0 12px 28px #628cba18;backdrop-filter:blur(12px)}
+.form-card h2{font:600 25px/1.2 Georgia,"Times New Roman",serif;letter-spacing:-.35px;margin:0 0 5px}
+.form-card p{color:var(--muted);font-size:14px;margin:0}
+.participant-picker{position:relative;margin-top:22px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.combo-box{height:50px;display:flex;align-items:center;gap:12px;padding:0 15px;border:1px solid #b9d1ef;border-radius:12px;background:#ffffffb8;box-shadow:0 4px 12px #547fac0d;transition:border-color .18s,box-shadow .18s}
+.combo-box:focus-within{border-color:#7da5ce;box-shadow:0 0 0 3px #e4f0ff}
+.combo-box>svg{width:22px;height:22px;flex:none;color:#315b84}
+.combo-box input{width:100%;height:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--navy);font:italic 15px Georgia,"Times New Roman",serif}
+.combo-box input::placeholder{color:#7b8fa8;opacity:1}
+.combo-box input:disabled{cursor:not-allowed}
+.combo-box button{width:28px;height:36px;padding:0;display:grid;place-items:center;border:0;background:transparent;color:#315b84;cursor:pointer}
+.combo-box button svg{width:19px;height:19px;transition:transform .18s}
+.combo-box[aria-expanded=true] button svg{transform:rotate(180deg)}
+.options{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:5;max-height:230px;overflow:auto;padding:5px;border:1px solid #d4e3f5;border-radius:13px;background:#fff;box-shadow:0 12px 30px #244b7626}
+.options[hidden]{display:none}
+.option{width:100%;padding:11px 12px;border:0;border-radius:8px;background:transparent;color:#294a6b;text-align:left;font:500 14px Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer}
+.option:hover,.option:focus{outline:0;background:#edf5ff}
+.option-empty{padding:11px 12px;color:var(--muted);font-size:13px}
+.message{min-height:18px;margin:9px 2px 0;font-size:12px;line-height:1.5}
+.error{color:#ad4d55}.success{color:#47785a}
+.primary-button{width:min(100%,438px);min-height:54px;margin:37px auto 0;padding:12px 25px;display:flex;align-items:center;justify-content:center;gap:12px;border:1px solid #244c74;border-radius:40px;background:linear-gradient(105deg,#24496f,#315f8c);box-shadow:0 8px 18px #1734541c;color:#fff;font-size:18px;font-weight:800;cursor:pointer;transition:transform .18s,box-shadow .18s}
+.primary-button:hover{transform:translateY(-2px);box-shadow:0 11px 22px #17345428}
+.primary-button:focus-visible,.combo-box button:focus-visible{outline:3px solid #8eb6e2;outline-offset:3px}
+.primary-button:disabled{opacity:.65;cursor:wait;transform:none}
+.primary-button svg{width:22px;height:22px;flex:none}
+.landscape{position:absolute;z-index:0;bottom:0;left:0;width:100%;height:185px;pointer-events:none}
+.landscape svg{display:block;width:100%;height:100%}
+@media(max-width:620px){
+ .nav{height:62px;padding:0 15px;gap:8px}.logo{width:27px;height:27px}.brand{gap:7px}.brand-name{font-size:11px;letter-spacing:-.3px}.navsmall{font-size:13px}
+ .content{padding:49px 16px 140px}.welcome-kicker{font-size:10px;letter-spacing:3.2px;gap:12px}.welcome-kicker:before,.welcome-kicker:after{width:35px}
+ .title{font-size:clamp(39px,10vw,52px);letter-spacing:-1.2px}
+ .date-pill{margin-top:21px;padding:10px 17px;font-size:13px}
+ .form-card{margin-top:27px;padding:25px 23px 26px;border-radius:23px}.form-card h2{font-size:23px}.form-card p{font-size:13px}
+ .primary-button{margin-top:30px;min-height:52px;padding:12px 17px;font-size:16px}
+ .landscape{height:145px}
+}
+@media(max-width:390px){
+ .nav{padding:0 11px}.navsmall{font-size:12px}
+ .content{padding-top:43px}.welcome-kicker{font-size:9px;letter-spacing:2.7px}.title{font-size:35px}
+ .form-card{padding-right:17px;padding-left:17px}
+ .primary-button{font-size:15px}
+}
+</style></head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-54Q86TNT"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+ <defs>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4M17 3v4M3 10h18"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="7.3"/><path d="m16.2 16.2 4.3 4.3"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M14 7l5 5-5 5"/></symbol>
+ </defs>
+</svg>
+<main class="page">
+<header class="nav">
+ <a class="brand" href="index.html" aria-label="Usaha Bertumbuh">
+  <img class="logo" src="assets/brand/logo-192.png" alt="">
+  <span class="brand-name">USAHA BERTUMBUH</span>
+ </a>
+ <div class="navsmall">Morning Challenge</div>
+</header>
+<section class="content" aria-labelledby="pageTitle">
+ <div class="welcome">
+  <div class="welcome-kicker">SELAMAT DATANG DI</div>
+  <h1 class="title" id="pageTitle">Challenge 7 Hari<em>Muslimah Produktif</em></h1>
+  <div class="title-underline" aria-hidden="true"></div>
+ </div>
+ <div class="date-pill"><svg class="premium-icon" aria-hidden="true"><use href="#i-calendar"/></svg><span id="todayDate"></span></div>
+ <section class="form-card" aria-labelledby="selectTitle">
+  <h2 id="selectTitle">Hai, Muslimah Produktif!</h2>
+  <p>Cari namamu di sini...</p>
+  <div class="participant-picker" id="participantPicker">
+   <label class="sr-only" for="nameSearch">Cari nama peserta</label>
+   <div class="combo-box">
+    <svg class="premium-icon" aria-hidden="true"><use href="#i-search"/></svg>
+    <input id="nameSearch" type="text" role="combobox" aria-autocomplete="list" aria-controls="nameOptions" aria-expanded="false" autocomplete="off" placeholder="Memuat daftar nama peserta..." disabled>
+    <button id="toggleNames" type="button" aria-label="Tampilkan daftar nama peserta"><svg class="premium-icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+   </div>
+   <div class="options" id="nameOptions" role="listbox" aria-label="Nama peserta" hidden></div>
+  </div>
+  <div class="message" id="loginMessage" aria-live="polite"></div>
+ </section>
+ <button class="primary-button" id="loginBtn" type="button">Absen Hari Ini &amp; Mulai Challenge <svg class="premium-icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+</section>
+<div class="landscape" aria-hidden="true">
+ <svg viewBox="0 0 900 185" preserveAspectRatio="none">
+  <path d="M0 116 100 151 225 103 350 148 490 95 610 144 750 101 900 137v48H0Z" fill="#dbeafb" opacity=".8"/>
+  <path d="M0 151 120 118 240 162 380 126 510 160 655 116 790 158 900 130v55H0Z" fill="#c6dff4" opacity=".72"/>
+  <path d="M0 166c50-25 90-18 130 4 47-27 90-24 130 3 42-24 88-22 130 2 50-26 96-20 142 2 51-25 96-21 143 1 52-24 98-18 142 2 30-11 57-12 83-1v6H0Z" fill="#b3d2e7" opacity=".55"/>
+ </svg>
+</div>
+</main>
+<script>
+/* Tempel URL Web App Apps Script yang sama dengan landing page pendaftaran. */
+const API_URL = "https://script.google.com/macros/s/AKfycbzSNGjTI5gMJlRD2-JfPPbvDGLOeTor56EzmtsD2_BXDv5vO1OEU0UU7qfoPnbj3iC7XQ/exec";
+const $=id=>document.getElementById(id);
+const nameInput=$("nameSearch"),nameOptions=$("nameOptions"),comboBox=document.querySelector(".combo-box");
+let participants=[],selectedParticipantId="";
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function msg(t,cls="error"){$("loginMessage").className="message "+cls;$("loginMessage").textContent=t}
+async function api(action,p={}){if(!API_URL)throw Error("Landing page belum dihubungkan ke Google Apps Script. Isi API_URL terlebih dahulu.");const r=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action,...p})});const j=await r.json();if(!j.ok)throw Error(j.error||"Terjadi kesalahan");return j}
+function setOptionsOpen(open){nameOptions.hidden=!open;nameInput.setAttribute("aria-expanded",String(open));comboBox.setAttribute("aria-expanded",String(open));}
+function renderNameOptions(query=""){
+ const normalized=query.trim().toLocaleLowerCase("id");
+ const matches=participants.filter(p=>String(p.name).toLocaleLowerCase("id").includes(normalized));
+ if(!matches.length){nameOptions.innerHTML='<div class="option-empty" role="option" aria-disabled="true">Nama tidak ditemukan</div>';return}
+ nameOptions.innerHTML=matches.map(p=>`<button class="option" type="button" role="option" data-id="${esc(p.id)}">${esc(p.name)}</button>`).join("");
+ nameOptions.querySelectorAll("[data-id]").forEach(option=>option.addEventListener("click",()=>chooseParticipant(option.dataset.id)));
+}
+function chooseParticipant(id){
+ const participant=participants.find(p=>String(p.id)===String(id));
+ if(!participant)return;
+ selectedParticipantId=String(participant.id);
+ nameInput.value=participant.name;
+ setOptionsOpen(false);
+ msg("");
+}
+async function loadNames(){
+ try{
+  const d=await api("listParticipants");
+  participants=Array.isArray(d.participants)?d.participants:[];
+  if(!participants.length){nameInput.placeholder="Belum ada peserta terdaftar";msg("Daftar peserta belum tersedia.");return}
+  nameInput.disabled=false;
+  nameInput.placeholder="Ketik untuk mencari nama...";
+ }catch(e){nameInput.placeholder="Daftar peserta belum tersedia";msg(e.message)}
+}
+nameInput.addEventListener("input",()=>{
+ selectedParticipantId="";
+ renderNameOptions(nameInput.value);
+ setOptionsOpen(true);
+ msg("");
+});
+nameInput.addEventListener("focus",()=>{if(participants.length){renderNameOptions(nameInput.value);setOptionsOpen(true)}});
+nameInput.addEventListener("keydown",event=>{
+ if(event.key==="ArrowDown"){
+  event.preventDefault();
+  if(nameOptions.hidden){renderNameOptions(nameInput.value);setOptionsOpen(true)}
+  nameOptions.querySelector(".option")?.focus();
+ }else if(event.key==="Escape"){setOptionsOpen(false)}
+});
+nameOptions.addEventListener("keydown",event=>{
+ const options=[...nameOptions.querySelectorAll(".option")],index=options.indexOf(document.activeElement);
+ if(event.key==="ArrowDown"){event.preventDefault();options[Math.min(index+1,options.length-1)]?.focus()}
+ else if(event.key==="ArrowUp"){event.preventDefault();if(index<=0)nameInput.focus();else options[index-1].focus()}
+ else if(event.key==="Escape"){setOptionsOpen(false);nameInput.focus()}
+});
+$("toggleNames").addEventListener("click",()=>{
+ if(nameOptions.hidden){renderNameOptions(nameInput.value);setOptionsOpen(true);nameInput.focus()}
+ else{setOptionsOpen(false)}
+});
+document.addEventListener("click",event=>{if(!$("participantPicker").contains(event.target))setOptionsOpen(false)});
+$("todayDate").textContent=new Intl.DateTimeFormat("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date());
+$("loginBtn").onclick=async()=>{
+ const btn=$("loginBtn");
+ if(!selectedParticipantId){msg("Cari dan pilih nama peserta terlebih dahulu.");nameInput.focus();return}
+ btn.disabled=true;
+ try{
+  const d=await api("checkin",{id:selectedParticipantId});
+  sessionStorage.setItem("ubMorningParticipantId",d.participant.id);
+  location.href="checklist.html";
+ }catch(e){msg(e.message);btn.disabled=false}
+};
+loadNames();
+</script></body></html>

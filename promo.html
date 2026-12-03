@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Card Promo Bertumbuh</title>
+
+  <style>
+    :root {
+      --navy: #123b68;
+      --navy-dark: #102f52;
+      --ink: #142e4d;
+      --muted: #64788e;
+      --paper: #f5f8fc;
+      --line: #d6e4f1;
+      --blue-soft: #e6eff8;
+      --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+    }
+
+    .launch-offer {
+      width: min(1040px, calc(100% - 48px));
+      margin: 18px auto 64px;
+      padding: clamp(28px, 6vw, 64px);
+      border: 1px solid var(--line);
+      border-radius: 32px;
+      background: linear-gradient(145deg, #fff, #f4f8fc);
+      box-shadow: 0 22px 55px #204c7412;
+    }
+
+    .offer-card {
+      text-align: center;
+    }
+
+    .offer-kicker {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 0;
+      color: #153657;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+    }
+
+    .offer-kicker::before,
+    .offer-kicker::after {
+      content: "";
+      width: min(12vw, 90px);
+      height: 1px;
+      background: #d6e1eb;
+    }
+
+    .offer-old-price {
+      display: block;
+      margin: 28px 0 10px;
+      color: #718094;
+      font-size: clamp(24px, 4vw, 38px);
+      text-decoration: line-through;
+      text-decoration-thickness: 2px;
+    }
+
+    .offer-price {
+      display: block;
+      color: var(--navy-dark);
+      font-size: clamp(58px, 10vw, 112px);
+      font-weight: 850;
+      letter-spacing: -.065em;
+      line-height: 1;
+    }
+
+    .offer-discount {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: #123b68;
+      font-size: clamp(18px, 3vw, 30px);
+      font-weight: 800;
+    }
+
+    .offer-savings {
+      margin: 24px 0 0;
+      color: var(--muted);
+      font-size: clamp(15px, 2.2vw, 22px);
+      line-height: 1.5;
+    }
+
+    .date-promo {
+      width: min(560px, 100%);
+      margin: 28px auto 0;
+      padding: 20px;
+      border: 1px solid #cbdbea;
+      border-radius: 20px;
+      background: #f4f8fc;
+    }
+
+    .date-promo[hidden] {
+      display: none;
+    }
+
+    .date-promo-label {
+      margin: 0 0 10px;
+      color: #245d91;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .date-promo-code {
+      min-height: 48px;
+      padding: 0 20px;
+      border: 1px dashed #91aec8;
+      border-radius: 12px;
+      background: #fff;
+      color: #123b68;
+      font: 800 18px var(--sans);
+      letter-spacing: .12em;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .date-promo-code:hover,
+    .date-promo-code[aria-pressed="true"] {
+      border-color: #245d91;
+      background: var(--blue-soft);
+    }
+
+    .date-promo-code:focus-visible {
+      outline: 3px solid #7ba9d5;
+      outline-offset: 3px;
+    }
+
+    .date-promo-instruction {
+      margin: 10px 0 0;
+      color: #637991;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .date-promo-countdown {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 8px;
+      margin: 14px 0 0;
+    }
+
+    .date-promo-time-unit {
+      display: grid;
+      gap: 5px;
+      text-align: center;
+    }
+
+    .date-promo-time-value {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 2px;
+      height: 58px;
+      overflow: visible;
+      color: #fff;
+      font-size: 26px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .date-promo-digit {
+      position: relative;
+      display: block;
+      width: 1.25em;
+      height: 58px;
+      perspective: 600px;
+      isolation: isolate;
+      border-radius: 8px;
+      background: var(--navy);
+      box-shadow: 0 6px 14px #123b6826;
+    }
+
+    .date-promo-digit-half,
+    .date-promo-digit-face {
+      position: absolute;
+      right: 0;
+      left: 0;
+      height: 50%;
+      overflow: hidden;
+    }
+
+    .date-promo-digit-half-top,
+    .date-promo-digit-face-top {
+      top: 0;
+    }
+
+    .date-promo-digit-half-bottom,
+    .date-promo-digit-face-bottom {
+      bottom: 0;
+    }
+
+    .date-promo-digit-half-top {
+      border-radius: 8px 8px 0 0;
+      background: linear-gradient(180deg, #244d76, var(--navy));
+    }
+
+    .date-promo-digit-half-bottom {
+      border-radius: 0 0 8px 8px;
+      background: linear-gradient(180deg, var(--navy), #0e3158);
+    }
+
+    .date-promo-digit-glyph {
+      position: absolute;
+      left: 0;
+      display: grid;
+      width: 100%;
+      height: 200%;
+      place-items: center;
+      color: #fff;
+      font-size: inherit;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .date-promo-digit-half-top .date-promo-digit-glyph,
+    .date-promo-digit-face-top .date-promo-digit-glyph {
+      top: 0;
+    }
+
+    .date-promo-digit-half-bottom .date-promo-digit-glyph,
+    .date-promo-digit-face-bottom .date-promo-digit-glyph {
+      top: -100%;
+    }
+
+    .date-promo-digit-flap {
+      position: absolute;
+      right: 0;
+      left: 0;
+      z-index: 3;
+      height: 50%;
+      overflow: hidden;
+      visibility: hidden;
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+    }
+
+    .date-promo-digit-flap-top {
+      top: 0;
+      transform-origin: 50% 100%;
+    }
+
+    .date-promo-digit-flap-bottom {
+      bottom: 0;
+      z-index: 2;
+      transform: rotateX(90deg);
+      transform-origin: 50% 0;
+    }
+
+    .date-promo-digit-face {
+      background: var(--navy);
+      backface-visibility: hidden;
+      transform-style: preserve-3d;
+    }
+
+    .date-promo-digit-face-top {
+      border-radius: 8px 8px 0 0;
+      background: linear-gradient(180deg, #244d76, var(--navy));
+    }
+
+    .date-promo-digit-face-bottom {
+      border-radius: 0 0 8px 8px;
+      background: linear-gradient(180deg, var(--navy), #0e3158);
+    }
+
+    .date-promo-digit-face-back {
+      transform: rotateX(180deg);
+    }
+
+    .date-promo-digit-flap-top::after,
+    .date-promo-digit-flap-bottom::after {
+      position: absolute;
+      inset: 0;
+      content: "";
+      pointer-events: none;
+    }
+
+    .date-promo-digit-flap-top::after {
+      background: linear-gradient(180deg, #ffffff22, #00000044);
+    }
+
+    .date-promo-digit-flap-bottom::after {
+      background: linear-gradient(180deg, #00000030, #ffffff12);
+    }
+
+    .date-promo-digit::after {
+      position: absolute;
+      top: 50%;
+      right: 0;
+      left: 0;
+      z-index: 4;
+      border-top: 1px solid #ffffff3b;
+      content: "";
+      pointer-events: none;
+    }
+
+    .date-promo-digit.is-flipping .date-promo-digit-flap {
+      visibility: visible;
+    }
+
+    .date-promo-digit.is-flipping .date-promo-digit-flap-top {
+      animation: date-promo-fold .32s ease-in forwards;
+    }
+
+    .date-promo-digit.is-flipping .date-promo-digit-flap-bottom {
+      animation: date-promo-unfold .32s ease-out .32s forwards;
+    }
+
+    @keyframes date-promo-fold {
+      0% { transform: rotateX(0); }
+      100% { transform: rotateX(-180deg); }
+    }
+
+    @keyframes date-promo-unfold {
+      0% { transform: rotateX(90deg); }
+      100% { transform: rotateX(0); }
+    }
+
+    .date-promo-time-label {
+      color: #637991;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .date-promo-time-separator {
+      padding-top: 14px;
+      color: #245d91;
+      font-size: 24px;
+      font-weight: 800;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .date-promo-digit-flap {
+        animation: none !important;
+      }
+    }
+
+    .offer-divider {
+      height: 1px;
+      margin: 36px 0;
+      background: #dce5ed;
+    }
+
+    .offer-benefits-title {
+      margin: 0 0 18px;
+      color: #153657;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .offer-benefits {
+      display: grid;
+      max-width: 800px;
+      gap: 15px;
+      margin: 0 auto;
+      padding: 0;
+      list-style: none;
+      text-align: left;
+      color: #263b50;
+      font-size: clamp(15px, 2vw, 20px);
+      line-height: 1.5;
+    }
+
+    .offer-benefits li {
+      position: relative;
+      padding-left: 42px;
+    }
+
+    .offer-benefits li::before {
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: grid;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--blue-soft);
+      color: #123b68;
+      content: "✓";
+      font-size: 17px;
+      font-weight: 900;
+      place-items: center;
+    }
+
+    .offer-buy-button {
+      display: flex;
+      min-height: 70px;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      border-radius: 999px;
+      background: var(--navy-dark);
+      color: #fff;
+      font-size: clamp(18px, 2.7vw, 28px);
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 10px 24px #123b6826;
+      transition: .2s;
+    }
+
+    .offer-buy-button:hover {
+      transform: translateY(-2px);
+      background: #20588b;
+    }
+
+    .offer-buy-button:focus-visible {
+      outline: 3px solid #7ba9d5;
+      outline-offset: 4px;
+    }
+
+    .offer-payment-note {
+      margin: 28px 0 0;
+      color: var(--muted);
+      font-size: clamp(13px, 1.8vw, 18px);
+      line-height: 1.5;
+    }
+
+    @media (max-width: 760px) {
+      .launch-offer {
+        width: calc(100% - 34px);
+        margin: 8px auto 48px;
+        padding: 30px 22px;
+        border-radius: 26px;
+      }
+
+      .offer-kicker {
+        gap: 8px;
+        font-size: 10px;
+        letter-spacing: .15em;
+      }
+
+      .offer-kicker::before,
+      .offer-kicker::after {
+        width: 18px;
+      }
+
+      .offer-old-price {
+        margin: 25px 0 8px;
+        font-size: clamp(24px, 7vw, 34px);
+      }
+
+      .offer-price {
+        font-size: clamp(58px, 16vw, 86px);
+      }
+
+      .offer-discount {
+        margin-top: 14px;
+        padding: 9px 18px;
+        font-size: 20px;
+      }
+
+      .offer-savings {
+        margin-top: 18px;
+        font-size: 15px;
+      }
+
+      .date-promo {
+        margin-top: 22px;
+        padding: 16px 12px;
+        border-radius: 18px;
+      }
+
+      .date-promo-code {
+        min-height: 44px;
+        font-size: 16px;
+      }
+
+      .date-promo-instruction {
+        font-size: 12px;
+      }
+
+      .date-promo-countdown {
+        gap: 6px;
+      }
+
+      .date-promo-time-value {
+        height: 52px;
+        font-size: 23px;
+      }
+
+      .date-promo-digit {
+        width: 1.3em;
+        height: 52px;
+      }
+
+      .date-promo-time-separator {
+        padding-top: 12px;
+        font-size: 21px;
+      }
+
+      .date-promo-time-label {
+        font-size: 9px;
+      }
+
+      .offer-divider {
+        margin: 26px 0;
+      }
+
+      .offer-benefits-title {
+        font-size: 19px;
+      }
+
+      .offer-benefits {
+        gap: 14px;
+        font-size: 15px;
+      }
+
+      .offer-benefits li {
+        padding-left: 36px;
+      }
+
+      .offer-benefits li::before {
+        width: 25px;
+        height: 25px;
+        font-size: 15px;
+      }
+
+      .offer-buy-button {
+        min-height: 58px;
+        font-size: 17px;
+      }
+
+      .offer-payment-note {
+        margin-top: 20px;
+        font-size: 13px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .date-promo-countdown {
+        gap: 4px;
+      }
+
+      .date-promo-time-value {
+        height: 46px;
+        font-size: 19px;
+      }
+
+      .date-promo-digit {
+        width: 1.05em;
+        height: 44px;
+      }
+
+      .date-promo-time-separator {
+        padding-top: 10px;
+        font-size: 18px;
+      }
+    }
+
+    .offer-faq {
+      width: min(880px, calc(100% - 48px));
+      margin: 0 auto 100px;
+    }
+
+    .offer-faq h2 {
+      margin: 0 0 24px;
+      color: #153657;
+      font: 400 clamp(28px, 4vw, 38px)/1.15 var(--sans);
+      text-align: center;
+    }
+
+    .offer-faq-list {
+      border-top: 1px solid #dce5ed;
+    }
+
+    .offer-faq-item {
+      border-bottom: 1px solid #dce5ed;
+    }
+
+    .offer-faq-item summary {
+      position: relative;
+      padding: 19px 42px 19px 0;
+      color: #173a60;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.5;
+      list-style: none;
+      cursor: pointer;
+    }
+
+    .offer-faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .offer-faq-item summary::after {
+      position: absolute;
+      top: 50%;
+      right: 5px;
+      color: #245d91;
+      content: "+";
+      font-size: 24px;
+      font-weight: 400;
+      line-height: 1;
+      transform: translateY(-50%);
+      transition: transform .2s;
+    }
+
+    .offer-faq-item[open] summary::after {
+      transform: translateY(-50%) rotate(45deg);
+    }
+
+    .offer-faq-item summary:focus-visible {
+      outline: 3px solid #7ba9d5;
+      outline-offset: 3px;
+    }
+
+    .offer-faq-item p {
+      margin: 0;
+      padding: 0 42px 19px 0;
+      color: #637991;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 760px) {
+      .offer-faq {
+        width: calc(100% - 40px);
+        margin: 0 auto 72px;
+      }
+
+      .offer-faq h2 {
+        margin-bottom: 18px;
+      }
+
+      .offer-faq-item summary {
+        padding: 16px 36px 16px 0;
+        font-size: 15px;
+      }
+
+      .offer-faq-item p {
+        padding: 0 36px 16px 0;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <section class="launch-offer" id="harga" aria-labelledby="launchOfferTitle">
+    <div class="offer-card">
+      <h2 class="offer-kicker" id="launchOfferTitle">
+        Waktunya Creator Naik Level
+      </h2>
+
+      <span class="offer-old-price">Rp399.000</span>
+      <span class="offer-price" id="offerPrice">Rp129.000</span>
+      <span class="offer-discount" id="offerDiscount">Hemat 68%</span>
+      <p class="offer-savings" id="offerSavings">
+        Hemat Rp270.000 dari harga awal.
+      </p>
+
+      <div class="date-promo" id="datePromo" hidden>
+        <p class="date-promo-label" id="datePromoLabel">
+          Promo tanggal cantik
+        </p>
+
+        <button
+          class="date-promo-code"
+          id="datePromoCode"
+          type="button"
+          aria-pressed="false"
+        ></button>
+
+        <p class="date-promo-instruction" id="datePromoInstruction">
+          Pilih kode untuk mengaktifkan harga promo Rp99.000.
+        </p>
+
+        <p class="date-promo-instruction">Promo berakhir dalam:</p>
+
+        <div
+          class="date-promo-countdown"
+          id="datePromoCountdown"
+          role="timer"
+          aria-label="Waktu promo tersisa"
+        >
+          <span class="date-promo-time-unit">
+            <span class="date-promo-time-value" id="datePromoDays">00</span>
+            <span class="date-promo-time-label">Hari</span>
+          </span>
+
+          <span class="date-promo-time-separator" aria-hidden="true">:</span>
+
+          <span class="date-promo-time-unit">
+            <span class="date-promo-time-value" id="datePromoHours">00</span>
+            <span class="date-promo-time-label">Jam</span>
+          </span>
+
+          <span class="date-promo-time-separator" aria-hidden="true">:</span>
+
+          <span class="date-promo-time-unit">
+            <span class="date-promo-time-value" id="datePromoMinutes">00</span>
+            <span class="date-promo-time-label">Menit</span>
+          </span>
+
+          <span class="date-promo-time-separator" aria-hidden="true">:</span>
+
+          <span class="date-promo-time-unit">
+            <span class="date-promo-time-value" id="datePromoSeconds">00</span>
+            <span class="date-promo-time-label">Detik</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="offer-divider"></div>
+
+      <h2 class="offer-benefits-title">Keuntungan yang Kamu Dapatkan</h2>
+
+      <ul class="offer-benefits">
+        <li>Akses seluruh fitur App Creator</li>
+        <li>Tools praktis untuk mengelola aktivitas content creator.</li>
+        <li>Satu kali pembayaran, akses seumur hidup.</li>
+        <li>Tanpa biaya langganan bulanan.</li>
+        <li>Mendapatkan update dan pengembangan fitur ke depannya.</li>
+      </ul>
+
+      <div class="offer-divider"></div>
+
+      <a
+        class="offer-buy-button"
+        href="https://lynk.id/istiqmhhhhhhh/glg4AXq/checkout"
+      >
+        Beli Sekarang
+      </a>
+
+      <p class="offer-payment-note">
+        Pembayaran melalui Lynk · 1x beli
+      </p>
+    </div>
+  </section>
+
+  <section class="offer-faq" aria-labelledby="offerFaqTitle">
+    <h2 id="offerFaqTitle">Pertanyaan yang Sering Ditanyakan</h2>
+    <div class="offer-faq-list">
+      <details class="offer-faq-item">
+        <summary>Apakah Creator Bertumbuh bisa digunakan di semua perangkat?</summary>
+        <p>Ya! Bisa diakses melalui smartphone, tablet, laptop, maupun desktop.</p>
+      </details>
+      <details class="offer-faq-item">
+        <summary>Apakah data bisa diakses dari beberapa perangkat?</summary>
+        <p>Bisa. Data tersimpan secara online sehingga kamu dapat membuka aplikasi dari beberapa perangkat dengan data yang sama.</p>
+      </details>
+      <details class="offer-faq-item">
+        <summary>Apakah akses berlaku selamanya?</summary>
+        <p>Ya, cukup satu kali pembayaran untuk mendapatkan akses seumur hidup.</p>
+      </details>
+      <details class="offer-faq-item">
+        <summary>Apakah ada biaya langganan bulanan?</summary>
+        <p>Tidak ada biaya langganan bulanan maupun tahunan.</p>
+      </details>
+      <details class="offer-faq-item">
+        <summary>Apakah akan mendapatkan pembaruan fitur?</summary>
+        <p>Ya, kamu akan mendapatkan pembaruan dan pengembangan fitur Creator Bertumbuh ke depannya.</p>
+      </details>
+    </div>
+  </section>
+
+  <script>
+    (() => {
+      const datePromo = document.getElementById('datePromo');
+      const datePromoLabel = document.getElementById('datePromoLabel');
+      const datePromoCode = document.getElementById('datePromoCode');
+      const datePromoInstruction =
+        document.getElementById('datePromoInstruction');
+
+      const datePromoDays = document.getElementById('datePromoDays');
+      const datePromoHours = document.getElementById('datePromoHours');
+      const datePromoMinutes = document.getElementById('datePromoMinutes');
+      const datePromoSeconds = document.getElementById('datePromoSeconds');
+
+      const offerPrice = document.getElementById('offerPrice');
+      const offerDiscount = document.getElementById('offerDiscount');
+      const offerSavings = document.getElementById('offerSavings');
+
+      let activePromoCode = '';
+      let expiredPromoCode = '';
+      let promoEndMonotonic = 0;
+      let promoSelected = false;
+
+      /*
+       * Mengubah tampilan harga setelah kode promo dipilih.
+       * Pemilihan kode ini hanya mengubah tampilan card.
+       * Harga final tetap harus diproses atau divalidasi di Lynk.
+       */
+      const updateOfferPrice = () => {
+        offerPrice.textContent =
+          promoSelected ? 'Rp99.000' : 'Rp129.000';
+        offerDiscount.textContent =
+          promoSelected ? 'Hemat 75%' : 'Hemat 68%';
+        offerSavings.textContent =
+          promoSelected
+            ? 'Hemat Rp300.000 dari harga awal.'
+            : 'Hemat Rp270.000 dari harga awal.';
+
+        datePromoCode.setAttribute(
+          'aria-pressed',
+          String(promoSelected)
+        );
+
+        datePromoInstruction.textContent =
+          promoSelected
+            ? 'Kode dipilih. Masukkan kode ini saat checkout Lynk.'
+            : 'Pilih kode untuk mengaktifkan harga promo Rp99.000.';
+      };
+
+      const createDigitHalf = (classes, value) => {
+        const half = document.createElement('span');
+        half.className = classes;
+
+        const glyph = document.createElement('span');
+        glyph.className = 'date-promo-digit-glyph';
+        glyph.textContent = value;
+
+        half.appendChild(glyph);
+        return half;
+      };
+
+      const createDigitCard = value => {
+        const digit = document.createElement('span');
+        digit.className = 'date-promo-digit';
+        digit.dataset.value = value;
+        digit.setAttribute('aria-hidden', 'true');
+
+        digit.appendChild(
+          createDigitHalf(
+            'date-promo-digit-half date-promo-digit-half-top',
+            value
+          )
+        );
+        digit.appendChild(
+          createDigitHalf(
+            'date-promo-digit-half date-promo-digit-half-bottom',
+            value
+          )
+        );
+
+        return digit;
+      };
+
+      const createDigitFlap = (position, current, next) => {
+        const flap = document.createElement('span');
+        flap.className =
+          'date-promo-digit-flap date-promo-digit-flap-' + position;
+
+        if (position === 'top') {
+          flap.appendChild(
+            createDigitHalf(
+              'date-promo-digit-face date-promo-digit-face-top date-promo-digit-face-front',
+              current
+            )
+          );
+          flap.appendChild(
+            createDigitHalf(
+              'date-promo-digit-face date-promo-digit-face-top date-promo-digit-face-back',
+              next
+            )
+          );
+        } else {
+          flap.appendChild(
+            createDigitHalf(
+              'date-promo-digit-face date-promo-digit-face-bottom date-promo-digit-face-front',
+              next
+            )
+          );
+        }
+
+        return flap;
+      };
+
+      const setDigitCardValue = (digit, value) => {
+        digit.querySelector(
+          '.date-promo-digit-half-top .date-promo-digit-glyph'
+        ).textContent = value;
+
+        digit.querySelector(
+          '.date-promo-digit-half-bottom .date-promo-digit-glyph'
+        ).textContent = value;
+
+        digit.dataset.value = value;
+      };
+
+      const clearDigitFlaps = digit => {
+        digit.classList.remove('is-flipping');
+        digit.dataset.nextValue = '';
+
+        digit
+          .querySelectorAll('.date-promo-digit-flap')
+          .forEach(flap => flap.remove());
+      };
+
+      const setTimerValueLabel = (element, value) => {
+        const label =
+          element.parentElement
+            .querySelector('.date-promo-time-label')
+            .textContent
+            .toLowerCase();
+
+        element.setAttribute('aria-label', value + ' ' + label);
+      };
+
+      /*
+       * Mengubah angka countdown.
+       * Setiap digit yang berubah mendapat animasi flip.
+       */
+      const updateTimerValue = (element, value) => {
+        if (!element.dataset.value) {
+          element.textContent = '';
+
+          for (const digit of value) {
+            element.appendChild(createDigitCard(digit));
+          }
+
+          element.dataset.value = value;
+          setTimerValueLabel(element, value);
+          return;
+        }
+
+        if (element.dataset.value === value) {
+          return;
+        }
+
+        const digits = Array.from(element.children);
+
+        if (digits.length !== value.length) {
+          element.textContent = '';
+
+          for (const digit of value) {
+            element.appendChild(createDigitCard(digit));
+          }
+
+          element.dataset.value = value;
+          setTimerValueLabel(element, value);
+          return;
+        }
+
+        const reduceMotion =
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        digits.forEach((digit, index) => {
+          const next = value[index];
+          const current = digit.dataset.value;
+
+          if (current === next) {
+            if (
+              !digit.classList.contains('is-flipping') &&
+              digit.querySelector('.date-promo-digit-flap')
+            ) {
+              clearDigitFlaps(digit);
+              setDigitCardValue(digit, current);
+            }
+
+            return;
+          }
+
+          clearDigitFlaps(digit);
+          setDigitCardValue(digit, current);
+
+          if (reduceMotion) {
+            setDigitCardValue(digit, next);
+            return;
+          }
+
+          digit.dataset.nextValue = next;
+
+          const topFlap =
+            createDigitFlap('top', current, next);
+          const bottomFlap =
+            createDigitFlap('bottom', current, next);
+
+          bottomFlap.addEventListener(
+            'animationend',
+            () => {
+              if (
+                !digit.isConnected ||
+                !digit.classList.contains('is-flipping') ||
+                digit.dataset.nextValue !== next
+              ) {
+                return;
+              }
+
+              setDigitCardValue(digit, next);
+              clearDigitFlaps(digit);
+            },
+            { once: true }
+          );
+
+          digit.appendChild(topFlap);
+          digit.appendChild(bottomFlap);
+          digit.classList.add('is-flipping');
+        });
+
+        element.dataset.value = value;
+        setTimerValueLabel(element, value);
+      };
+
+      // Promo launching 2026 dan promo tanggal cantik tahunan dihitung dalam WIB.
+      const getActivePromo = now => {
+        const wibOffset = 7 * 60 * 60 * 1000;
+        const specialLaunchStart =
+          Date.UTC(2026, 10, 23) - wibOffset;
+
+        const specialLaunchEnd =
+          Date.UTC(2026, 11, 1) - wibOffset;
+
+        if (
+          now >= specialLaunchStart &&
+          now < specialLaunchEnd
+        ) {
+          return {
+            code: 'APPCREATOR01',
+            label: 'Special Launching · November 2026',
+            end: specialLaunchEnd
+          };
+        }
+
+        const wibDate = new Date(now + wibOffset);
+        const year = wibDate.getUTCFullYear();
+        const month = wibDate.getUTCMonth() + 1;
+        const start = Date.UTC(year, month - 1, month) - wibOffset;
+        const end = Date.UTC(year, month - 1, month + 3) - wibOffset;
+
+        if (now >= start && now < end) {
+          const monthCode = String(month).padStart(2, '0');
+          return {
+            code: 'CREATOR' + monthCode,
+            label: 'Promo tanggal cantik · ' + month + '.' + month,
+            end
+          };
+        }
+
+        return null;
+      };
+
+      /*
+       * Memeriksa promo, memperbarui countdown, dan menyembunyikan
+       * promo otomatis ketika masa berlaku sudah berakhir.
+       */
+      const updateDatePromo = () => {
+        const now = Date.now();
+        const candidatePromo = getActivePromo(now);
+        const candidateCode =
+          candidatePromo ? candidatePromo.code : '';
+
+        if (
+          expiredPromoCode &&
+          candidateCode !== expiredPromoCode
+        ) {
+          expiredPromoCode = '';
+        }
+
+        const promo =
+          candidateCode === expiredPromoCode
+            ? null
+            : candidatePromo;
+
+        const code = promo ? promo.code : '';
+
+        if (code !== activePromoCode) {
+          activePromoCode = code;
+          promoSelected = false;
+
+          if (promo) {
+            datePromoLabel.textContent = promo.label;
+            datePromoCode.textContent = code;
+            datePromoCode.setAttribute(
+              'aria-label',
+              'Pilih kode promo ' + code
+            );
+
+            promoEndMonotonic =
+              performance.now() +
+              Math.max(0, promo.end - now);
+          } else {
+            promoEndMonotonic = 0;
+          }
+
+          updateOfferPrice();
+        }
+
+        datePromo.hidden = !promo;
+
+        if (!promo) {
+          return;
+        }
+
+        const remainingMs =
+          promoEndMonotonic - performance.now();
+
+        if (remainingMs <= 0) {
+          expiredPromoCode = promo.code;
+          activePromoCode = '';
+          promoSelected = false;
+          promoEndMonotonic = 0;
+
+          updateOfferPrice();
+          datePromo.hidden = true;
+          return;
+        }
+
+        const remainingSeconds = Math.ceil(remainingMs / 1000);
+
+        const days = String(
+          Math.floor(remainingSeconds / 86400)
+        ).padStart(2, '0');
+
+        const hours = String(
+          Math.floor(remainingSeconds % 86400 / 3600)
+        ).padStart(2, '0');
+
+        const minutes = String(
+          Math.floor(remainingSeconds % 3600 / 60)
+        ).padStart(2, '0');
+
+        const seconds = String(
+          remainingSeconds % 60
+        ).padStart(2, '0');
+
+        updateTimerValue(datePromoDays, days);
+        updateTimerValue(datePromoHours, hours);
+        updateTimerValue(datePromoMinutes, minutes);
+        updateTimerValue(datePromoSeconds, seconds);
+      };
+
+      datePromoCode.addEventListener('click', () => {
+        if (!activePromoCode) {
+          return;
+        }
+
+        promoSelected = !promoSelected;
+        updateOfferPrice();
+      });
+
+      // Jalankan sekali saat halaman dimuat, lalu setiap detik.
+      updateDatePromo();
+      setInterval(updateDatePromo, 1000);
+    })();
+  </script>
+</body>
+</html>

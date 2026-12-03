@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#edf4fb">
+<meta name="description" content="Jelajahi fitur Creator Bertumbuh untuk mengembangkan skill, membangun strategi, mengelola kerja sama, rate card, dan anggaran iklan.">
+<title>Fitur Lainnya — Creator Bertumbuh</title>
+<style>
+:root{
+  --navy:#123b68;--ink:#142e4d;--muted:#6f8298;--paper:#f5f8fc;
+  --line:#dce7f1;--serif:Georgia,"Times New Roman",serif;
+  --sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans)}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1080px,calc(100% - 40px));margin:auto}
+.nav{height:78px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.04em;color:var(--navy)}
+.brand-mark{width:38px;height:38px;border-radius:10px;display:block;object-fit:cover;box-shadow:0 8px 20px #173f6926}
+.back{color:#49627c;font-size:14px;font-weight:700}
+.back:hover{color:var(--navy)}
+.hero{padding:78px 0 84px;background:radial-gradient(ellipse at 50% 0%,#dceaf8,#f5f8fc 70%);text-align:center}
+.kicker{color:#66819c;font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+.hero h1{font:400 clamp(42px,7vw,68px)/1.05 var(--serif);letter-spacing:-.04em;color:#153657;margin:17px 0}
+.hero p{max-width:780px;margin:0 auto;color:var(--muted);font-size:16px;line-height:1.8}
+.feature{padding:76px 0;border-top:1px solid var(--line);scroll-margin-top:20px}
+.feature-grid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1fr);gap:44px;align-items:center}
+.feature:nth-of-type(even) .feature-copy{order:2}
+.feature:nth-of-type(even) .gallery{order:1}
+.feature-copy{min-width:0}
+.feature-number{color:#66819c;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.feature h2{font:400 clamp(32px,4vw,44px)/1.13 var(--serif);letter-spacing:-.035em;color:#153657;margin:12px 0}
+.feature h3{font-size:17px;font-weight:400;line-height:1.6;color:#315b80;margin:0}
+.gallery{min-width:0;align-self:center}
+.gallery-frame{overflow:hidden;border:1px solid #dfe9f3;border-radius:28px;background:#fff;box-shadow:0 16px 38px #173b6012}
+.gallery-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;scroll-behavior:smooth}
+.gallery-track::-webkit-scrollbar{display:none}
+.gallery-slide{flex:0 0 100%;min-width:0;margin:0;scroll-snap-align:start}
+.gallery-photo-stage{height:420px;display:flex;align-items:center;justify-content:center;padding:16px;background:linear-gradient(145deg,#edf4fb,#f8fafc)}
+.gallery-phone{height:min(390px,100%);aspect-ratio:828/1792;max-width:100%;overflow:hidden;border:6px solid #172b40;border-radius:28px;background:#fff;box-shadow:0 20px 40px #173b6025}
+.gallery-phone img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.gallery-slide figcaption{padding:24px 28px 28px;text-align:center}
+.gallery-slide figcaption h4{margin:0 0 10px;color:#21476d;font-size:20px;line-height:1.35}
+.gallery-slide figcaption p{margin:0;color:#607890;font-size:15px;line-height:1.7}
+.gallery-controls{display:flex;align-items:center;justify-content:center;gap:15px;margin-top:16px}
+.gallery-arrow{width:42px;height:42px;border:1px solid #cbdbea;border-radius:50%;background:white;color:#173e67;font-size:21px;cursor:pointer}
+.gallery-arrow:hover{background:#e8f1fa}
+.gallery-arrow:disabled{opacity:.45;cursor:default}
+.gallery-dots{display:flex;align-items:center;justify-content:center;gap:8px;max-width:220px;flex-wrap:wrap}
+.gallery-dot{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:#b8cbdc;cursor:pointer}
+.gallery-dot[aria-current="true"]{width:22px;border-radius:8px;background:#245d91}
+.gesture-hint{display:flex;align-items:center;justify-content:center;gap:7px;margin:12px 0 0;color:#6f8298;font-size:13px}
+.closing{padding:76px 20px;background:linear-gradient(145deg,#12385f,#245b8c);text-align:center;color:white}
+.closing h2{font:400 clamp(30px,5vw,44px)/1.15 var(--serif);margin:14px auto}
+.closing p{max-width:760px;margin:0 auto;color:#d3e2f1;line-height:1.8}
+.closing-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:26px}
+.button{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border:1px solid #fff;border-radius:99px;background:white;color:var(--navy);font-weight:700;font-size:14px;transition:.2s}
+.button:hover{transform:translateY(-2px);background:#eaf3fc}
+.button.secondary{background:transparent;color:white}
+.button.secondary:hover{background:#ffffff18}
+@media(max-width:760px){
+  .nav{height:68px}
+  .brand-mark{width:32px;height:32px}
+  .hero{padding:50px 0 56px}
+  .hero p{font-size:15px;line-height:1.7}
+  .feature{padding:48px 0}
+  .feature-grid{grid-template-columns:1fr;gap:24px}
+  .feature:nth-of-type(even) .feature-copy,.feature:nth-of-type(even) .gallery{order:initial}
+  .feature-copy{text-align:center}
+  .feature h2{font-size:clamp(30px,7vw,38px)}
+  .feature h3{font-size:15px;line-height:1.7}
+  .gallery-photo-stage{height:clamp(280px,86vw,390px);padding:12px}
+  .gallery-phone{height:100%;border-width:5px;border-radius:24px}
+  .gallery-slide figcaption{padding:22px 20px 24px}
+  .gallery-slide figcaption h4{font-size:19px}
+  .gallery-slide figcaption p{font-size:14px}
+  .gallery-controls{margin-top:12px}
+}
+@media(max-width:420px){
+  .wrap{width:calc(100% - 32px)}
+  .brand{gap:8px;font-size:16px}
+  .brand-mark{width:28px;height:28px}
+  .back{font-size:13px}
+  .hero h1{font-size:clamp(38px,10vw,46px)}
+  .feature{padding:40px 0}
+  .gallery-frame{border-radius:22px}
+  .gallery-phone{border-radius:20px}
+  .gallery-slide figcaption{padding:20px 15px 22px}
+}
+@media(prefers-reduced-motion:reduce){
+  html,.gallery-track{scroll-behavior:auto}
+  *,*::before,*::after{scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<header class="wrap nav">
+  <a class="brand" href="appcreator.html"><img class="brand-mark" src="assets/creator/beranda/logo.png" alt="Logo Creator Bertumbuh"><span>Creator Bertumbuh</span></a>
+  <a class="back" href="appcreator.html">← Kembali ke Beranda</a>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="kicker">Fitur Lainnya</span>
+      <h1>Bertumbuh Lebih Jauh<br>sebagai Content Creator</h1>
+      <p>Bukan sekadar membuat dan mempublikasikan konten. Bangun strategi, kembangkan kemampuan, temukan peluang, dan kelola perjalananmu sebagai creator dengan lebih profesional.</p>
+    </div>
+  </section>
+
+  <section class="feature" id="target-creator">
+    <div class="wrap feature-grid">
+      <div class="feature-copy">
+        <span class="feature-number">01. Target Creator</span>
+        <h2>Punya Target, Punya Arah Pertumbuhan</h2>
+        <h3>Susun target, pantau pencapaian, dan evaluasi perkembangan akun secara berkala.</h3>
+      </div>
+      <div class="gallery" data-gallery aria-label="Galeri Target Creator">
+        <div class="gallery-frame"><div class="gallery-track" tabindex="0">
+          <figure class="gallery-slide"><div class="gallery-photo-stage"><div class="gallery-phone"><img src="assets/creator/target/Dasbor%20Analisis%20Target%20Kreator.png" alt="Dashboard ringkasan pencapaian target creator"></div></div><figcaption><h4>Ringkasan Pencapaian Target</h4><p>Pantau target konten, pertumbuhan akun, dan monetisasi dalam satu dashboard.</p></figcaption></figure>
+          <figure class="gallery-slide"><div class="gallery-photo-stage"><div class="gallery-phone"><img src="assets/creator/target/Dasbor%20Progres%20Target%20November%202026.png" alt="Pembaruan progres followers, postingan, reach, penjualan, dan kerja sama brand"></div></div><figcaption><h4>Update Progres Target</h4><p>Perbarui data followers, postingan, reach, penjualan, dan kerja sama brand secara berkala.</p></figcaption></figure>
+          <figure class="gallery-slide"><div class="gallery-photo-stage"><div class="gallery-phone"><img src="assets/creator/target/Dasbor%20Progres%20Target%20November%202026.png" alt="Analisis progres dan pencapaian target creator"></div></div><figcaption><h4>Analisis Target Creator</h4><p>Evaluasi progres dan pencapaian setiap kategori untuk mengetahui target yang perlu ditingkatkan.</p></figcaption></figure>
+        </div></div>
+        <div class="gallery-controls" aria-label="Kontrol galeri Target Creator"><button class="gallery-arrow" type="button" data-gallery-prev aria-label="Foto sebelumnya">‹</button><div class="gallery-dots" aria-label="Pilih foto"></div><button class="gallery-arrow" type="button" data-gallery-next aria-label="Foto berikutnya">›</button></div>
+        <p class="gesture-hint">Geser foto atau klik panah</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="feature" id="creator-academy">
+    <div class="wrap feature-grid">
+      <div class="feature-copy">
+        <span class="feature-number">02. Creator Academy</span>
+        <h2>Belajar, Berkarya, dan Tingkatkan Skill Creator</h2>
+        <h3>Ruang belajar untuk mengembangkan kemampuan, memahami strategi konten, dan membangun karier sebagai content creator.</h3>
+      </div>
+      <div class="gallery" data-gallery aria-label="Galeri Creator Academy">
+        <div class="gallery-frame"><div class="gallery-track" tabindex="0">
+          <figure class="gallery-slide"><div class="gallery-photo-stage"><div class="gallery-phone"><img src="assets/creator/akademi/edukasi.png" alt="Enam materi pembelajaran Creator Academy"></div></div><figcaption><h4>Enam Materi Pembelajaran</h4><p>Tersedia 6 materi yang disusun bertahap, mulai dari mengenal dunia content creator, membuat konten, mengembangkan akun, hingga membangun kerja sama dengan brand.</p></figcaption></figure>
+          <figure class="gallery-slide"><div class="gallery-photo-stage"><div class="gallery-phone"><img src="assets/creator/akademi/isi%20edukasi.png" alt="Materi Creator Academy dalam tampilan baca yang nyaman"></div></div><figcaption><h4>Mode Baca Yg Nyaman</h4><p>Setiap materi disajikan dalam halaman yang rapi dan mudah dibaca. Pelajari topik secara berurutan, lalu lanjutkan ke halaman berikutnya dengan praktis.</p></figcaption></figure>
+        </div></div>
+        <div class="gallery-controls" aria-label="Kontrol galeri Creator Academy"><button class="gallery-arrow" type="button" data-gallery-prev aria-label="Foto sebelumnya">‹</button><div class="gallery-dots" aria-label="Pilih foto"></div><button class="gallery-arrow" type="button" data-gallery-next aria-label="Foto berikutnya">›</button></div>
+        <p class="gesture-hint">Geser foto atau klik panah</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="feature" id="collaboration-manager">
+    <div class="wrap feature-grid">
+      <div class="feature-copy">
+        <span class="feature-number">03. Collaboration Manager</span>
+        <h2>Kelola Kerja Sama Brand Lebih Profesional</h2>
+        <h3>Atur penawaran, brief, deliverables, hingga pembayaran dalam satu workspace kolaborasi.</h3>
+      </div>
+      <div class="gallery" data-gallery aria-label="Galeri Collaboration Manager">
+        <div class="gallery-frame"><div class="gallery-track" tabindex="0">
+          <figure class="gallery-slide"><div class="gallery-photo-stage"><div class="gallery-phone"><img src="assets/creator/kolaborasi/Dasbor%20Kolaborasi%20Creator%20Bertumbuh.png" alt="Dashboard ringkasan partnership dan pembayaran"></div></div><figcaption><h4>Ringkasan Kerja Sama</h4><p>Pantau jumlah kolaborasi, nilai kerja sama, status pembayaran, dan riwayat partnership dalam satu tampilan.</p></figcaption></figure>
+          <figure class="gallery-slide"><div class="gallery-photo-stage"><div class="gallery-phone"><img src="assets/creator/kolaborasi/Tampilan%20Tambah%20Kerja%20Sama%20Lengkap.png" alt="Form untuk menambahkan kerja sama brand"></div></div><figcaption><h4>Catat Setiap Kolaborasi</h4><p>Simpan informasi brand, PIC, kontak, platform, jenis kerja sama, nilai kontrak, serta detail produk barter.</p></figcaption></figure>
+          <figure class="gallery-slide"><div class="gallery-photo-stage"><div class="gallery-phone"><img src="assets/creator/kolaborasi/Tampilan%20Tambah%20Kerja%20Sama%20Lengkap.png" alt="Pengaturan platform dan deliverables kerja sama"></div></div><figcaption><h4>Kelola Detail Pekerjaan</h4><p>Catat jenis konten dan jumlah deliverables seperti Reels, Feed, Carousel, dan Story sesuai kesepakatan dengan brand.</p></figcaption></figure>
+          <figure class="gallery-slide"><div class="gallery-photo-stage"><div class="gallery-phone"><img src="assets/creator/kolaborasi/Dasbor%20Kolaborasi%20Creator%20Bertumbuh.png" alt="Status dan progres partnership brand"></div></div><figcaption><h4>Pantau Progres Partnership</h4><p>Kelola status kerja sama mulai dari penawaran, negosiasi, deal, pengerjaan, hingga selesai.</p></figcaption></figure>
+          <figure class="gallery-slide"><div class="gallery-photo-stage"><div class="gallery-phone"><img src="assets/creator/kolaborasi/Layar%20Invoice%20Kolaborasi%20Biru%20Modern.png" alt="Invoice profesional untuk kerja sama brand"></div></div><figcaption><h4>Buat Invoice Profesional</h4><p>Susun invoice berisi rincian layanan, harga, diskon, total tagihan, dan informasi pembayaran untuk brand.</p></figcaption></figure>
+          <figure class="gallery-slide"><div class="gallery-photo-stage"><div class="gallery-phone"><img src="assets/creator/kolaborasi/Dasbor%20Kolaborasi%20Creator%20Bertumbuh.png" alt="Riwayat kolaborasi dan pembayaran brand"></div></div><figcaption><h4>Arsip Kerja Sama Brand</h4><p>Simpan seluruh riwayat kolaborasi, nilai kerja sama, dan informasi pembayaran sebagai dokumentasi profesional.</p></figcaption></figure>
+        </div></div>
+        <div class="gallery-controls" aria-label="Kontrol galeri Collaboration Manager"><button class="gallery-arrow" type="button" data-gallery-prev aria-label="Foto sebelumnya">‹</button><div class="gallery-dots" aria-label="Pilih foto"></div><button class="gallery-arrow" type="button" data-gallery-next aria-label="Foto berikutnya">›</button></div>
+        <p class="gesture-hint">Geser foto atau klik panah</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="feature" id="my-rate-card">
+    <div class="wrap feature-grid">
+      <div class="feature-copy">
+        <span class="feature-number">04. My Rate Card</span>
+        <h2>Tampilkan Nilai, Bangun Profesionalitas</h2>
+        <h3>Buat media kit dan daftar harga layanan agar brand lebih mudah mengenal profil serta peluang kerja sama denganmu.</h3>
+      </div>
+      <div class="gallery" data-gallery aria-label="Galeri My Rate Card">
+        <div class="gallery-frame"><div class="gallery-track" tabindex="0">
+          <figure class="gallery-slide"><div class="gallery-photo-stage"><div class="gallery-phone"><img src="assets/creator/media-kit/Kartu%20Tarif%20Kolaborasi%20Rania%20Putri.png" alt="Media kit My Rate Card berisi profil creator, statistik audiens, layanan, dan informasi kerja sama"></div></div><figcaption><h4>1. My Rate Card</h4><p>Buat media kit profesional yang menampilkan profil creator, statistik audiens, pilihan layanan, dan informasi kerja sama brand. Unduh rate card dalam format PDF untuk dibagikan kepada calon klien.</p></figcaption></figure>
+          <figure class="gallery-slide"><div class="gallery-photo-stage"><div class="gallery-phone"><img src="assets/creator/media-kit/Rate%20Card%20Aktif%20Rania%20Putri.png" alt="Data profil, kontak, dan audiens untuk memperbarui rate card"></div></div><figcaption><h4>2. Edit Rate Card</h4><p>Lengkapi dan perbarui informasi profil, username, deskripsi, kontak, serta data audiens dari berbagai platform agar rate card selalu sesuai dengan perkembangan akunmu.</p></figcaption></figure>
+          <figure class="gallery-slide"><div class="gallery-photo-stage"><div class="gallery-phone"><img src="assets/creator/riset/Analisis%20Akun%20Instagram%20Macro%20Creator.png" alt="Kalkulator harga kerja sama berdasarkan metrik akun creator"></div></div><figcaption><h4>3. Kalkulator Harga Kerja Sama</h4><p>Hitung rekomendasi harga kerja sama berdasarkan jumlah followers, rata-rata views, likes, komentar, dan engagement rate. Dilengkapi analisis akun serta referensi tier creator sebagai pertimbangan menentukan tarif.</p></figcaption></figure>
+        </div></div>
+        <div class="gallery-controls" aria-label="Kontrol galeri My Rate Card"><button class="gallery-arrow" type="button" data-gallery-prev aria-label="Foto sebelumnya">‹</button><div class="gallery-dots" aria-label="Pilih foto"></div><button class="gallery-arrow" type="button" data-gallery-next aria-label="Foto berikutnya">›</button></div>
+        <p class="gesture-hint">Geser foto atau klik panah</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="feature" id="ads-budgeting">
+    <div class="wrap feature-grid">
+      <div class="feature-copy">
+        <span class="feature-number">05. Ads Budgeting</span>
+        <h2>Kelola Budget, Ukur Performa Iklan</h2>
+        <h3>Pantau pengeluaran promosi, evaluasi hasil campaign, dan kelola anggaran iklan dengan lebih terukur.</h3>
+      </div>
+      <div class="gallery" data-gallery aria-label="Galeri Ads Budgeting">
+        <div class="gallery-frame"><div class="gallery-track" tabindex="0">
+          <figure class="gallery-slide"><div class="gallery-photo-stage"><div class="gallery-phone"><img src="assets/creator/iklan/Dashboard%20Analitik%20Iklan%20Creator%20Bertumbuh.png" alt="Dashboard anggaran, biaya, campaign, klik, konversi, dan performa iklan"></div></div><figcaption><h4>1. Overview Ads Budgeting</h4><p>Pantau total anggaran iklan, biaya terpakai, sisa budget, jumlah campaign, klik, dan konversi dalam satu dashboard. Evaluasi penggunaan anggaran melalui ringkasan performa dan grafik pengeluaran.</p></figcaption></figure>
+          <figure class="gallery-slide"><div class="gallery-photo-stage"><div class="gallery-phone"><img src="assets/creator/iklan/Dasbor%20Kampanye%20November%202026.png" alt="Campaign iklan dengan platform, budget, periode, status, reach, klik, dan konversi"></div></div><figcaption><h4>2. Buat Campaign</h4><p>Catat setiap campaign iklan berdasarkan nama, platform, jenis iklan, total budget, pengeluaran, periode, dan status. Tambahkan data reach, klik, serta konversi untuk memantau hasilnya.</p></figcaption></figure>
+          <figure class="gallery-slide"><div class="gallery-photo-stage"><div class="gallery-phone"><img src="assets/creator/iklan/Riwayat%20Pengeluaran%20November%202026.png" alt="Riwayat pengeluaran iklan berdasarkan tanggal dan periode"></div></div><figcaption><h4>3. Riwayat Pengeluaran</h4><p>Simpan dan pantau seluruh pengeluaran iklan berdasarkan tanggal dan periode. Setiap biaya yang dicatat akan masuk ke riwayat dan membantu melihat penggunaan budget secara berkala.</p></figcaption></figure>
+        </div></div>
+        <div class="gallery-controls" aria-label="Kontrol galeri Ads Budgeting"><button class="gallery-arrow" type="button" data-gallery-prev aria-label="Foto sebelumnya">‹</button><div class="gallery-dots" aria-label="Pilih foto"></div><button class="gallery-arrow" type="button" data-gallery-next aria-label="Foto berikutnya">›</button></div>
+        <p class="gesture-hint">Geser foto atau klik panah</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="feature" id="research-competitor">
+    <div class="wrap feature-grid">
+      <div class="feature-copy">
+        <span class="feature-number">06. Research &amp; Competitor</span>
+        <h2>Kenali Kompetitor, Temukan Peluang Konten</h2>
+        <h3>Pelajari strategi creator lain, amati perkembangan konten, dan temukan inspirasi untuk mengembangkan akunmu.</h3>
+      </div>
+      <div class="gallery" data-gallery aria-label="Galeri Research dan Competitor">
+        <div class="gallery-frame"><div class="gallery-track" tabindex="0">
+          <figure class="gallery-slide"><div class="gallery-photo-stage"><div class="gallery-phone"><img src="assets/creator/riset/simpanriset.png" alt="Riset konten berdasarkan niche, topik, dan kata kunci"></div></div><figcaption><h4>1. Riset Konten</h4><p>Simpan referensi serta tren yang relevan untuk mengembangkan ide konten.</p></figcaption></figure>
+          <figure class="gallery-slide"><div class="gallery-photo-stage"><div class="gallery-phone"><img src="assets/creator/riset/Tampilan%20Competitor%20Tips%20Konten.png" alt="Pencatatan dan pemantauan akun kompetitor"></div></div><figcaption><h4>2. Competitor</h4><p>Pantau akun kompetitor, mulai dari jumlah followers, performa konten, hingga strategi yang mereka gunakan sebagai bahan evaluasi.</p></figcaption></figure>
+          <figure class="gallery-slide"><div class="gallery-photo-stage"><div class="gallery-phone"><img src="assets/creator/riset/idekonten.png" alt="Ide konten rekomendasi dari riset dan analisis kompetitor"></div></div><figcaption><h4>3. Ide Konten Rekomendasi</h4><p>Kumpulkan ide dari hasil riset dan analisis kompetitor. Simpan ide pilihan agar mudah dikembangkan menjadi naskah di fitur Buat Konten.</p></figcaption></figure>
+        </div></div>
+        <div class="gallery-controls" aria-label="Kontrol galeri Research dan Competitor"><button class="gallery-arrow" type="button" data-gallery-prev aria-label="Foto sebelumnya">‹</button><div class="gallery-dots" aria-label="Pilih foto"></div><button class="gallery-arrow" type="button" data-gallery-next aria-label="Foto berikutnya">›</button></div>
+        <p class="gesture-hint">Geser foto atau klik panah</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="wrap">
+      <span class="kicker">App Creator Bertumbuh</span>
+      <h2>Jangan Hanya Sibuk Membuat Konten</h2>
+      <p>Kembangkan skill, bangun personal brand, temukan peluang kolaborasi, dan kelola perjalananmu sebagai content creator dengan lebih terarah.<br>Saatnya berhenti menunda dan mulai membangun creator journey-mu sendiri.</p>
+      <div class="closing-actions">
+        <a class="button" href="appcreator.html#harga">Mulai Bertumbuh Sekarang</a>
+        <a class="button secondary" href="appcreator.html#fitur-unggulan">Kembali ke Fitur Unggulan</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+document.querySelectorAll('[data-gallery]').forEach(gallery=>{
+  const track=gallery.querySelector('.gallery-track');
+  const slides=[...track.children];
+  const dots=gallery.querySelector('.gallery-dots');
+  const previous=gallery.querySelector('[data-gallery-prev]');
+  const next=gallery.querySelector('[data-gallery-next]');
+  let active=0;
+  slides.forEach((_,index)=>{
+    const dot=document.createElement('button');
+    dot.className='gallery-dot';
+    dot.type='button';
+    dot.setAttribute('aria-label','Buka foto '+(index+1));
+    dot.setAttribute('aria-current',String(index===0));
+    dot.addEventListener('click',()=>track.scrollTo({left:index*track.clientWidth,behavior:'smooth'}));
+    dots.append(dot);
+  });
+  const update=()=>{
+    active=Math.min(slides.length-1,Math.max(0,Math.round(track.scrollLeft/track.clientWidth)));
+    [...dots.children].forEach((dot,index)=>dot.setAttribute('aria-current',String(index===active)));
+    previous.disabled=active===0;
+    next.disabled=active===slides.length-1;
+  };
+  previous.addEventListener('click',()=>track.scrollTo({left:(active-1)*track.clientWidth,behavior:'smooth'}));
+  next.addEventListener('click',()=>track.scrollTo({left:(active+1)*track.clientWidth,behavior:'smooth'}));
+  track.addEventListener('scroll',update,{passive:true});
+  window.addEventListener('resize',update);
+  update();
+});
+</script>
+</body>
+</html>

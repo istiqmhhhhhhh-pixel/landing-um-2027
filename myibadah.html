@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-54Q86TNT');</script>
+<!-- End Google Tag Manager -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#edf4fb">
+<meta name="description" content="Kelola siklus haid dan pantau perjalanan tilawah serta hafalan Al-Qur'an bersama fitur Ibadah App Bertumbuh.">
+<title>Ibadah — App Bertumbuh</title>
+<style>
+:root{
+  --navy:#123b68;--ink:#142e4d;--muted:#6f8298;--paper:#f5f8fc;
+  --line:#dce7f1;--serif:Georgia,"Times New Roman",serif;
+  --sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans)}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1080px,calc(100% - 40px));margin:auto}
+.nav{height:82px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.04em;color:var(--navy)}
+.brand-mark{width:38px;height:38px;border-radius:10px;display:block;object-fit:cover;box-shadow:0 8px 20px #173f6926}
+.back{color:#49627c;font-size:14px}
+.hero{padding:76px 0 84px;background:radial-gradient(ellipse at 50% 0%,#dceaf8,#f5f8fc 70%);text-align:center}
+.kicker{color:#66819c;font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+.hero h1{font:400 clamp(44px,7vw,72px)/1.05 var(--serif);letter-spacing:-.04em;color:#153657;margin:17px 0}
+.hero h2{max-width:760px;margin:0 auto 15px;font-size:clamp(20px,3vw,27px);line-height:1.4;color:#21476d}
+.hero p{max-width:750px;margin:0 auto;color:var(--muted);font-size:16px;line-height:1.8}
+.feature{padding:76px 0;border-top:1px solid var(--line)}
+.feature-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);grid-template-areas:"summary gallery" "note gallery";gap:18px 56px;align-items:start}
+.feature-number{color:#66819c;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.feature-summary{grid-area:summary;min-width:0}
+.feature h2{font:400 clamp(32px,4vw,44px)/1.13 var(--serif);letter-spacing:-.035em;color:#153657;margin:12px 0}
+.feature h3{font-size:18px;line-height:1.45;color:#315b80;margin:0 0 15px}
+.feature-summary>p{color:var(--muted);font-size:15px;line-height:1.75}
+.feature-list{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.feature-list li{position:relative;padding-left:22px;color:#506981;font-size:14px;line-height:1.65}
+.feature-list li:before{content:"";position:absolute;left:0;top:.58em;width:8px;height:8px;border-radius:50%;background:#6091bd}
+.feature-list strong{color:#244b70}
+.feature-note{grid-area:note;margin:0;padding:16px 18px;border:1px solid #dce8f3;border-radius:16px;background:#edf4fb;color:#506981;font-size:14px;line-height:1.7}
+.gallery{grid-area:gallery;min-width:0;align-self:start}
+.gallery-frame{position:relative;overflow:hidden;border:1px solid #dfe9f3;border-radius:28px;background:#fff;box-shadow:0 16px 38px #173b6012}
+.gallery-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.gallery-track::-webkit-scrollbar{display:none}
+.gallery-slide{flex:0 0 100%;min-width:0;margin:0;scroll-snap-align:start}
+.gallery-photo-stage{height:470px;display:flex;align-items:center;justify-content:center;padding:18px;background:linear-gradient(145deg,#edf4fb,#f8fafc)}
+.gallery-phone{position:relative;flex:0 1 auto;height:min(440px,100%);aspect-ratio:225/440;max-width:100%;overflow:hidden;border:8px solid #172b40;border-radius:38px;background:#fff;box-shadow:0 28px 55px #173b602d,0 0 0 1px #ffffffa8}
+.gallery-phone img{display:block;width:100%;height:100%;object-fit:cover;object-position:center bottom}
+.gallery-slide figcaption{min-height:102px;padding:17px 22px 22px;text-align:center}
+.gallery-slide figcaption h3{margin:0 0 8px;color:#21476d;font-size:18px;line-height:1.35}
+.gallery-slide figcaption p{margin:0;color:#607890;font-size:13px;line-height:1.65}
+.gallery-controls{display:flex;align-items:center;justify-content:center;gap:15px;margin-top:16px}
+.gallery-arrow{width:40px;height:40px;border:1px solid #cbdbea;border-radius:50%;background:white;color:#173e67;font-size:21px;cursor:pointer}
+.gallery-arrow:hover{background:#e8f1fa}
+.gallery-dots{display:flex;align-items:center;gap:8px}
+.gallery-dot{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:#b8cbdc;cursor:pointer}
+.gallery-dot[aria-current="true"]{width:22px;border-radius:8px;background:#245d91}
+.closing{padding:80px 20px;background:linear-gradient(145deg,#12385f,#245b8c);text-align:center;color:white}
+.closing h2{font:400 clamp(30px,5vw,44px)/1.15 var(--serif);margin:0 auto 16px}
+.closing p{max-width:720px;margin:0 auto;color:#d3e2f1;line-height:1.8}
+.closing .signature{margin-top:22px;font-size:14px;font-weight:700;color:white}
+.button{display:inline-flex;margin-top:24px;padding:13px 20px;border-radius:99px;background:white;color:var(--navy);font-weight:700;font-size:14px}
+@media(max-width:760px){
+  .nav{height:70px}
+  .brand-mark{width:32px;height:32px}
+  .hero{padding:48px 0 52px}
+  .hero h1{font-size:clamp(36px,9vw,54px)}
+  .hero p{font-size:15px;line-height:1.7}
+  .feature{padding:42px 0}
+  .feature+.feature{position:relative}
+  .feature+.feature:before{content:"↓";position:absolute;z-index:1;top:-15px;left:50%;display:grid;width:30px;height:30px;place-items:center;transform:translateX(-50%);border:1px solid var(--line);border-radius:50%;background:var(--paper);color:#527da4;font-size:17px;animation:feature-arrow-bounce 1.8s ease-in-out infinite}
+  @keyframes feature-arrow-bounce{0%,100%{translate:0 0}50%{translate:0 4px}}
+  @media(prefers-reduced-motion:reduce){.feature+.feature:before{animation:none}}
+  .feature-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"summary" "gallery" "note";gap:18px}
+  .feature-summary,.feature-note{text-align:center}
+  .feature h2{font-size:clamp(29px,7vw,38px);line-height:1.16;margin:9px 0}
+  .feature-summary>p{font-size:14px;line-height:1.7;margin:10px 0}
+  .feature-note{font-size:13px;padding:14px 16px}
+  .gallery-photo-stage{height:390px;padding:12px}
+  .gallery-phone{height:min(360px,100%);border-width:7px;border-radius:32px}
+  .gallery-slide figcaption{min-height:96px;padding:14px 18px 18px}
+  .gallery-slide figcaption h3{font-size:17px}
+  .gallery-slide figcaption p{font-size:13px}
+  .gallery-controls{margin-top:12px}
+  .closing{padding:64px 20px}
+}
+@media(max-width:420px){
+  .wrap{width:calc(100% - 32px)}
+  .brand{gap:8px;font-size:16px}
+  .brand-mark{width:28px;height:28px}
+  .hero h1{font-size:36px}
+  .feature{padding:36px 0}
+  .feature h2{font-size:29px}
+  .gallery-frame{border-radius:22px}
+  .gallery-photo-stage{height:360px}
+  .gallery-phone{height:330px}
+  .gallery-slide figcaption{padding-inline:14px}
+}
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-54Q86TNT"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<header class="wrap nav">
+  <a class="brand" href="appbertumbuh.html"><img class="brand-mark" src="assets/brand/logo-192.png" alt="Logo Bertumbuh"><span>App Bertumbuh</span></a>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <h1>MyIbadah</h1>
+      <p>Di App Bertumbuh, kamu akan menemukan fitur yang membantumu mengelola siklus haid, menyesuaikan amalan, serta mencatat perjalanan tilawah dan hafalan Al-Qur'an.</p>
+    </div>
+  </section>
+
+  <section class="feature" id="kalender-haid">
+    <div class="wrap feature-grid">
+      <div class="feature-summary">
+        <span class="feature-number">01. Kalender Haid</span>
+        <h2>Catat Haid, Amalan Menyesuaikan</h2>
+        <p>Catat kondisi haid setiap hari. Saat haid, tracker otomatis beralih ke Mode Haid dan menyesuaikan daftar amalan yang bisa dilakukan.</p>
+      </div>
+      <div class="gallery" data-gallery aria-label="Galeri foto Kalender Haid">
+        <div class="gallery-frame">
+          <div class="gallery-track">
+            <figure class="gallery-slide"><div class="gallery-photo-stage"><div class="gallery-phone"><img src="assets/appbertumbuh/myibadah/kalender.png" alt="Kalender haid bulanan dengan penanda haid dan suci"></div></div><figcaption><h3>Kalender Haid</h3><p>Tandai haid, istihadhah, dan suci pada kalender bulanan.</p></figcaption></figure>
+            <figure class="gallery-slide"><div class="gallery-photo-stage"><div class="gallery-phone"><img src="assets/appbertumbuh/myibadah/catat.png" alt="Form untuk menyimpan catatan tanggal haid dan suci serta riwayatnya"></div></div><figcaption><h3>Catat Riwayat Haid & Suci</h3><p>Simpan tanggal dan jam haid maupun suci, lalu lihat kembali riwayat siklusmu.</p></figcaption></figure>
+            <figure class="gallery-slide"><div class="gallery-photo-stage"><div class="gallery-phone"><img src="assets/appbertumbuh/myibadah/modehaid.png" alt="Pemberitahuan bahwa mode haid telah disesuaikan dengan kalender"></div></div><figcaption><h3>Mode Haid Otomatis</h3><p>Daftar amalan otomatis menyesuaikan kondisi haid.</p></figcaption></figure>
+          </div>
+        </div>
+        <div class="gallery-controls" aria-label="Kontrol galeri foto Kalender Haid">
+          <button class="gallery-arrow" type="button" data-prev aria-label="Foto sebelumnya">‹</button>
+          <div class="gallery-dots">
+            <button class="gallery-dot" type="button" aria-label="Tampilkan foto 1" aria-current="true"></button>
+            <button class="gallery-dot" type="button" aria-label="Tampilkan foto 2" aria-current="false"></button>
+            <button class="gallery-dot" type="button" aria-label="Tampilkan foto 3" aria-current="false"></button>
+            <button class="gallery-dot" type="button" aria-label="Tampilkan foto 4" aria-current="false"></button>
+          </div>
+          <button class="gallery-arrow" type="button" data-next aria-label="Foto berikutnya">›</button>
+        </div>
+      </div>
+      <p class="feature-note">Dengan fitur ini, kamu tidak perlu mengatur tracker amalan satu per satu. Cukup catat haidmu, dan App Bertumbuh akan membantu menyesuaikan daftar amalan.</p>
+    </div>
+  </section>
+
+  <section class="feature" id="quran-tracker">
+    <div class="wrap feature-grid">
+      <div class="feature-summary">
+        <span class="feature-number">02. Quran Tracker</span>
+        <h2>Pantau Tilawah & Hafalan Al-Qur'an</h2>
+        <p>Catat perjalanan tilawah dan hafalan, tentukan target, serta pantau progres Al-Qur'an dari waktu ke waktu.</p>
+      </div>
+      <div class="gallery" data-gallery aria-label="Galeri foto Quran Tracker">
+        <div class="gallery-frame">
+          <div class="gallery-track">
+            <figure class="gallery-slide"><div class="gallery-photo-stage"><div class="gallery-phone"><img src="assets/appbertumbuh/myibadah/khatamquran.png" alt="Tampilan Quran Tracker untuk mencatat tilawah dan hafalan Al-Qur'an"></div></div><figcaption><h3>Mode Tilawah & Hafalan</h3><p>Catat bacaan maupun ayat yang dihafalkan, lalu pantau progres Al-Qur'anmu.</p></figcaption></figure>
+            <figure class="gallery-slide"><div class="gallery-photo-stage"><div class="gallery-phone"><img src="assets/appbertumbuh/myibadah/targetkhatam.png" alt="Tampilan untuk mengatur target dan rencana khatam Al-Qur'an"></div></div><figcaption><h3>Target Khatam</h3><p>Atur target dan rencana khatam tilawah/hafalan sesuai kemampuan.</p></figcaption></figure>
+            <figure class="gallery-slide"><div class="gallery-photo-stage"><div class="gallery-phone"><img src="assets/appbertumbuh/myibadah/notequran.png" alt="Tampilan Quran Tracker dengan catatan bacaan Al-Qur'an"></div></div><figcaption><h3>Note Ayat</h3><p>Tambahkan catatan pada ayat yang dibaca atau dihafalkan.</p></figcaption></figure>
+            <figure class="gallery-slide"><div class="gallery-photo-stage"><div class="gallery-phone"><img src="assets/appbertumbuh/myibadah/aktivitas.png" alt="Riwayat aktivitas mengaji bulanan dengan grafik progres"></div></div><figcaption><h3>Riwayat Aktivitas Bulanan</h3><p>Pantau jumlah ayat yang dibaca, hari aktif mengaji, dan progres tilawah setiap bulan.</p></figcaption></figure>
+          </div>
+        </div>
+        <div class="gallery-controls" aria-label="Kontrol galeri foto Quran Tracker">
+          <button class="gallery-arrow" type="button" data-prev aria-label="Foto sebelumnya">‹</button>
+          <div class="gallery-dots">
+            <button class="gallery-dot" type="button" aria-label="Tampilkan foto 1" aria-current="true"></button>
+            <button class="gallery-dot" type="button" aria-label="Tampilkan foto 2" aria-current="false"></button>
+            <button class="gallery-dot" type="button" aria-label="Tampilkan foto 3" aria-current="false"></button>
+            <button class="gallery-dot" type="button" aria-label="Tampilkan foto 4" aria-current="false"></button>
+          </div>
+          <button class="gallery-arrow" type="button" data-next aria-label="Foto berikutnya">›</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="wrap">
+      <h2>MyIbadah</h2>
+      <p>Kelola ibadah, jaga konsistensi amalan, dan terus dekat dengan Al-Qur'an.</p>
+      <p class="signature">Fitur App Bertumbuh - Produktif Dunianya, Terjaga Ibadahnya.</p>
+      <a class="button" href="appbertumbuh.html#fitur">Kembali ke semua fitur</a>
+    </div>
+  </section>
+</main>
+
+<script>
+document.querySelectorAll("[data-gallery]").forEach((gallery) => {
+  const track = gallery.querySelector(".gallery-track");
+  const slides = Array.from(gallery.querySelectorAll(".gallery-slide"));
+  const dots = Array.from(gallery.querySelectorAll(".gallery-dot"));
+  let activeIndex = 0;
+
+  const showSlide = (index) => {
+    activeIndex = (index + slides.length) % slides.length;
+    track.scrollTo({ left: slides[activeIndex].offsetLeft - slides[0].offsetLeft, behavior: "smooth" });
+    dots.forEach((dot, dotIndex) => {
+      dot.setAttribute("aria-current", String(dotIndex === activeIndex));
+    });
+  };
+
+  gallery.querySelector("[data-prev]").addEventListener("click", () => showSlide(activeIndex - 1));
+  gallery.querySelector("[data-next]").addEventListener("click", () => showSlide(activeIndex + 1));
+  dots.forEach((dot, index) => dot.addEventListener("click", () => showSlide(index)));
+  track.addEventListener("scroll", () => {
+    const index = Math.round(track.scrollLeft / track.clientWidth);
+    if (index !== activeIndex && index >= 0 && index < slides.length) {
+      activeIndex = index;
+      dots.forEach((dot, dotIndex) => {
+        dot.setAttribute("aria-current", String(dotIndex === activeIndex));
+      });
+    }
+  });
+});
+</script>
+</body>
+</html>

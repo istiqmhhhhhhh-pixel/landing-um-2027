@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Temukan bacaan gratis untuk menemani perjalanan belajar dan bertumbuh bersama Usaha Bertumbuh.">
+  <meta name="theme-color" content="#edf5ff">
+  <title>Free Book | Usaha Bertumbuh</title>
+  <link rel="icon" type="image/png" href="assets/brand/logo-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #17385d;
+      --blue: #477eaf;
+      --bg: #f8fbff;
+      --muted: #718198;
+      --line: #e3ebf4;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background:
+        radial-gradient(ellipse at 10% 85%, #d7e9ff 0%, transparent 42%),
+        radial-gradient(ellipse at 90% 55%, #d8eaff 0%, transparent 45%),
+        linear-gradient(135deg, #f4f9ff, #e8f2ff 50%, #f7faff);
+      color: #20344b;
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.7;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid var(--line);
+      background: rgba(248, 251, 255, .94);
+      backdrop-filter: blur(15px);
+    }
+
+    .site-nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -.3px;
+    }
+
+    .brand img, .footer-brand img {
+      width: 43px;
+      height: 43px;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      color: #60748b;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover, .footer-links a:hover { color: var(--blue); }
+    .mobile-global-link { display: none; }
+
+    .menu-btn {
+      display: none;
+      width: 42px;
+      height: 42px;
+      padding: 10px;
+      flex: 0 0 auto;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: var(--navy);
+      background: #fff;
+      cursor: pointer;
+    }
+
+    .menu-btn span {
+      display: block;
+      width: 20px;
+      height: 2px;
+      border-radius: 2px;
+      background: currentColor;
+    }
+
+    main { flex: 1; }
+
+    .eyebrow {
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .22em;
+    }
+
+    h1, h2 {
+      color: var(--navy);
+      font-family: "Playfair Display", serif;
+      line-height: 1.18;
+    }
+
+    .button {
+      min-height: 48px;
+      margin-top: 28px;
+      padding: 0 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      transition: transform .2s, background .2s;
+    }
+
+    .button:hover { transform: translateY(-2px); background: #102b4b; }
+
+    .contact-section {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto 76px;
+    }
+
+    .contact-heading {
+      margin: 0 0 24px;
+      text-align: center;
+    }
+
+    .contact-heading h2 {
+      margin: 10px 0;
+      font-size: clamp(28px, 4vw, 40px);
+    }
+
+    .contact-heading p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .contact-card {
+      padding: clamp(22px, 4vw, 32px);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: #fff;
+      box-shadow: 0 14px 36px rgba(23, 56, 93, .06);
+    }
+
+    .contact-card h3 {
+      margin: 0 0 9px;
+      color: var(--navy);
+      font-family: "Playfair Display", serif;
+      font-size: 18px;
+    }
+
+    .contact-card p {
+      min-height: 48px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .contact-card .button { margin-top: 20px; }
+
+    .button-secondary {
+      border: 1px solid #d5e2ef;
+      background: #edf5ff;
+      color: var(--navy);
+    }
+
+    .button-secondary:hover { background: #dfeeff; }
+
+    .content-section {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto 76px;
+    }
+
+    .content-section:first-child { margin-top: 64px; }
+
+    .section-heading {
+      margin-bottom: 26px;
+      text-align: center;
+    }
+
+    .section-heading h1, .section-heading h2 {
+      margin: 10px 0;
+    }
+
+    .section-heading h1 {
+      font-size: clamp(32px, 5vw, 48px);
+    }
+
+    .section-heading h2 {
+      font-size: clamp(28px, 4vw, 40px);
+    }
+
+    #freeEbookTitle, #moreEbooksTitle {
+      font-family: "DM Sans", sans-serif;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: .01em;
+    }
+
+    .section-heading p {
+      max-width: 700px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .download-panel {
+      text-align: center;
+    }
+
+    .free-ebook-cover {
+      display: block;
+      width: min(100%, 480px);
+      height: auto;
+      aspect-ratio: 1;
+      margin: 0 auto 24px;
+      border-radius: 20px;
+      object-fit: cover;
+      box-shadow: 0 18px 42px rgba(23, 56, 93, .14);
+    }
+
+    .download-panel p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .download-panel .button { margin-top: 20px; }
+
+    .button:disabled {
+      cursor: not-allowed;
+      opacity: .58;
+      transform: none;
+    }
+
+    .claim-dialog {
+      width: min(560px, calc(100% - 32px));
+      max-height: min(90vh, 820px);
+      padding: clamp(24px, 5vw, 36px);
+      overflow-y: auto;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      color: #20344b;
+      background: #fff;
+      box-shadow: 0 28px 80px rgba(16, 43, 75, .24);
+    }
+
+    .claim-dialog::backdrop { background: rgba(16, 43, 75, .52); backdrop-filter: blur(4px); }
+
+    .claim-dialog-heading {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .claim-dialog h2 {
+      margin: 8px 0 0;
+      font-size: clamp(26px, 5vw, 34px);
+    }
+
+    .claim-dialog-intro {
+      margin: 12px 0 22px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .dialog-close {
+      width: 38px;
+      height: 38px;
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      color: var(--navy);
+      background: #f8fbff;
+      font-size: 23px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .claim-form { display: grid; gap: 15px; }
+
+    .claim-form label:not(.consent-label) {
+      display: grid;
+      gap: 6px;
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .claim-form input[type="text"],
+    .claim-form input[type="email"],
+    .claim-form input[type="tel"] {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 13px;
+      border: 1px solid #d5e2ef;
+      border-radius: 11px;
+      color: #20344b;
+      background: #fbfdff;
+      font: 400 14px "DM Sans", sans-serif;
+    }
+
+    .claim-form input:focus-visible,
+    .dialog-close:focus-visible {
+      outline: 3px solid rgba(71, 126, 175, .35);
+      outline-offset: 2px;
+    }
+
+    .consent-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .consent-label input { margin-top: 3px; accent-color: var(--navy); }
+
+    .claim-form .button {
+      width: 100%;
+      margin-top: 2px;
+    }
+
+    .claim-setup-status,
+    .claim-privacy {
+      margin: 0;
+      color: var(--muted);
+      font-size: 11px;
+      text-align: center;
+    }
+
+    .claim-setup-status {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #edf5ff;
+    }
+
+    .claim-honeypot {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .ebook-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .ebook-card {
+      position: relative;
+      min-height: 190px;
+      padding: 14px 14px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: #fff;
+      box-shadow: 0 12px 30px rgba(23, 56, 93, .05);
+    }
+
+    .ebook-cover {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      display: block;
+      object-fit: cover;
+      border-radius: 12px;
+      background: #edf5ff;
+    }
+
+    .ebook-card h3 {
+      margin: 15px 0 12px;
+      color: var(--navy);
+      font-family: "DM Sans", sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.45;
+      letter-spacing: .01em;
+    }
+
+    .ebook-price {
+      margin: 0 0 14px;
+      color: var(--blue);
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .ebook-card .button {
+      width: 100%;
+      min-height: 40px;
+      margin: auto 0 0;
+      padding: 0 14px;
+      font-size: 13px;
+    }
+
+    .physical-cta {
+      padding: clamp(24px, 5vw, 38px);
+      border: 1px solid #dce8f4;
+      border-radius: 24px;
+      background: linear-gradient(135deg, #edf5ff, #fff);
+      text-align: center;
+    }
+
+    .physical-cta h2 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 4vw, 34px);
+    }
+
+    .physical-cta p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .physical-cta .button { margin-top: 20px; }
+
+    .site-footer {
+      padding: 38px 0 20px;
+      background: #102b4b;
+      color: #dce8f4;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 36px;
+      padding-bottom: 30px;
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .08em;
+    }
+
+    .footer-description {
+      max-width: 340px;
+      margin: 14px 0 0;
+      color: #b7c8da;
+      font-size: 13px;
+    }
+
+    .footer-links h2 {
+      margin: 0 0 12px;
+      color: #fff;
+      font: 700 13px "DM Sans", sans-serif;
+    }
+
+    .footer-links a {
+      width: fit-content;
+      margin: 7px 0;
+      display: block;
+      color: #c4d2e1;
+      font-size: 12px;
+    }
+
+    .footer-bottom {
+      padding-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      border-top: 1px solid rgba(255,255,255,.14);
+      color: #b7c8da;
+      font-size: 11px;
+    }
+
+    @media (max-width: 700px) {
+      .site-nav { position: relative; min-height: 68px; flex-wrap: nowrap; padding: 10px 0; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        z-index: 101;
+        padding: 10px 14px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        border: 1px solid var(--line);
+        border-radius: 0 0 16px 16px;
+        background: rgba(248, 251, 255, .98);
+        box-shadow: 0 16px 24px rgba(23, 56, 93, .08);
+      }
+      .nav-links.active { display: flex; }
+      .nav-links a { padding: 10px 4px; }
+      .nav-links .mobile-global-link { display: block; }
+      .menu-btn { display: flex; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .ebook-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .content-section { margin-bottom: 48px; }
+      .content-section:first-child { margin-top: 32px; }
+      .contact-section { margin-bottom: 48px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px 20px; }
+      .footer-brand { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 420px) {
+      .container { width: min(100% - 28px, 1120px); }
+      .brand { font-size: 11px; }
+      .brand img { width: 32px; height: 32px; }
+      .footer-bottom { flex-direction: column; }
+      .ebook-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="site-nav container" aria-label="Navigasi utama">
+      <a class="brand" href="index.html">
+        <img src="assets/brand/logo-192.png" alt="">
+        <span>USAHA BERTUMBUH</span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html#tentang">Tentang</a>
+        <a href="index.html#karya">Karya &amp; Produk</a>
+        <a class="mobile-global-link" href="index.html#nilai">Nilai Kami</a>
+        <a class="mobile-global-link" href="founder.html">Founder</a>
+        <a class="mobile-global-link" href="index.html#program">Program Bertumbuh</a>
+        <a class="mobile-global-link" href="appbertumbuh.html">Aplikasi Bertumbuh</a>
+        <a class="mobile-global-link" href="freebook.html" aria-current="page">Ebook Gratis</a>
+        <a href="katalog-buku.html">Katalog Buku</a>
+      </div>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="navLinks">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="content-section" aria-labelledby="freeEbookTitle">
+      <div class="section-heading">
+        <h1 id="freeEbookTitle">AKSES EBOOK GRATIS</h1>
+        <p><strong>Karya @istiqmhhhhhhh</strong></p>
+      </div>
+      <div class="download-panel">
+        <img class="free-ebook-cover" src="assets/landing/ebook.png" alt="Cover ebook gratis Muslimah Life Design, format PDF siap diunduh" width="1254" height="1254">
+        <button class="button" id="openClaimDialog" type="button" aria-haspopup="dialog" aria-controls="claimDialog">UNDUH SEMUA EBOOK GRATIS DISINI</button>
+        <p id="downloadStatus"></p>
+      </div>
+    </section>
+
+    <section class="content-section" aria-labelledby="moreEbooksTitle">
+      <div class="section-heading">
+        <h2 id="moreEbooksTitle">INGIN BERTUMBUH LEBIH JAUH?</h2>
+        <p><strong>Temukan Ebook Lainnya</strong></p>
+      </div>
+      <div class="ebook-grid">
+        <article class="ebook-card">
+          <img class="ebook-cover" src="assets/ebook/yearplanner.webp" alt="Cover 2027 Year Planner" loading="lazy">
+          <h3>2027 YEAR PLANNER</h3>
+          <p class="ebook-price">Rp39.000</p>
+          <a class="button" href="https://lynk.id/istiqmhhhhhhh/o26pprvldm7n" target="_blank" rel="noopener noreferrer">Beli Ebook</a>
+        </article>
+        <article class="ebook-card">
+          <img class="ebook-cover" src="assets/ebook/moodinjar.webp" alt="Cover Template Print Mood in Jar" loading="lazy">
+          <h3>TEMPLATE PRINT MOOD IN JAR</h3>
+          <p class="ebook-price">Rp15.000</p>
+          <a class="button" href="https://lynk.id/istiqmhhhhhhh/jl20d2opdr28" target="_blank" rel="noopener noreferrer">Beli Ebook</a>
+        </article>
+        <article class="ebook-card">
+          <img class="ebook-cover" src="assets/ebook/rezeki.webp" alt="Cover Rezeki Lancar dan Lunas Hutang Jalur Langit" loading="lazy">
+          <h3>REZEKI LANCAR &amp; LUNAS HUTANG JALUR LANGIT</h3>
+          <p class="ebook-price">Rp39.000</p>
+          <a class="button" href="https://lynk.id/istiqmhhhhhhh/dr2n252k59vm" target="_blank" rel="noopener noreferrer">Beli Ebook</a>
+        </article>
+        <article class="ebook-card">
+          <img class="ebook-cover" src="assets/ebook/jodoh.webp" alt="Cover Dimudahkan Jodoh dan Menikah Jalur Langit" loading="lazy">
+          <h3>DIMUDAHKAN JODOH &amp; MENIKAH JALUR LANGIT</h3>
+          <p class="ebook-price">Rp49.000</p>
+          <a class="button" href="https://lynk.id/istiqmhhhhhhh/qk252e4wpk48" target="_blank" rel="noopener noreferrer">Beli Ebook</a>
+        </article>
+        <article class="ebook-card">
+          <img class="ebook-cover" src="assets/ebook/produktif.webp" alt="Cover Muslim Produktif" loading="lazy">
+          <h3>MUSLIM PRODUKTIF</h3>
+          <p class="ebook-price">Rp39.000</p>
+          <a class="button" href="https://lynk.id/istiqmhhhhhhh/vj4640r6483o" target="_blank" rel="noopener noreferrer">Beli Ebook</a>
+        </article>
+        <article class="ebook-card">
+          <img class="ebook-cover" src="assets/ebook/hijrah.webp" alt="Cover Muslim Hijrah" loading="lazy">
+          <h3>MUSLIM HIJRAH</h3>
+          <p class="ebook-price">Rp49.000</p>
+          <a class="button" href="https://lynk.id/istiqmhhhhhhh/83616dm5qkrj" target="_blank" rel="noopener noreferrer">Beli Ebook</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="content-section physical-cta" aria-labelledby="physicalBooksTitle">
+      <h2 id="physicalBooksTitle">Suka Produk Fisik?</h2>
+      <p>Jika kamu suka produk fisik, kamu bisa koleksi bukunya di sini.</p>
+      <a class="button" href="katalog-buku.html">JELAJAHI KATALOG BUKU</a>
+    </section>
+
+  </main>
+
+  <dialog class="claim-dialog" id="claimDialog" aria-labelledby="claimTitle">
+    <div class="claim-dialog-heading">
+      <div>
+        <span class="eyebrow">AKSES EBOOK GRATIS</span>
+        <h2 id="claimTitle">Ebook Gratis Menantimu!</h2>
+      </div>
+      <button class="dialog-close" id="closeClaimDialog" type="button" aria-label="Tutup popup">&times;</button>
+    </div>
+    <p class="claim-dialog-intro">Satu langkah lagi untuk mendapatkan ebook pilihanmu. Lengkapi data berikut agar kami bisa mengirimkan akses download ebook gratis langsung untukmu.</p>
+    <form class="claim-form" id="claimForm" method="post">
+      <div class="claim-honeypot" aria-hidden="true">
+        <label for="claimWebsite">Kosongkan kolom ini</label>
+        <input id="claimWebsite" type="text" name="website" tabindex="-1" autocomplete="off">
+      </div>
+      <label for="claimName">Nama Lengkap
+        <input id="claimName" type="text" name="name" placeholder="Masukkan nama lengkapmu." autocomplete="name" maxlength="120" required>
+      </label>
+      <label for="claimEmail">Email Aktif
+        <input id="claimEmail" type="email" name="email" placeholder="Masukkan email yang bisa dihubungi." autocomplete="email" maxlength="254" required>
+      </label>
+      <label for="claimPhone">Nomor WhatsApp
+        <input id="claimPhone" type="tel" name="phone" placeholder="Masukkan nomor WhatsApp aktif." autocomplete="tel" maxlength="24" required>
+      </label>
+      <label class="consent-label" for="marketingConsent">
+        <input id="marketingConsent" type="checkbox" name="marketingConsent" value="yes">
+        <span>Saya bersedia menerima informasi ebook terbaru, tips, dan penawaran dari Usaha Bertumbuh melalui WhatsApp atau email.</span>
+      </label>
+      <button class="button" id="claimButton" type="submit" disabled>KLAIM EBOOK GRATIS</button>
+      <p class="claim-setup-status" id="claimSetupStatus" role="status">Pengiriman klaim menunggu URL Web App Google Sheet.</p>
+      <p class="claim-setup-status" id="claimSubmissionStatus" role="status" aria-live="polite" hidden></p>
+      <p class="claim-privacy">Data kamu akan dijaga dan digunakan sesuai kebijakan privasi Usaha Bertumbuh.</p>
+    </form>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="footer-brand" href="index.html">
+            <img src="assets/brand/logo-192.png" alt="">
+            <span>USAHA BERTUMBUH</span>
+          </a>
+          <p class="footer-description">Teman dan ruang untuk belajar, berkarya, dan bertumbuh menjadi lebih baik setiap harinya.</p>
+        </div>
+        <div class="footer-links">
+          <h2>Jelajahi</h2>
+          <a href="index.html#tentang">Tentang Kami</a>
+          <a href="index.html#karya">Karya &amp; Produk</a>
+          <a href="founder.html">Founder</a>
+        </div>
+        <div class="footer-links">
+          <h2>Temukan Kami</h2>
+          <a href="freebook.html" aria-current="page">Free Book</a>
+          <a href="katalog-buku.html">Katalog Buku</a>
+          <a href="https://instagram.com/istiqmhhhhhhh" target="_blank" rel="noopener noreferrer">Instagram</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Usaha Bertumbuh. All Rights Reserved.</span>
+        <span>Belajar. Berproses. Berkarya. Bertumbuh.</span>
+      </div>
+    </div>
+  </footer>
+  <script>
+    const menuButton = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    function setMenuOpen(isOpen) {
+      navLinks.classList.toggle("active", isOpen);
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.setAttribute("aria-label", isOpen ? "Tutup menu" : "Buka menu");
+    }
+
+    menuButton.addEventListener("click", () => {
+      setMenuOpen(menuButton.getAttribute("aria-expanded") !== "true");
+    });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => setMenuOpen(false));
+    });
+
+    const FREEBOOK_FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbxYVy9dU6DI3Rs2hXu5NrM-Zx2uPiiLNgVEghP69IjCKhgP50Y-XDxXrSnNQdprHQ4g/exec";
+    const claimDialog = document.getElementById("claimDialog");
+    const claimForm = document.getElementById("claimForm");
+    const claimButton = document.getElementById("claimButton");
+    const claimSetupStatus = document.getElementById("claimSetupStatus");
+    const claimSubmissionStatus = document.getElementById("claimSubmissionStatus");
+    const claimFields = [
+      document.getElementById("claimName"),
+      document.getElementById("claimEmail"),
+      document.getElementById("claimPhone")
+    ];
+    let claimSubmissionPending = false;
+    let claimSubmissionTimer;
+
+    function claimFieldError(field) {
+      const value = field.value.trim();
+      if (!value) return "Kolom ini wajib diisi.";
+
+      if (field.name === "name") {
+        const validName = /^\p{L}[\p{L}\p{M}.'’\-]*(?:\s+\p{L}[\p{L}\p{M}.'’\-]*)+$/u;
+        const normalized = value.toLowerCase().replace(/[\s.'’\-]/g, "");
+        const placeholders = ["asdf", "asdfasdf", "qwerty", "qwertyqwerty", "test", "testtest", "testing", "testingtesting", "dummy", "username", "yourname", "namalengkap", "namakamu", "johndoe"];
+        if (!validName.test(value)) return "Masukkan nama lengkap dengan minimal dua kata.";
+        if (placeholders.includes(normalized) || /^(.)\1{3,}$/u.test(normalized)) return "Masukkan nama lengkap yang valid.";
+      }
+
+      if (field.name === "email") {
+        const validEmail = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/;
+        const parts = value.toLowerCase().split("@");
+        const localPart = parts[0];
+        const domain = parts[1] || "";
+        const placeholders = ["test", "testing", "fake", "example", "yourname", "email", "qwerty"];
+        if (!validEmail.test(value)) return "Masukkan alamat email dengan format yang valid.";
+        if (placeholders.includes(localPart) || /(^|\.)example\./.test(domain) || domain === "test.com") return "Gunakan email aktif, bukan alamat contoh.";
+      }
+
+      if (field.name === "phone") {
+        const digits = value.replace(/\D/g, "");
+        const placeholders = ["12345678", "1234567890", "0123456789", "9876543210", "87654321"];
+        if (!/^\+?[\d()\s.-]+$/.test(value) || digits.length < 8 || digits.length > 15) return "Masukkan nomor WhatsApp dengan 8 sampai 15 digit.";
+        if (/^(\d)\1+$/.test(digits) || placeholders.includes(digits)) return "Masukkan nomor WhatsApp yang valid.";
+      }
+
+      return "";
+    }
+
+    function validateClaimField(field) {
+      field.setCustomValidity(claimFieldError(field));
+    }
+
+    document.getElementById("openClaimDialog").addEventListener("click", () => claimDialog.showModal());
+    document.getElementById("closeClaimDialog").addEventListener("click", () => claimDialog.close());
+    claimDialog.addEventListener("click", (event) => {
+      if (event.target === claimDialog) claimDialog.close();
+    });
+
+    claimFields.forEach((field) => {
+      field.addEventListener("input", () => {
+        if (field.dataset.touched === "true") validateClaimField(field);
+      });
+      field.addEventListener("blur", () => {
+        field.dataset.touched = "true";
+        validateClaimField(field);
+      });
+    });
+
+    if (FREEBOOK_FORM_ENDPOINT) {
+      claimForm.action = FREEBOOK_FORM_ENDPOINT;
+      claimButton.disabled = false;
+      claimSetupStatus.hidden = true;
+    }
+
+    claimForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (claimSubmissionPending) return;
+
+      claimFields.forEach((field) => {
+        field.dataset.touched = "true";
+        validateClaimField(field);
+      });
+      if (!claimForm.reportValidity()) {
+        return;
+      }
+      if (!FREEBOOK_FORM_ENDPOINT) {
+        claimSetupStatus.hidden = false;
+        return;
+      }
+
+      claimSubmissionPending = true;
+      claimButton.disabled = true;
+      claimSubmissionStatus.textContent = "Sedang menyimpan data klaim...";
+      claimSubmissionStatus.hidden = false;
+
+      const controller = new AbortController();
+      claimSubmissionTimer = window.setTimeout(() => controller.abort(), 30000);
+      try {
+        const response = await fetch(FREEBOOK_FORM_ENDPOINT, {
+          method: "POST",
+          body: new URLSearchParams(new FormData(claimForm)),
+          signal: controller.signal
+        });
+        const result = await response.json();
+        if (!response.ok || result.status !== "success") {
+          claimSubmissionStatus.textContent = result.message || "Data klaim belum berhasil disimpan. Silakan coba lagi.";
+          return;
+        }
+        window.location.assign("klaim-ebook.html");
+      } catch (error) {
+        console.error("Pengiriman klaim ebook gagal:", error);
+        claimSubmissionStatus.textContent = error.name === "AbortError"
+          ? "Penyimpanan terlalu lama. Periksa Sheet sebelum mencoba lagi."
+          : "Klaim belum berhasil dikonfirmasi. Periksa koneksi dan Sheet sebelum mencoba lagi.";
+      } finally {
+        window.clearTimeout(claimSubmissionTimer);
+        claimSubmissionPending = false;
+        claimButton.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
