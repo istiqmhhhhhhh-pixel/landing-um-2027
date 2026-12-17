@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8fbff">
+  <meta name="description" content="Atur tahun 2027 dengan 2027 Year Planner: kalender tahunan printable PDF dengan penanda hari libur dan bonus planning kit.">
+  <title>2027 Year Planner | Bertumbuh</title>
+  <link rel="icon" type="image/png" href="assets/brand/logo-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #17385d;
+      --dark: #102b4b;
+      --blue: #477eaf;
+      --rose: #ce7187;
+      --ink: #20344b;
+      --muted: #64788e;
+      --bg: #f8fbff;
+      --line: #e3ebf4;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; }
+    .wrap { width: min(1120px, calc(100% - 44px)); margin: 0 auto; }
+    .eyebrow {
+      margin: 0;
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    .serif { font-family: var(--serif); }
+    .button {
+      display: inline-flex;
+      min-height: 50px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 24px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+      box-shadow: 0 10px 24px #123b6826;
+    }
+    .button:hover { transform: translateY(-2px); background: #20588b; }
+    .button-secondary {
+      border-color: var(--line);
+      background: #fff;
+      color: var(--navy);
+      box-shadow: none;
+    }
+    .button-secondary:hover { background: #f3f7fb; }
+    .button:focus-visible, button:focus-visible, a:focus-visible, summary:focus-visible {
+      outline: 3px solid #8bb5dd;
+      outline-offset: 3px;
+    }
+
+    .site-header {
+      position: sticky;
+      z-index: 10;
+      top: 0;
+      border-bottom: 1px solid var(--line);
+      background: #f8fbffed;
+      backdrop-filter: blur(14px);
+    }
+    .nav {
+      display: flex;
+      min-height: 76px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--navy);
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -.03em;
+    }
+    .brand img {
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: #fff;
+      object-fit: contain;
+    }
+    .nav-links { display: flex; align-items: center; gap: 28px; color: #5e7389; font-size: 13px; }
+    .nav-links a:not(.button):hover { color: var(--navy); }
+    .nav .button { min-height: 42px; padding: 10px 20px; font-size: 12px; }
+
+    .hero {
+      overflow: hidden;
+      padding: 72px 0 64px;
+      background:
+        radial-gradient(ellipse at 82% 30%, #f9e1e7 0%, transparent 36%),
+        radial-gradient(ellipse at 12% 84%, #d7e9ff 0%, transparent 42%),
+        linear-gradient(135deg, #f8fbff, #fff5f5 54%, #f4f8fc);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr .94fr;
+      align-items: center;
+      gap: clamp(36px, 7vw, 84px);
+    }
+    .hero-copy { max-width: 560px; }
+    .hero h1 {
+      margin: 17px 0 18px;
+      color: var(--dark);
+      font: 500 clamp(42px, 5.3vw, 68px)/1.04 var(--serif);
+      letter-spacing: -.045em;
+    }
+    .hero h1 em { color: var(--rose); font-weight: 500; }
+    .hero-description { max-width: 530px; margin: 0; color: var(--muted); font-size: 16px; }
+    .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 18px; }
+    .hero-bottom { display: flex; flex-direction: column; align-items: center; margin-top: 4px; }
+    .hero-notes { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 18px; margin-top: 18px; color: #607890; font-size: 12px; }
+    .hero-notes span::before { content: "✓"; margin-right: 7px; color: var(--rose); font-weight: 900; }
+    .hero-gallery {
+      position: relative;
+      min-width: 0;
+      padding: 13px;
+      border: 1px solid #fff;
+      border-radius: 30px;
+      background: #ffffffa8;
+      box-shadow: 0 24px 70px #17385d1c;
+      transform: rotate(1.2deg);
+      transition: transform .4s ease, box-shadow .4s ease;
+    }
+    .hero-gallery:hover { transform: rotate(0) translateY(-4px); box-shadow: 0 30px 78px #17385d25; }
+    .gallery-track {
+      display: flex;
+      overflow-x: auto;
+      border-radius: 21px;
+      scroll-behavior: smooth;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+    .gallery-track::-webkit-scrollbar { display: none; }
+    .gallery-slide { flex: 0 0 100%; width: 100%; aspect-ratio: 1; margin: 0; scroll-snap-align: center; }
+    .gallery-slide img { display: block; width: 100%; height: 100%; border-radius: 21px; object-fit: cover; }
+    .gallery-arrow {
+      position: absolute;
+      z-index: 1;
+      top: 50%;
+      display: none;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border: 1px solid #ffffffb8;
+      border-radius: 50%;
+      background: #102b4bd9;
+      color: #fff;
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+      transform: translateY(-50%);
+      transition: background .2s ease;
+    }
+    .gallery-ready .gallery-arrow { display: grid; }
+    .gallery-arrow:hover { background: #20588b; }
+    .gallery-previous { left: 22px; }
+    .gallery-next { right: 22px; }
+    .gallery-dots { display: none; justify-content: center; gap: 8px; padding-top: 13px; }
+    .gallery-ready .gallery-dots { display: flex; }
+    .gallery-dot { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 99px; background: #b7c8d8; cursor: pointer; transition: width .2s ease, background .2s ease; }
+    .gallery-dot[aria-current="true"] { width: 24px; background: var(--navy); }
+
+    .quick-facts { padding: 0 0 38px; }
+    .facts-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .fact {
+      display: flex;
+      min-height: 116px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 18px 14px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: 0 12px 32px #204c740a;
+      text-align: center;
+    }
+    .fact strong {
+      display: block;
+      width: 100%;
+      padding-bottom: 7px;
+      border-bottom: 1px solid #e7eef5;
+      color: var(--navy);
+      font-size: 15px;
+      line-height: 1.4;
+    }
+    .fact span { display: block; color: var(--muted); font-size: 12px; line-height: 1.45; }
+
+    .section { padding: 88px 0; }
+    .section-soft { background: #fff; }
+    .section-heading { max-width: 690px; margin: 0 auto 42px; text-align: center; }
+    .section-heading h2 {
+      margin: 12px 0;
+      color: var(--dark);
+      font: 500 clamp(34px, 4.5vw, 54px)/1.08 var(--serif);
+      letter-spacing: -.04em;
+    }
+    .section-heading p { margin: 0; color: var(--muted); font-size: 15px; }
+    .card-marquee {
+      width: 100%;
+      overflow-x: auto;
+      padding: 6px 0 16px;
+      scrollbar-width: none;
+      scroll-snap-type: x mandatory;
+    }
+    .card-marquee::-webkit-scrollbar { display: none; }
+    .card-marquee-track { display: flex; width: max-content; }
+    .card-marquee-group { display: flex; flex: none; gap: 16px; width: max-content; padding-right: 16px; }
+    .detail-marquee.card-marquee-looping .card-marquee-track { animation: card-marquee-right 46s linear infinite; }
+    .bonus-marquee.card-marquee-looping .card-marquee-track { animation: card-marquee-left 42s linear infinite; }
+    .card-marquee:hover .card-marquee-track,
+    .card-marquee:focus-within .card-marquee-track { animation-play-state: paused; }
+    @keyframes card-marquee-left {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    @keyframes card-marquee-right {
+      from { transform: translateX(-50%); }
+      to { transform: translateX(0); }
+    }
+    .detail-card {
+      flex: 0 0 min(280px, 82vw);
+      min-height: 220px;
+      padding: 23px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: #fff;
+      box-shadow: 0 12px 32px #204c740a;
+      transition: transform .25s ease, box-shadow .25s ease;
+      scroll-snap-align: start;
+    }
+    .detail-card:hover { transform: translateY(-4px); box-shadow: 0 18px 38px #204c7415; }
+    .detail-number {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      border-radius: 11px;
+      background: #f8e5e9;
+      color: #a64e66;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .detail-card h3 { margin: 19px 0 8px; color: var(--navy); font: 500 21px/1.2 var(--serif); }
+    .detail-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+
+    .bonus-card {
+      flex: 0 0 min(300px, 82vw);
+      min-height: 158px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: 0 12px 32px #204c740a;
+      scroll-snap-align: start;
+    }
+    .bonus-card strong { display: block; margin-bottom: 8px; color: var(--navy); font-size: 15px; }
+    .bonus-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+
+    .price-section { padding: 64px 20px; background: #fff; }
+    .price-card {
+      width: min(1040px, 100%);
+      margin: 0 auto;
+      padding: clamp(28px, 6vw, 64px);
+      border: 1px solid #d6e4f1;
+      border-radius: 32px;
+      background: linear-gradient(145deg, #fff, #f4f8fc);
+      box-shadow: 0 22px 55px #204c7412;
+      text-align: center;
+    }
+    .price-kicker {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 0;
+      color: #153657;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+    }
+    .price-kicker::before,
+    .price-kicker::after {
+      content: "";
+      width: min(12vw, 90px);
+      height: 1px;
+      background: #d6e1eb;
+    }
+    .price-old {
+      display: block;
+      margin: 28px 0 10px;
+      color: #718094;
+      font-size: clamp(24px, 4vw, 38px);
+      text-decoration: line-through;
+      text-decoration-thickness: 2px;
+    }
+    .price-current {
+      display: block;
+      color: #102f52;
+      font-size: clamp(58px, 10vw, 112px);
+      font-weight: 850;
+      letter-spacing: -.065em;
+      line-height: 1;
+    }
+    .price-discount {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      background: #e6eff8;
+      color: #123b68;
+      font-size: clamp(18px, 3vw, 24px);
+      font-weight: 800;
+    }
+    .price-savings {
+      margin: 24px 0 0;
+      color: #64788e;
+      font-size: clamp(15px, 2.2vw, 20px);
+      line-height: 1.5;
+    }
+    .price-divider { height: 1px; margin: 36px 0; background: #dce5ed; }
+    .price-benefits-title { margin: 0 0 18px; color: #153657; font-size: 20px; font-weight: 800; }
+    .price-benefits {
+      display: grid;
+      max-width: 800px;
+      gap: 15px;
+      margin: 0 auto;
+      padding: 0;
+      color: #263b50;
+      font-size: clamp(15px, 2vw, 19px);
+      line-height: 1.5;
+      list-style: none;
+      text-align: left;
+    }
+    .price-benefits li { position: relative; padding-left: 42px; }
+    .price-benefits li::before {
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: grid;
+      width: 28px;
+      height: 28px;
+      place-items: center;
+      border-radius: 50%;
+      background: #e6eff8;
+      color: #123b68;
+      content: "✓";
+      font-size: 17px;
+      font-weight: 900;
+    }
+    .price-buy-button {
+      display: flex;
+      min-height: 70px;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      border-radius: 999px;
+      background: #102f52;
+      color: #fff;
+      font-size: clamp(18px, 2.7vw, 26px);
+      font-weight: 800;
+      box-shadow: 0 10px 24px #123b6826;
+      transition: .2s;
+    }
+    .price-buy-button:hover { transform: translateY(-2px); background: #20588b; }
+    .price-payment-note { margin: 18px 0 0; color: #64788e; font-size: 13px; line-height: 1.5; }
+
+    .faq-list { width: min(760px, 100%); margin: 0 auto; }
+    .faq-list details { border-bottom: 1px solid var(--line); }
+    .faq-list summary { position: relative; padding: 19px 36px 19px 2px; color: var(--navy); font-size: 15px; font-weight: 700; cursor: pointer; list-style: none; }
+    .faq-list summary::-webkit-details-marker { display: none; }
+    .faq-list summary::after { position: absolute; top: 17px; right: 4px; color: var(--rose); content: "+"; font-size: 22px; line-height: 1; }
+    .faq-list details[open] summary::after { content: "−"; }
+    .faq-list details p { margin: 0; padding: 0 30px 19px 2px; color: var(--muted); font-size: 14px; }
+
+    .site-footer { padding: 35px 0; background: var(--dark); color: #dbe8f5; }
+    .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .footer-brand { display: inline-flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 800; }
+    .footer-brand img { width: 34px; height: 34px; border-radius: 9px; background: #fff; object-fit: contain; }
+    .footer-row p { margin: 0; color: #a9bfd5; font-size: 12px; }
+
+    .motion-ready .reveal { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s cubic-bezier(.2, .7, .2, 1); }
+    .motion-ready .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    .motion-ready .delay-1 { transition-delay: .12s; }
+    .motion-ready .delay-2 { transition-delay: .24s; }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 34px, 560px); }
+      .nav { min-height: 64px; }
+      .brand { gap: 7px; font-size: 13px; }
+      .brand img { width: 34px; height: 34px; }
+      .nav-links { gap: 12px; }
+      .nav-links a:not(.button) { display: none; }
+      .nav .button { min-height: 40px; padding: 9px 16px; }
+      .hero { padding: 52px 0 42px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+      .hero-copy { text-align: center; margin: auto; }
+      .hero h1 { font-size: clamp(40px, 11vw, 58px); }
+      .hero-actions { justify-content: center; }
+      .hero-notes { justify-content: center; }
+      .hero-gallery { width: min(100%, 500px); margin: 0 auto; }
+      .gallery-arrow { width: 36px; height: 36px; font-size: 20px; }
+      .gallery-previous { left: 19px; }
+      .gallery-next { right: 19px; }
+      .facts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .fact { min-height: 108px; padding: 15px 10px; }
+      .section { padding: 66px 0; }
+      .section-heading { margin-bottom: 30px; }
+      .detail-card { min-height: auto; }
+      .price-section { padding: 48px 17px; }
+      .price-card { padding: 30px 22px; border-radius: 26px; }
+      .price-kicker { gap: 8px; font-size: 10px; letter-spacing: .15em; }
+      .price-kicker::before, .price-kicker::after { width: 18px; }
+      .price-old { margin: 25px 0 8px; font-size: clamp(24px, 7vw, 34px); }
+      .price-current { font-size: clamp(58px, 16vw, 86px); }
+      .price-discount { margin-top: 14px; padding: 9px 18px; font-size: 20px; }
+      .price-savings { margin-top: 18px; font-size: 15px; }
+      .price-divider { margin: 26px 0; }
+      .price-benefits-title { font-size: 19px; }
+      .price-benefits { gap: 14px; font-size: 15px; }
+      .price-benefits li { padding-left: 36px; }
+      .price-benefits li::before { width: 25px; height: 25px; font-size: 15px; }
+      .price-buy-button { min-height: 58px; font-size: 17px; }
+      .footer-row { flex-direction: column; text-align: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .motion-ready .reveal { opacity: 1; transform: none; transition: none; }
+      .button, .button:hover, .hero-gallery, .hero-gallery:hover, .detail-card, .detail-card:hover { transform: none; transition: none; }
+      .gallery-track { scroll-behavior: auto; }
+      .gallery-dot { transition: none; }
+      .card-marquee { overflow-x: auto; }
+      .detail-marquee.card-marquee-looping .card-marquee-track,
+      .bonus-marquee.card-marquee-looping .card-marquee-track { width: auto; animation: none; }
+      .card-marquee-group[aria-hidden="true"] { display: none; }
+      .detail-card, .detail-card:hover { transform: none; transition: none; }
+      .price-buy-button, .price-buy-button:hover { transform: none; transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html" aria-label="Usaha Bertumbuh">
+        <img src="assets/brand/logo-192.png" alt="">
+        <span>2027 YEAR PLANNER</span>
+      </a>
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="#isi">Isi Planner</a>
+        <a href="#bonus">Bonus</a>
+        <a class="button" href="#harga">Dapatkan Planner</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">Printable PDF · Perencana Tahunan 2027</p>
+          <h1>Satu papan untuk menata <em>setahun penuh.</em></h1>
+          <p class="hero-description">Lihat perjalanan 2027 dalam satu kalender besar. Tandai rencana, pantau progres, dan siapkan tahunmu dengan lebih terarah.</p>
+        </div>
+        <div class="hero-gallery reveal delay-1" data-gallery role="group" aria-roledescription="carousel" aria-label="Galeri 2027 Year Planner">
+          <div class="gallery-track" data-gallery-track tabindex="0" aria-label="Geser untuk melihat gambar planner">
+            <figure class="gallery-slide">
+              <img src="assets/kalender2027/1.webp" alt="Tampilan utama 2027 Year Planner beserta detail produk">
+            </figure>
+            <figure class="gallery-slide">
+              <img src="assets/kalender2027/2.webp" alt="Tampilan kalender tahunan 2027 dari Januari sampai Desember">
+            </figure>
+            <figure class="gallery-slide">
+              <img src="assets/kalender2027/3.webp" alt="Preview empat bonus printable: planner sticker, goal map, quarterly planning, dan monthly review">
+            </figure>
+          </div>
+          <button class="gallery-arrow gallery-previous" type="button" aria-label="Gambar sebelumnya" data-gallery-previous>&lsaquo;</button>
+          <button class="gallery-arrow gallery-next" type="button" aria-label="Gambar berikutnya" data-gallery-next>&rsaquo;</button>
+          <div class="gallery-dots" aria-label="Pilih gambar planner">
+            <button class="gallery-dot" type="button" aria-label="Tampilkan gambar 1" aria-current="true" data-gallery-index="0"></button>
+            <button class="gallery-dot" type="button" aria-label="Tampilkan gambar 2" aria-current="false" data-gallery-index="1"></button>
+            <button class="gallery-dot" type="button" aria-label="Tampilkan gambar 3" aria-current="false" data-gallery-index="2"></button>
+          </div>
+        </div>
+      </div>
+      <div class="wrap hero-bottom reveal delay-2">
+        <div class="hero-notes" aria-label="Ringkasan produk">
+          <span>Januari sampai Desember 2027</span>
+          <span>PDF siap cetak</span>
+        </div>
+        <div class="hero-actions">
+          <a class="button" href="#harga">Dapatkan Planner <span aria-hidden="true">→</span></a>
+          <a class="button button-secondary" href="#isi">Lihat Isi Planner</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="quick-facts" aria-label="Detail singkat produk">
+      <div class="wrap facts-grid reveal">
+        <div class="fact"><strong>12 Bulan</strong><span>Januari sampai Desember</span></div>
+        <div class="fact"><strong>Printable PDF</strong><span>Siap dicetak</span></div>
+        <div class="fact"><strong>100 × 100 cm</strong><span>Ukuran kalender utama</span></div>
+        <div class="fact"><strong>4 Bonus</strong><span>Planning kit format A4</span></div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="isi" aria-labelledby="calendar-title">
+      <div class="wrap">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Gambaran Setahun</p>
+          <h2 id="calendar-title">Rencana besar terlihat dalam sekali pandang.</h2>
+          <p>Kalender 2027 membantu kamu menghubungkan agenda, target, dan waktu istirahat dalam satu tampilan tahunan.</p>
+        </div>
+        <div class="card-marquee detail-marquee reveal" data-card-marquee role="group" aria-label="Gambaran setahun, geser untuk melihat semua kartu" tabindex="0">
+          <div class="card-marquee-track">
+            <div class="card-marquee-group">
+              <article class="detail-card">
+                <span class="detail-number">01</span>
+                <h3>Setahun dalam satu papan</h3>
+                <p>Lihat kalender lengkap Januari sampai Desember 2027 dalam sekali pandang.</p>
+              </article>
+              <article class="detail-card">
+                <span class="detail-number">02</span>
+                <h3>Tandai momen penting</h3>
+                <p>Penanda libur nasional, cuti bersama, dan libur akhir pekan sudah ditampilkan pada kalender.</p>
+              </article>
+              <article class="detail-card">
+                <span class="detail-number">03</span>
+                <h3>Atur banyak area hidup</h3>
+                <p>Rencanakan project, pekerjaan, ibadah, dan urusan personal di satu tempat yang mudah dilihat.</p>
+              </article>
+              <article class="detail-card">
+                <span class="detail-number">04</span>
+                <h3>Siap dicetak</h3>
+                <p>File PDF printable dengan ukuran kalender utama 100 × 100 cm, siap dicetak di rumah atau percetakan.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="bonus" aria-labelledby="bonus-title">
+      <div class="wrap">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Free Bonus</p>
+          <h2 id="bonus-title">Lengkapi rencana dengan 4 bonus.</h2>
+          <p>Lembar pendamping untuk menjaga target tetap terurai dan mudah ditinjau.</p>
+        </div>
+        <div class="card-marquee bonus-marquee reveal" data-card-marquee role="group" aria-label="Empat bonus, geser untuk melihat semua kartu" tabindex="0">
+          <div class="card-marquee-track">
+            <div class="card-marquee-group">
+              <article class="bonus-card">
+                <strong>01 · Planner Sticker</strong>
+                <p>60 stiker dalam 6 kategori untuk menandai agenda, pekerjaan, target, keluarga, ibadah, dan keuangan.</p>
+              </article>
+              <article class="bonus-card">
+                <strong>02 · My 2027 Goal Map</strong>
+                <p>Petakan 10 target utama di 6 area kehidupan.</p>
+              </article>
+              <article class="bonus-card">
+                <strong>03 · Quarterly Planning</strong>
+                <p>Bagi target tahunan ke dalam rencana Q1 sampai Q4.</p>
+              </article>
+              <article class="bonus-card">
+                <strong>04 · Monthly Review</strong>
+                <p>12 lembar untuk mengevaluasi progres dan menentukan fokus bulan berikutnya.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="price-section" id="harga" aria-labelledby="offer-title">
+      <div class="wrap">
+        <div class="price-card reveal">
+          <p class="price-kicker">Akses Lengkap: 2027 Year Planner</p>
+          <span class="price-old">Rp99.000</span>
+          <span class="price-current">Rp39.000</span>
+          <span class="price-discount">Hemat 61%</span>
+          <p class="price-savings">Hemat Rp60.000 dari harga awal.</p>
+
+          <div class="price-divider"></div>
+          <h2 class="price-benefits-title" id="offer-title">Keuntungan yang Kamu Dapatkan</h2>
+          <ul class="price-benefits">
+            <li>Kalender tahunan Januari sampai Desember 2027 dalam satu tampilan.</li>
+            <li>File PDF printable dengan ukuran kalender utama 100 × 100 cm.</li>
+            <li>Penanda libur nasional, cuti bersama, dan libur akhir pekan.</li>
+            <li>Empat bonus printable A4: Planner Sticker, Goal Map, Quarterly Planning, dan Monthly Review.</li>
+          </ul>
+          <div class="price-divider"></div>
+
+          <a class="price-buy-button" href="https://lynk.id/istiqmhhhhhhh/o26pprvldm7n" target="_blank" rel="noopener noreferrer">
+            Beli Sekarang <span aria-hidden="true">→</span>
+          </a>
+          <p class="price-payment-note">Pembayaran melalui Lynk · Satu kali pembelian.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" aria-labelledby="faq-title">
+      <div class="wrap">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Info Produk</p>
+          <h2 id="faq-title">Pertanyaan yang sering ditanyakan.</h2>
+        </div>
+        <div class="faq-list reveal">
+          <details>
+            <summary>Produk ini berupa barang fisik atau file digital?</summary>
+            <p>Produk berupa file PDF printable. Kalender dapat dicetak sendiri atau melalui percetakan.</p>
+          </details>
+          <details>
+            <summary>Kalender ini untuk periode kapan?</summary>
+            <p>Kalender mencakup Januari sampai Desember 2027.</p>
+          </details>
+          <details>
+            <summary>Apa saja bonus yang disertakan?</summary>
+            <p>Termasuk Planner Sticker, My 2027 Goal Map, Quarterly Planning, dan Monthly Review.</p>
+          </details>
+          <details>
+            <summary>Berapa ukuran kalender utamanya?</summary>
+            <p>Di materi produk, ukuran kalender utama tercantum 1 × 1 meter atau 100 × 100 cm.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <a class="footer-brand" href="index.html">
+        <img src="assets/brand/logo-192.png" alt="">
+        <span>USAHA BERTUMBUH</span>
+      </a>
+      <p>Belajar. Berproses. Berkarya. Bertumbuh.</p>
+      <p>© 2026–2027 Usaha Bertumbuh</p>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const gallery = document.querySelector('[data-gallery]');
+      if (gallery) {
+        const track = gallery.querySelector('[data-gallery-track]');
+        const slides = Array.from(track.children);
+        const dots = Array.from(gallery.querySelectorAll('[data-gallery-index]'));
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const showSlide = index => {
+          const nextIndex = (index + slides.length) % slides.length;
+          track.scrollTo({ left: nextIndex * track.clientWidth, behavior: reduceMotion ? 'auto' : 'smooth' });
+        };
+        let scrollFrame = 0;
+
+        gallery.classList.add('gallery-ready');
+        gallery.querySelector('[data-gallery-previous]').addEventListener('click', () => {
+          showSlide(Math.round(track.scrollLeft / track.clientWidth) - 1);
+        });
+        gallery.querySelector('[data-gallery-next]').addEventListener('click', () => {
+          showSlide(Math.round(track.scrollLeft / track.clientWidth) + 1);
+        });
+        dots.forEach(dot => dot.addEventListener('click', () => showSlide(Number(dot.dataset.galleryIndex))));
+        track.addEventListener('scroll', () => {
+          window.cancelAnimationFrame(scrollFrame);
+          scrollFrame = window.requestAnimationFrame(() => {
+            const activeIndex = Math.round(track.scrollLeft / track.clientWidth);
+            dots.forEach((dot, index) => dot.setAttribute('aria-current', String(index === activeIndex)));
+          });
+        }, { passive: true });
+      }
+
+      document.querySelectorAll('[data-card-marquee]').forEach(marquee => {
+        const track = marquee.querySelector('.card-marquee-track');
+        const originalGroup = track.querySelector('.card-marquee-group');
+        if (!originalGroup) return;
+
+        const duplicateGroup = originalGroup.cloneNode(true);
+        duplicateGroup.setAttribute('aria-hidden', 'true');
+        track.appendChild(duplicateGroup);
+        marquee.classList.add('card-marquee-looping');
+      });
+
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+
+      document.documentElement.classList.add('motion-ready');
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.reveal').forEach(element => revealObserver.observe(element));
+    })();
+  </script>
+</body>
+</html>

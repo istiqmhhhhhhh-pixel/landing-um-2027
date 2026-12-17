@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Akses Aplikasi Bertumbuh dan jelajahi aplikasi Vision Board, Creator, serta Cuan Affiliate.">
+  <meta name="theme-color" content="#edf5ff">
+  <title>Akses Aplikasi Bertumbuh</title>
+  <link rel="icon" type="image/png" href="assets/brand/logo-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #17385d;
+      --blue: #477eaf;
+      --bg: #f8fbff;
+      --muted: #718198;
+      --line: #e3ebf4;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      background:
+        radial-gradient(ellipse at 10% 85%, #d7e9ff 0%, transparent 42%),
+        radial-gradient(ellipse at 90% 55%, #d8eaff 0%, transparent 45%),
+        linear-gradient(135deg, #f4f9ff, #e8f2ff 50%, #f7faff);
+      color: #20344b;
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.7;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    main { flex: 1; }
+
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid var(--line);
+      background: rgba(248, 251, 255, .94);
+      backdrop-filter: blur(15px);
+    }
+
+    .site-nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -.3px;
+    }
+
+    .brand img { width: 43px; height: 43px; object-fit: contain; }
+    .home-link { color: #60748b; font-size: 13px; font-weight: 600; }
+    .home-link:hover { color: var(--blue); }
+
+    .button {
+      min-height: 48px;
+      padding: 0 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      transition: transform .2s, background .2s;
+    }
+
+    .button:hover { transform: translateY(-2px); background: #102b4b; }
+    a:focus-visible { outline: 3px solid rgba(71, 126, 175, .45); outline-offset: 3px; }
+
+    .content-section {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto 68px;
+    }
+
+    .access-section { margin-top: 58px; }
+
+    .section-heading {
+      margin-bottom: 26px;
+      text-align: center;
+    }
+
+    .section-heading h1,
+    .section-heading h2 {
+      margin: 10px 0;
+      color: var(--navy);
+      font-family: "DM Sans", sans-serif;
+      font-size: clamp(28px, 5vw, 40px);
+      font-weight: 700;
+      letter-spacing: .01em;
+      line-height: 1.2;
+    }
+
+    .section-heading p {
+      max-width: 700px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .download-panel { text-align: center; }
+
+    .app-cover {
+      display: block;
+      width: min(100%, 480px);
+      height: auto;
+      aspect-ratio: 1;
+      margin: 0 auto 24px;
+      border-radius: 20px;
+      object-fit: cover;
+      box-shadow: 0 18px 42px rgba(23, 56, 93, .14);
+    }
+
+    .download-panel .button { margin-top: 4px; }
+
+    .other-apps { margin-bottom: 76px; }
+    .other-apps .section-heading { margin-bottom: 26px; }
+
+    .app-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .app-card {
+      min-width: 0;
+      min-height: 100%;
+      padding: 14px 14px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: #fff;
+      box-shadow: 0 12px 30px rgba(23, 56, 93, .05);
+    }
+
+    .app-card img,
+    .affiliate-cover {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      display: block;
+      border-radius: 12px;
+      background: #edf5ff;
+    }
+
+    .app-card img { object-fit: cover; }
+    .vision-cover { object-position: center 28%; }
+
+    .affiliate-cover {
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 75% 22%, #ffffff48, transparent 30%),
+        linear-gradient(145deg, #17385d, #477eaf);
+      color: #fff;
+    }
+
+    .affiliate-cover svg { width: 80px; height: 80px; }
+
+    .app-card h3 {
+      min-height: 44px;
+      margin: 15px 0 8px;
+      color: var(--navy);
+      font-family: "DM Sans", sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.45;
+      letter-spacing: .01em;
+    }
+
+    .app-card p {
+      min-height: 60px;
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .app-card .button {
+      width: 100%;
+      min-height: 40px;
+      margin-top: auto;
+      padding: 0 14px;
+      font-size: 12px;
+    }
+
+    .site-footer {
+      padding: 25px 0 18px;
+      background: #102b4b;
+      color: #dce8f4;
+    }
+
+    .footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .08em;
+    }
+
+    .footer-brand img { width: 34px; height: 34px; border-radius: 8px; background: #fff; object-fit: contain; }
+    .site-footer p { margin: 0; color: #b7c8da; font-size: 11px; }
+
+    @media (max-width: 700px) {
+      .site-nav { min-height: 68px; }
+      .content-section { margin-bottom: 48px; }
+      .access-section { margin-top: 32px; }
+      .app-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .app-card { padding: 10px 10px 14px; border-radius: 16px; }
+      .app-card h3 { font-size: 13px; }
+      .app-card p { min-height: 76px; font-size: 11px; }
+      .app-card .button { min-height: 38px; padding: 0 8px; font-size: 10px; }
+      .other-apps { margin-bottom: 48px; }
+      .footer-row { flex-direction: column; justify-content: center; text-align: center; }
+    }
+
+    @media (max-width: 420px) {
+      .container, .content-section { width: min(100% - 28px, 1120px); }
+      .brand { gap: 7px; font-size: 11px; }
+      .brand img { width: 32px; height: 32px; }
+      .section-heading h1, .section-heading h2 { font-size: clamp(24px, 7vw, 32px); }
+      .app-card h3 { min-height: 42px; font-size: 12px; }
+      .app-card p { min-height: 90px; font-size: 10px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .button { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="site-nav container" aria-label="Navigasi utama">
+      <a class="brand" href="index.html">
+        <img src="assets/brand/logo-192.png" alt="">
+        <span>USAHA BERTUMBUH</span>
+      </a>
+      <a class="home-link" href="index.html">Kembali ke Beranda</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="content-section access-section" aria-labelledby="accessTitle">
+      <div class="section-heading">
+        <h1 id="accessTitle">AKSES APLIKASI BERTUMBUH</h1>
+        <p><strong>Kelola ibadah, produktivitas, diri, dan keuangan dalam satu aplikasi.</strong></p>
+      </div>
+      <div class="download-panel">
+        <img class="app-cover" src="assets/landing/bertumbuhapp.jpg" alt="Tampilan Aplikasi Bertumbuh di beberapa perangkat" width="1242" height="1242">
+        <a class="button" href="appbertumbuh.html#harga">UNDUH APLIKASI BERTUMBUH <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </section>
+
+    <section class="content-section other-apps" aria-labelledby="otherAppsTitle">
+      <div class="section-heading">
+        <h2 id="otherAppsTitle">JELAJAHI APLIKASI BERTUMBUH LAINNYA</h2>
+        <p><strong>Temukan aplikasi yang menemani langkahmu berikutnya.</strong></p>
+      </div>
+      <div class="app-grid">
+        <article class="app-card">
+          <img class="vision-cover" src="assets/vision2027/1.jpeg" alt="Preview Vision Board 2027" loading="lazy">
+          <h3>VISION BOARD 2027</h3>
+          <p>Susun impian, rencanakan langkah, dan pantau progresmu sepanjang tahun.</p>
+          <a class="button" href="vision.html">Jelajahi Vision Board</a>
+        </article>
+        <article class="app-card">
+          <img src="assets/landing/creator.jpg" alt="Tampilan Creator Bertumbuh" loading="lazy">
+          <h3>APLIKASI CREATOR</h3>
+          <p>Kelola ide, kalender konten, target, dan kolaborasi dalam satu workspace.</p>
+          <a class="button" href="appcreator.html">Jelajahi Creator</a>
+        </article>
+        <article class="app-card">
+          <img src="assets/cuan-affiliator/cover.jpg" alt="Tampilan Cuan Affiliator" loading="lazy">
+          <h3>APLIKASI CUAN AFFILIATE</h3>
+          <p>Bagikan tautan rekomendasi dan pantau rekap komisi affiliate-mu.</p>
+          <a class="button" href="https://cuan-afiliator-public.cuanaffiliator.workers.dev/" target="_blank" rel="noopener noreferrer">Jelajahi Cuan Affiliate</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <a class="footer-brand" href="index.html">
+        <img src="assets/brand/logo-192.png" alt="">
+        USAHA BERTUMBUH
+      </a>
+      <p>Belajar. Berproses. Berkarya. Bertumbuh.</p>
+    </div>
+  </footer>
+</body>
+</html>

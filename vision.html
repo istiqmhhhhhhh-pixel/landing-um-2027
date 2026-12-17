@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My 2027 Vision Board & Goal Planner</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" type="image/png" href="assets/brand/logo-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              dark: '#102b4b',
+              blue: '#17385d',
+              accent: '#477eaf',
+              soft: '#edf5ff',
+              bg: '#f8fbff',
+              card: '#ffffff'
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['DM Sans', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #f8fbff;
+      color: #20344b;
+      line-height: 1.7;
+    }
+    .hero-gradient {
+      background:
+        radial-gradient(ellipse at 10% 85%, #d7e9ff 0%, transparent 42%),
+        radial-gradient(ellipse at 90% 55%, #d8eaff 0%, transparent 45%),
+        linear-gradient(135deg, #f4f9ff, #e8f2ff 50%, #f7faff);
+    }
+    #home h1 {
+      color: #102b4b;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(42px, 5.3vw, 68px);
+      font-weight: 500;
+      line-height: 1.04;
+      letter-spacing: -.045em;
+    }
+    .product-preview {
+      position: relative;
+      width: min(1000px, 100%);
+      margin: 42px auto 0;
+      overflow: hidden;
+      border: 1px solid #ffffffd9;
+      border-radius: 28px;
+      background: #fff;
+      box-shadow: 0 18px 48px #5582b51c;
+      transition: transform .5s ease, box-shadow .5s ease;
+    }
+    .product-preview-track {
+      display: flex;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+    .product-preview-track::-webkit-scrollbar { display: none; }
+    .product-preview-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      margin: 0;
+      scroll-snap-align: center;
+    }
+    .product-preview:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 24px 58px #5582b52b;
+    }
+    .product-preview img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .product-preview-arrow {
+      position: absolute;
+      z-index: 1;
+      top: 50%;
+      display: none;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border: 1px solid #ffffffb8;
+      border-radius: 50%;
+      background: #102b4bd9;
+      color: #fff;
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+      transform: translateY(-50%);
+      transition: background .2s ease;
+    }
+    .product-preview-ready .product-preview-arrow { display: grid; }
+    .product-preview-arrow:hover { background: #20588b; }
+    .product-preview-previous { left: 18px; }
+    .product-preview-next { right: 18px; }
+    .product-preview-dots {
+      display: none;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 0;
+      background: #fff;
+    }
+    .product-preview-ready .product-preview-dots { display: flex; }
+    .product-preview-dot {
+      width: 8px;
+      height: 8px;
+      padding: 0;
+      border: 0;
+      border-radius: 99px;
+      background: #b7c8d8;
+      cursor: pointer;
+      transition: width .2s ease, background .2s ease;
+    }
+    .product-preview-dot[aria-current="true"] {
+      width: 24px;
+      background: #17385d;
+    }
+    .motion-ready .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .65s ease, transform .65s cubic-bezier(.2, .7, .2, 1);
+    }
+    .motion-ready .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .motion-ready .reveal-delay-1 { transition-delay: .1s; }
+    .motion-ready .reveal-delay-2 { transition-delay: .2s; }
+    .motion-ready .reveal-delay-3 { transition-delay: .3s; }
+    .motion-ready .reveal-delay-4 { transition-delay: .4s; }
+    .feature-slider {
+      display: grid;
+      gap: 18px;
+    }
+    .feature-marquee {
+      width: 100%;
+      overflow: hidden;
+    }
+    .feature-track {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+    }
+    .feature-track-right {
+      animation: feature-slide-right 42s linear infinite;
+    }
+    .feature-track-left {
+      animation: feature-slide-left 36s linear infinite;
+    }
+    .feature-group {
+      display: flex;
+      gap: 18px;
+      padding-right: 18px;
+    }
+    .feature-card {
+      display: grid;
+      grid-template-columns: 32px minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+      align-items: center;
+      column-gap: 12px;
+      row-gap: 12px;
+      flex: 0 0 280px;
+      min-height: 185px;
+      padding: 18px;
+      border: 1px solid #e5edf6;
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 8px 30px #224b760d;
+      transition: transform .3s, box-shadow .3s;
+    }
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 45px #224b761a;
+    }
+    .feature-number {
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: #edf5ff;
+      color: #477eaf;
+      font-weight: 700;
+      font-size: 12px;
+    }
+    .feature-card h3 {
+      margin: 0;
+      color: #17385d;
+      font: 700 18px/1.3 'Playfair Display', serif;
+    }
+    .feature-card p {
+      grid-column: 1 / -1;
+      margin: 0;
+      color: #60748b;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .price-card {
+      width: min(1040px, 100%);
+      margin: 0 auto;
+      padding: clamp(28px, 6vw, 64px);
+      border: 1px solid #d6e4f1;
+      border-radius: 32px;
+      background: linear-gradient(145deg, #fff, #f4f8fc);
+      box-shadow: 0 22px 55px #204c7412;
+      text-align: center;
+    }
+    .price-kicker {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 0;
+      color: #153657;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+    }
+    .price-kicker::before,
+    .price-kicker::after {
+      content: "";
+      width: min(12vw, 90px);
+      height: 1px;
+      background: #d6e1eb;
+    }
+    .price-old {
+      display: block;
+      margin: 28px 0 10px;
+      color: #718094;
+      font-size: clamp(24px, 4vw, 38px);
+      text-decoration: line-through;
+      text-decoration-thickness: 2px;
+    }
+    .price-current {
+      display: block;
+      color: #102f52;
+      font-size: clamp(58px, 10vw, 112px);
+      font-weight: 850;
+      letter-spacing: -.065em;
+      line-height: 1;
+    }
+    .price-access {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      background: #e6eff8;
+      color: #123b68;
+      font-size: clamp(18px, 3vw, 24px);
+      font-weight: 800;
+    }
+    .price-savings {
+      margin: 24px 0 0;
+      color: #64788e;
+      font-size: clamp(15px, 2.2vw, 20px);
+      line-height: 1.5;
+    }
+    .price-divider {
+      height: 1px;
+      margin: 36px 0;
+      background: #dce5ed;
+    }
+    .price-benefits-title {
+      margin: 0 0 18px;
+      color: #153657;
+      font-size: 20px;
+      font-weight: 800;
+    }
+    .price-benefits {
+      display: grid;
+      gap: 15px;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0;
+      color: #263b50;
+      font-size: clamp(15px, 2vw, 19px);
+      line-height: 1.5;
+      list-style: none;
+      text-align: left;
+    }
+    .price-benefits li {
+      position: relative;
+      padding-left: 42px;
+    }
+    .price-benefits li::before {
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #e6eff8;
+      color: #123b68;
+      content: "✓";
+      font-size: 17px;
+      font-weight: 900;
+    }
+    .price-buy-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 70px;
+      border-radius: 999px;
+      background: #102f52;
+      color: #fff;
+      font-size: clamp(18px, 2.7vw, 26px);
+      font-weight: 800;
+      box-shadow: 0 10px 24px #123b6826;
+      transition: .2s;
+    }
+    .price-buy-button:hover {
+      transform: translateY(-2px);
+      background: #20588b;
+    }
+    .price-payment-note {
+      margin: 28px 0 0;
+      color: #64788e;
+      font-size: clamp(13px, 1.8vw, 17px);
+      line-height: 1.5;
+    }
+    .faq-list {
+      display: grid;
+      gap: 12px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .faq-item {
+      overflow: hidden;
+      border: 1px solid #e3ebf4;
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 8px 26px #204c740a;
+    }
+    .faq-item summary {
+      position: relative;
+      padding: 18px 52px 18px 20px;
+      color: #17385d;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after {
+      position: absolute;
+      top: 50%;
+      right: 20px;
+      color: #477eaf;
+      content: "+";
+      font-size: 22px;
+      line-height: 1;
+      transform: translateY(-50%);
+    }
+    .faq-item[open] summary::after { content: "−"; }
+    .faq-item p {
+      margin: 0;
+      padding: 0 20px 20px;
+      color: #60748b;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    @keyframes feature-slide-right {
+      from { transform: translateX(-50%); }
+      to { transform: translateX(0); }
+    }
+    @keyframes feature-slide-left {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    @media (hover: hover) {
+      .feature-marquee:hover .feature-track {
+        animation-play-state: paused;
+      }
+    }
+    @media (max-width: 640px) {
+      .product-preview {
+        margin-top: 30px;
+        border-radius: 18px;
+      }
+      .product-preview-arrow {
+        width: 36px;
+        height: 36px;
+        font-size: 20px;
+      }
+      .product-preview-previous { left: 12px; }
+      .product-preview-next { right: 12px; }
+      .feature-card {
+        flex-basis: min(270px, calc(100vw - 48px));
+        min-height: 180px;
+      }
+      .price-card {
+        padding: 30px 22px;
+        border-radius: 26px;
+      }
+      .price-divider {
+        margin: 26px 0;
+      }
+      .price-benefits {
+        gap: 14px;
+        font-size: 15px;
+      }
+      .price-benefits li {
+        padding-left: 36px;
+      }
+      .price-benefits li::before {
+        width: 25px;
+        height: 25px;
+        font-size: 15px;
+      }
+      .price-buy-button {
+        min-height: 58px;
+        font-size: 17px;
+      }
+      .price-payment-note {
+        margin-top: 20px;
+        font-size: 13px;
+      }
+    }
+    @media (max-width: 760px) {
+      #home h1 {
+        font-size: clamp(40px, 11vw, 58px);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html.scroll-smooth {
+        scroll-behavior: auto;
+      }
+      .feature-track {
+        animation: none;
+      }
+      .feature-marquee {
+        overflow-x: auto;
+      }
+      .motion-ready .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .product-preview,
+      .product-preview:hover,
+      .feature-card,
+      .feature-card:hover,
+      .price-buy-button,
+      .price-buy-button:hover {
+        transform: none;
+        transition: none;
+      }
+      .product-preview-track { scroll-behavior: auto; }
+      .product-preview-dot { transition: none; }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-brand-soft selection:text-brand-dark">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-50 bg-[#f8fbffef] backdrop-blur-md border-b border-[#e3ebf4]">
+    <div class="max-w-6xl mx-auto px-5 h-[76px] flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5 text-brand-blue font-extrabold tracking-tight text-sm sm:text-base">
+        <img src="assets/brand/logo-192.png" alt="Logo Usaha Bertumbuh" class="w-10 h-10 shrink-0 rounded-xl border border-[#e3ebf4] bg-white object-contain">
+        <span>VISION BOARD 2027</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-7 text-[13px] font-medium text-slate-600">
+        <a href="#cerita" class="hover:text-brand-dark transition">Cerita</a>
+        <a href="#fitur" class="hover:text-brand-dark transition">Fitur</a>
+        <a href="#garansi" class="hover:text-brand-dark transition">Garansi</a>
+        <a href="#faq" class="hover:text-brand-dark transition">FAQ</a>
+        <a href="#cta" class="px-6 py-3 rounded-full bg-brand-blue text-white font-bold uppercase tracking-wide shadow-lg shadow-brand-blue/15 hover:bg-brand-dark hover:-translate-y-0.5 transition">
+          Masuk
+        </a>
+      </nav>
+      <a href="#cta" class="md:hidden px-4 py-2.5 rounded-full bg-brand-blue text-white text-xs font-bold uppercase tracking-wide shadow-lg shadow-brand-blue/15">
+        Masuk
+      </a>
+    </div>
+  </header>
+
+  <!-- 1. Hero Section -->
+  <section id="home" class="hero-gradient pt-16 pb-20 px-5">
+    <div class="max-w-5xl mx-auto text-center">
+      <p class="text-xs font-semibold tracking-[0.2em] uppercase text-brand-accent mb-4">
+        My 2027 Vision Board & Goal Planner
+      </p>
+      <h1 class="reveal font-serif text-4xl sm:text-5xl md:text-[4.25rem] leading-[1.08] text-brand-blue mb-6 tracking-tight">
+        Trik <em class="text-brand-accent">impian terwujud</em> 80-100% setiap tahun
+      </h1>
+      <p class="reveal reveal-delay-1 text-base sm:text-lg text-slate-600 leading-relaxed max-w-3xl mx-auto mb-8">
+        Ternyata ada 1 trik simpel yang bikin 80 hingga 100% impian setiap tahun beneran terwujud jadi kenyataan.
+      </p>
+
+      <figure class="product-preview reveal reveal-delay-2" data-product-preview role="group" aria-roledescription="carousel" aria-label="Pratinjau Vision Board 2027">
+        <div class="product-preview-track" data-product-preview-track tabindex="0" aria-label="Geser untuk melihat pratinjau Vision Board">
+          <div class="product-preview-slide" role="group" aria-roledescription="slide" aria-label="Slide 1 dari 2">
+            <img src="assets/vision2027/1.jpeg" alt="Vision Board 2027 dengan tema biru pada laptop dan tablet">
+          </div>
+          <div class="product-preview-slide" role="group" aria-roledescription="slide" aria-label="Slide 2 dari 2">
+            <img src="assets/vision2027/2.jpeg" alt="Vision Board 2027 dengan tema marun pada laptop dan tablet">
+          </div>
+        </div>
+        <button class="product-preview-arrow product-preview-previous" type="button" aria-label="Gambar sebelumnya" data-product-preview-previous>&lsaquo;</button>
+        <button class="product-preview-arrow product-preview-next" type="button" aria-label="Gambar berikutnya" data-product-preview-next>&rsaquo;</button>
+        <div class="product-preview-dots" aria-label="Pilih pratinjau Vision Board">
+          <button class="product-preview-dot" type="button" aria-label="Tampilkan slide 1" aria-current="true" data-product-preview-index="0"></button>
+          <button class="product-preview-dot" type="button" aria-label="Tampilkan slide 2" aria-current="false" data-product-preview-index="1"></button>
+        </div>
+      </figure>
+      <p class="reveal reveal-delay-3 mt-7 text-base sm:text-lg text-slate-600 leading-relaxed max-w-3xl mx-auto">
+        Capek bikin <em class="italic">vision board</em> rapi tapi akhirnya cuma jadi pajangan di galeri? Di <strong class="text-brand-dark font-semibold">My 2027 Vision Board & Goal Planner</strong>, ada sistem yang udah terbukti jalan biar target setahun nggak cuma semangat di Januari doang.
+      </p>
+      <div class="reveal reveal-delay-4 mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
+        <a href="#harga" class="w-full sm:w-auto px-8 py-4 rounded-full bg-brand-dark text-white font-semibold text-sm tracking-wide uppercase hover:bg-brand-blue shadow-lg shadow-brand-dark/15 transition">
+          Intip & Coba Sistemnya
+        </a>
+        <a href="#fitur" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white text-brand-dark border border-slate-200 font-semibold text-sm tracking-wide uppercase hover:bg-slate-50 transition">
+          Lihat Isinya
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Fasilitas -->
+  <section id="fitur" class="py-20 px-5 bg-brand-bg">
+    <div class="max-w-6xl mx-auto">
+      <div class="reveal text-center max-w-2xl mx-auto mb-14">
+        <p class="text-xs font-semibold tracking-[0.2em] uppercase text-brand-accent mb-2">
+          Yang Akan Kamu Dapatkan
+        </p>
+        <h2 class="font-serif text-3xl sm:text-4xl text-brand-dark mb-3">
+          Di App Visionboard 2027
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base">
+          Semua yang kamu butuhin buat nyusun, ngerjain, dan ngerayain impian setahun ada di satu ruang yang tenang.
+        </p>
+      </div>
+
+      <div class="feature-slider reveal">
+        <div class="feature-marquee" role="group" aria-label="Fasilitas 1 sampai 5">
+          <div class="feature-track feature-track-right">
+            <div class="feature-group" role="list">
+              <article class="feature-card" role="listitem">
+                <div class="feature-number">01</div>
+                <h3>Interactive Vision Board</h3>
+                <p>6 Pilar Hidup: mulai dari <em>Ibadah, Money, Health, Business, Relationships,</em> sampai <em>Personal Growth</em>, semua rapi di satu tempat.</p>
+              </article>
+              <article class="feature-card" role="listitem">
+                <div class="feature-number">02</div>
+                <h3>AI Coach Isti</h3>
+                <p>Teman mikir yang langsung bantu nyusun strategimu dari nol, jadi kamu nggak bengong bingung harus mulai dari mana.</p>
+              </article>
+              <article class="feature-card" role="listitem">
+                <div class="feature-number">03</div>
+                <h3>Peta Jalan Setahun (Q1 sampai Q4)</h3>
+                <p>Sistem bertahap yang perlahan meningkatkan konsistensimu tanpa terasa berat.</p>
+              </article>
+              <article class="feature-card" role="listitem">
+                <div class="feature-number">04</div>
+                <h3>Ruang Fokus Harian</h3>
+                <p>Ada <em>Daily Energy</em>, <em>Focus Timer</em>, dan <em>My 3 for Today</em> buat nemenin hari yang lagi padat banget.</p>
+              </article>
+              <article class="feature-card" role="listitem">
+                <div class="feature-number">05</div>
+                <h3>21 Musik Pendamping</h3>
+                <p>Biar pas lagi <em>planning</em> atau ngerjain target, suasananya jadi lebih tenang dan nggak kerasa sepi.</p>
+              </article>
+            </div>
+            <div class="feature-group" role="list" aria-hidden="true">
+              <article class="feature-card" role="listitem">
+                <div class="feature-number">01</div>
+                <h3>Interactive Vision Board</h3>
+                <p>6 Pilar Hidup: mulai dari <em>Ibadah, Money, Health, Business, Relationships,</em> sampai <em>Personal Growth</em>, semua rapi di satu tempat.</p>
+              </article>
+              <article class="feature-card" role="listitem">
+                <div class="feature-number">02</div>
+                <h3>AI Coach Isti</h3>
+                <p>Teman mikir yang langsung bantu nyusun strategimu dari nol, jadi kamu nggak bengong bingung harus mulai dari mana.</p>
+              </article>
+              <article class="feature-card" role="listitem">
+                <div class="feature-number">03</div>
+                <h3>Peta Jalan Setahun (Q1 sampai Q4)</h3>
+                <p>Sistem bertahap yang perlahan meningkatkan konsistensimu tanpa terasa berat.</p>
+              </article>
+              <article class="feature-card" role="listitem">
+                <div class="feature-number">04</div>
+                <h3>Ruang Fokus Harian</h3>
+                <p>Ada <em>Daily Energy</em>, <em>Focus Timer</em>, dan <em>My 3 for Today</em> buat nemenin hari yang lagi padat banget.</p>
+              </article>
+              <article class="feature-card" role="listitem">
+                <div class="feature-number">05</div>
+                <h3>21 Musik Pendamping</h3>
+                <p>Biar pas lagi <em>planning</em> atau ngerjain target, suasananya jadi lebih tenang dan nggak kerasa sepi.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-marquee" role="group" aria-label="Fasilitas 6 sampai 9">
+          <div class="feature-track feature-track-left">
+            <div class="feature-group" role="list">
+              <article class="feature-card" role="listitem">
+                <div class="feature-number">06</div>
+                <h3>Weekly Tracker 52 Minggu</h3>
+                <p>Biar kamu bisa lihat sendiri progresmu dari minggu ke minggu, ditutup dengan <strong>Recap Akhir Tahun 2027</strong>.</p>
+              </article>
+              <article class="feature-card" role="listitem">
+                <div class="feature-number">07</div>
+                <h3>Tema dan Bahasa</h3>
+                <p>Pilih 2 tema warna dan gunakan aplikasi dalam 3 bahasa: Indonesia, Inggris, atau Melayu.</p>
+              </article>
+              <article class="feature-card" role="listitem">
+                <div class="feature-number">08</div>
+                <h3>Akses di Berbagai Perangkat</h3>
+                <p>Buka lewat browser di laptop, tablet, maupun HP.</p>
+              </article>
+              <article class="feature-card" role="listitem">
+                <div class="feature-number">09</div>
+                <h3>Data dan Backup</h3>
+                <p>Data tersimpan di perangkat sendiri dan bisa dicadangkan atau dipulihkan dengan file <em>Backup & Restore</em> <code>.json</code>.</p>
+              </article>
+            </div>
+            <div class="feature-group" role="list" aria-hidden="true">
+              <article class="feature-card" role="listitem">
+                <div class="feature-number">06</div>
+                <h3>Weekly Tracker 52 Minggu</h3>
+                <p>Biar kamu bisa lihat sendiri progresmu dari minggu ke minggu, ditutup dengan <strong>Recap Akhir Tahun 2027</strong>.</p>
+              </article>
+              <article class="feature-card" role="listitem">
+                <div class="feature-number">07</div>
+                <h3>Tema dan Bahasa</h3>
+                <p>Pilih 2 tema warna dan gunakan aplikasi dalam 3 bahasa: Indonesia, Inggris, atau Melayu.</p>
+              </article>
+              <article class="feature-card" role="listitem">
+                <div class="feature-number">08</div>
+                <h3>Akses di Berbagai Perangkat</h3>
+                <p>Buka lewat browser di laptop, tablet, maupun HP.</p>
+              </article>
+              <article class="feature-card" role="listitem">
+                <div class="feature-number">09</div>
+                <h3>Data dan Backup</h3>
+                <p>Data tersimpan di perangkat sendiri dan bisa dicadangkan atau dipulihkan dengan file <em>Backup & Restore</em> <code>.json</code>.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Harga -->
+  <section id="harga" class="py-16 px-5 bg-white">
+    <div class="price-card reveal">
+      <div class="price-kicker">Akses Lengkap: Vision Board 2027</div>
+      <span class="price-old">Rp199.000</span>
+      <span class="price-current">Rp69.000</span>
+      <span class="price-access">Akses 1 tahun penuh</span>
+      <p class="price-savings">Hemat Rp130.000 dari harga awal.</p>
+
+      <div class="price-divider"></div>
+      <h2 class="price-benefits-title">Keuntungan yang Kamu Dapatkan</h2>
+      <ul class="price-benefits">
+        <li>Akses My 2027 Vision Board & Goal Planner selama 1 tahun penuh.</li>
+        <li>Susun target dalam 6 pilar hidup dengan rencana bertahap dari Q1 sampai Q4.</li>
+        <li>Pantau progres mingguan dengan Weekly Tracker dan lihat hasilnya lewat Recap Akhir Tahun 2027.</li>
+      </ul>
+      <div class="price-divider"></div>
+
+      <a href="http://lynk.id/istiqmhhhhhhh/d90ovexjgg7k/checkout" target="_blank" rel="noopener noreferrer" class="price-buy-button">
+        Beli Sekarang <span aria-hidden="true">&rarr;</span>
+      </a>
+      <p class="price-payment-note">Pembayaran melalui Lynk · Akses berlaku 1 tahun.</p>
+    </div>
+  </section>
+
+  <!-- 4. Cerita Singkat -->
+  <section id="cerita" class="py-20 px-5 bg-white">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-8">
+        <p class="text-xs font-semibold tracking-[0.2em] uppercase text-brand-accent mb-2">
+          Cerita Singkat
+        </p>
+        <h2 class="font-serif text-3xl sm:text-4xl text-brand-dark">
+          Impianku akhirnya menjadi nyata
+        </h2>
+      </div>
+      <div class="reveal bg-brand-bg border border-slate-200/70 rounded-3xl p-7 sm:p-10 space-y-5 text-slate-700 text-base sm:text-lg leading-relaxed">
+        <p>
+          Dulu aku juga persis di posisi itu. Tiap akhir tahun duduk diam, lihat catatan lama, terus dalam hati mikir: <em class="italic text-brand-dark">"Kok tiap tahun kegiatannya nggak nentu gini ya, impian nggak tercapai lagi, ujung-ujungnya tiap ganti tahun cuma bikin resolusi dan impian baru terus?"</em>
+        </p>
+        <p>
+          Padahal niatnya nggak pernah kurang. Buku sudah dibeli, <em class="italic">vision board</em> sudah rapi, bahkan sudah sempat dipasang jadi <em class="italic">wallpaper</em>. Tapi karena nggak ada arah yang jelas, hari-hari lewat gitu aja, sibuk, capek, tapi target yang sama terus-terusan dipindah ke tahun berikutnya.
+        </p>
+        <p>
+          Sampai akhirnya aku ketemu satu pola rahasia yang <strong class="text-brand-dark">diam-diam mengubah cara aku memandang target dan rutinitas</strong>.
+        </p>
+        <p>
+          Dan sudah aku coba selama <strong class="text-brand-dark">5 tahun ini</strong>, terbukti <strong class="text-brand-dark">90 hingga 100% impian yang aku tulis beneran terwujud jadi kenyataan</strong> tanpa harus memaksa diri jadi super rajin atau begadang tiap hari. Rasanya jauh lebih tenang, terarah, dan nggak bikin otak gampang capek.
+        </p>
+        <p>
+          Nah, seluruh sistem yang sudah aku pakai 5 tahun ini sekarang aku rangkum rapi di dalam <strong class="text-brand-dark">My 2027 Vision Board & Goal Planner</strong>, biar kamu tinggal langsung pakai buat perjalananmu di 2027 nanti dan nggak perlu lagi ngulang daftar impian yang sama di tahun depannya.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Jaminan 100% Uang Kembali -->
+  <section id="garansi" class="py-16 px-5 bg-[#e6eff8]">
+    <div class="reveal max-w-4xl mx-auto rounded-[28px] bg-[#245d91] p-8 sm:p-12 text-center text-white shadow-[0_20px_50px_#123b6830]">
+      <h2 class="font-serif text-3xl sm:text-4xl font-semibold leading-tight mb-5">
+        Jaminan 100% Uang Kembali
+      </h2>
+      <p class="max-w-3xl mx-auto text-blue-50 text-sm sm:text-base leading-relaxed">
+        Kami berkomitmen penuh pada kualitas sistem <strong class="text-white">My 2027 Vision Board & Goal Planner</strong>. Apabila Anda telah menggunakannya secara konsisten sepanjang tahun 2027 namun <strong class="text-white">tidak ada satu pun impian yang berhasil tercapai hingga 50%</strong>, kami memberikan jaminan pengembalian dana 100%. Cukup lampirkan file progres (<em>Backup</em> <code>.json</code>) Anda sebagai bukti di akhir tahun.
+      </p>
+    </div>
+  </section>
+
+  <!-- 6. Penutup (CTA) -->
+  <section id="cta" class="py-20 px-5 bg-white text-center">
+    <div class="reveal max-w-2xl mx-auto">
+      <h2 class="font-serif text-3xl sm:text-4xl text-brand-dark mb-5">
+        Siap masuk 2027 dengan sistem yang <span class="italic text-brand-accent">beneran jalan?</span>
+      </h2>
+      <p class="text-slate-600 text-base sm:text-lg leading-relaxed mb-9">
+        Kamu bisa sih tetap pakai cara lama yang ujung-ujungnya bikin resolusi lupa di tengah jalan. Atau, cobain sendiri gimana rasanya masuk 2027 dengan sistem yang udah terbukti jalan dan tanpa risiko sama sekali.
+      </p>
+      <a href="#harga" class="inline-block px-10 py-4 rounded-full bg-brand-dark text-white font-semibold text-sm tracking-wide uppercase hover:bg-brand-blue shadow-lg shadow-brand-dark/20 transition">
+        Mau Tahu Rahasianya! &rarr;
+      </a>
+    </div>
+  </section>
+
+  <section id="faq" class="py-20 px-5 hero-gradient" aria-labelledby="faq-title">
+    <div class="max-w-3xl mx-auto">
+      <div class="reveal text-center mb-10">
+        <p class="text-xs font-semibold tracking-[0.2em] uppercase text-brand-accent mb-2">FAQ</p>
+        <h2 id="faq-title" class="font-serif text-3xl sm:text-4xl text-brand-dark">
+          Pertanyaan yang sering ditanyakan.
+        </h2>
+      </div>
+      <div class="faq-list reveal">
+        <details class="faq-item">
+          <summary>Apa itu My 2027 Vision Board &amp; Goal Planner?</summary>
+          <p>Ini adalah aplikasi perencana untuk menyusun vision board dan target 2027 dalam enam pilar kehidupan, lalu memantau progresnya lewat rencana bertahap dan Weekly Tracker.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Di perangkat apa aplikasi ini bisa digunakan?</summary>
+          <p>Aplikasi dapat dibuka melalui browser di laptop, tablet, maupun HP.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Berapa lama masa aksesnya?</summary>
+          <p>Akses My 2027 Vision Board &amp; Goal Planner berlaku selama satu tahun penuh.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Bagaimana cara mencadangkan data?</summary>
+          <p>Data tersimpan di perangkat dan dapat dicadangkan atau dipulihkan menggunakan file Backup &amp; Restore berformat .json.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Bagaimana ketentuan jaminan uang kembali?</summary>
+          <p>Jika Anda telah menggunakan sistem secara konsisten sepanjang 2027 namun tidak ada satu pun impian yang tercapai hingga 50%, ajukan pengembalian dana 100% dengan melampirkan file progres Backup .json di akhir tahun.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-[#102b4b] text-[#dbe8f5] px-5 py-8">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-5 text-center sm:text-left">
+      <a href="index.html" class="inline-flex items-center gap-2.5 text-white font-extrabold tracking-tight text-[13px]">
+        <img src="assets/brand/logo-192.png" alt="Logo Usaha Bertumbuh" class="w-[34px] h-[34px] shrink-0 rounded-[9px] bg-white object-contain">
+        USAHA BERTUMBUH
+      </a>
+      <p class="m-0 text-xs text-[#a9bfd5]">Belajar. Berproses. Berkarya. Bertumbuh.</p>
+      <p class="m-0 text-xs text-[#a9bfd5]">&copy; 2026&ndash;2027 Usaha Bertumbuh</p>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const preview = document.querySelector('[data-product-preview]');
+      if (preview) {
+        const track = preview.querySelector('[data-product-preview-track]');
+        const slides = Array.from(track.children);
+        const dots = Array.from(preview.querySelectorAll('[data-product-preview-index]'));
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const showSlide = index => {
+          const nextIndex = (index + slides.length) % slides.length;
+          track.scrollTo({ left: nextIndex * track.clientWidth, behavior: reduceMotion ? 'auto' : 'smooth' });
+        };
+        let scrollFrame = 0;
+
+        preview.classList.add('product-preview-ready');
+        preview.querySelector('[data-product-preview-previous]').addEventListener('click', () => {
+          showSlide(Math.round(track.scrollLeft / track.clientWidth) - 1);
+        });
+        preview.querySelector('[data-product-preview-next]').addEventListener('click', () => {
+          showSlide(Math.round(track.scrollLeft / track.clientWidth) + 1);
+        });
+        dots.forEach(dot => dot.addEventListener('click', () => showSlide(Number(dot.dataset.productPreviewIndex))));
+        track.addEventListener('scroll', () => {
+          window.cancelAnimationFrame(scrollFrame);
+          scrollFrame = window.requestAnimationFrame(() => {
+            const activeIndex = Math.round(track.scrollLeft / track.clientWidth);
+            dots.forEach((dot, index) => dot.setAttribute('aria-current', String(index === activeIndex)));
+          });
+        }, { passive: true });
+      }
+
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+
+      document.documentElement.classList.add('motion-ready');
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.reveal').forEach(element => revealObserver.observe(element));
+    })();
+  </script>
+</body>
+</html>

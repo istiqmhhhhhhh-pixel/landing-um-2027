@@ -67,9 +67,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     }
 
     .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       font-weight: 700;
       color: var(--navy);
       font-size: 17px;
+    }
+
+    .nav-logo-icon {
+      width: 30px;
+      height: 30px;
+      display: block;
+      flex: 0 0 30px;
+      object-fit: contain;
     }
 
     .logo span { color: var(--blue); }
@@ -623,7 +634,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
   <nav>
-    <a href="#" class="logo">Istiqmhhhhhhh</a>
+    <a href="#" class="logo"><img class="nav-logo-icon" src="assets/brand/logo-192.png" alt="">Istiqmhhhhhhh</a>
     <div class="nav-links" id="navLinks">
       <a class="mobile-global-link" href="index.html#tentang">Tentang</a>
       <a class="mobile-global-link" href="index.html#karya">Karya &amp; Produk</a>

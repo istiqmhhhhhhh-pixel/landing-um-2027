@@ -129,7 +129,7 @@ header {
 
 .nav-links {
   display: flex;
-  gap: 32px;
+  gap: 22px;
   align-items: center;
   font-size: 13px;
   color: #60748b;
@@ -372,19 +372,30 @@ section.content {
 }
 
 .product-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  display: flex;
   gap: 18px;
   max-width: 1160px;
   margin-inline: auto;
+  padding: 8px 0 16px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
 }
 
+.product-grid::-webkit-scrollbar { display: none; }
+
 .product-card {
+  flex: 0 0 calc((100% - 36px) / 3);
   display: block;
+  min-width: 0;
   background: white;
   border: 1px solid #e5edf6;
   border-radius: 14px;
   overflow: hidden;
+  scroll-snap-align: start;
   transition: .3s;
   box-shadow: 0 8px 30px #224b760d;
 }
@@ -471,6 +482,52 @@ section.content {
 .product-link:hover {
   background: var(--navy);
   color: white;
+}
+
+.product-slider-controls {
+  display: none;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.product-slider-controls.is-visible { display: flex; }
+
+.product-slider-controls > button {
+  width: 38px;
+  height: 38px;
+  border: 1px solid #d5e7ff;
+  border-radius: 50%;
+  background: white;
+  color: var(--navy);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.product-slider-controls > button:disabled { opacity: .4; cursor: not-allowed; }
+.product-slider-controls button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+.product-slider-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.product-slider-dots button {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 99px;
+  background: #b7c8d8;
+  cursor: pointer;
+  transition: width .2s ease, background .2s ease;
+}
+
+.product-slider-dots button[aria-current="true"] {
+  width: 22px;
+  background: var(--navy);
 }
 
 /* PROGRAM */
@@ -783,16 +840,22 @@ footer {
     top: 100%;
     left: 0;
     right: 0;
-    padding: 12px 25px 20px;
+    padding: 10px 20px 16px;
     background: white;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
+    gap: 2px;
     border-bottom: 1px solid var(--line);
     box-shadow: 0 16px 24px #17385d12;
   }
 
   .nav-links.active { display: flex; }
-  .nav-links a { padding: 8px 0; }
+  .nav-links a {
+    display: block;
+    padding: 9px 12px;
+    border-radius: 8px;
+  }
+  .nav-links a:hover { background: #f2f7ff; }
   .nav-links .mobile-global-link { display: block; }
   .nav > .btn { display: none; }
   .menu-btn { display: block; }
@@ -816,7 +879,7 @@ footer {
   .program-details { padding: 8px 12px 12px; }
 
   .value-grid { grid-template-columns: repeat(2, 1fr); }
-  .product-grid { grid-template-columns: repeat(2, 1fr); }
+  .product-card { flex-basis: 52%; }
   .access-box {
     flex-direction: column;
     align-items: flex-start;
@@ -873,7 +936,8 @@ footer {
     zoom: calc((100vw - 28px) / 760px);
   }
   .journey-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .product-grid { gap: 12px; }
+  .product-card { flex-basis: 86%; }
   .product-body { min-height: 122px; padding: 12px 10px 10px; }
   .product-body h3 { font-size: 15px; }
   .product-link { min-height: 32px; font-size: 10px; }
@@ -1001,11 +1065,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="nav-links" id="navLinks">
       <a href="#tentang">Tentang</a>
       <a href="#karya">Karya & Produk</a>
+      <a href="katalog-aplikasi.html">Katalog Aplikasi</a>
       <a href="#nilai">Nilai Kami</a>
       <a href="founder.html">Founder</a>
       <a class="mobile-global-link" href="#program">Program Bertumbuh</a>
-      <a class="mobile-global-link" href="appbertumbuh.html">Aplikasi Bertumbuh</a>
       <a class="mobile-global-link" href="freebook.html">Ebook Gratis</a>
+      <a href="pasutri.html">Pasangan Bertumbuh</a>
     </div>
 
     <a href="#karya" class="btn btn-primary">JELAJAHI KARYA</a>
@@ -1105,12 +1170,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="eyebrow">Karya & Produk</div>
       <h2>Temukan Cara Bertumbuhmu.</h2>
       <p>
-        Setiap orang punya perjalanan dan kebutuhan yang berbeda.<br class="mobile-line-break">
-        Temukan karya dan solusi yang bisa menemani langkahmu.
+        Temukan berbagai buku, berbagai aplikasi, berbagai ebook.
       </p>
     </div>
 
-    <div class="product-grid">
+    <div class="product-grid" id="productGrid" role="region" aria-label="Kartu Karya dan Produk, geser untuk melihat lainnya" tabindex="0">
 
       <!-- BUKU -->
       <a class="product-card" href="katalog-buku.html" target="_blank" rel="noopener noreferrer">
@@ -1126,48 +1190,43 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </a>
 
-      <!-- APLIKASI BERTUMBUH -->
-      <a class="product-card" href="appbertumbuh.html" target="_blank" rel="noopener noreferrer">
+      <!-- APLIKASI PRODUKTIF -->
+      <a class="product-card" href="katalog-aplikasi.html" target="_blank" rel="noopener noreferrer">
         <div class="product-image">
           <img src="assets/landing/bertumbuhapp.jpg"
             alt="Aplikasi Bertumbuh">
         </div>
 
         <div class="product-body">
-          <h3>Aplikasi Bertumbuh</h3>
-          <p>Jadi muslimah produktif dengan hidup lebih terarah.</p>
+          <h3>Aplikasi Produktif</h3>
+          <p>Jelajahi aplikasi untuk mengatur keseharian dan bertumbuh lebih terarah.</p>
           <span class="product-link">Deskripsi</span>
         </div>
       </a>
 
       <!-- EBOOK -->
-      <a class="product-card" href="https://lynk.id/istiqmhhhhhhh" target="_blank" rel="noopener noreferrer">
+      <a class="product-card" href="freebook.html" target="_blank" rel="noopener noreferrer">
         <div class="product-image">
           <img src="assets/landing/ebook.png"
             alt="Ebook dan produk digital">
         </div>
 
         <div class="product-body">
-          <h3>Ebook & Produk Digital</h3>
-          <p>Unduh, gunakan, dan cetak sesuai kebutuhan.</p>
+          <h3>Ebook</h3>
+          <p>Temukan ebook gratis dan bacaan digital untuk menemani perjalananmu.</p>
           <span class="product-link">Deskripsi</span>
         </div>
       </a>
 
-      <!-- CREATOR -->
-      <a class="product-card" href="appcreator.html" target="_blank" rel="noopener noreferrer">
-        <div class="product-image">
-          <img src="assets/landing/creator.jpg"
-            alt="Creator Bertumbuh">
-        </div>
-
-        <div class="product-body">
-          <h3>Aplikasi Creator</h3>
-          <p>Berkarya lebih terarah, raih peluang penghasilan.</p>
-          <span class="product-link">Deskripsi</span>
-        </div>
-      </a>
-
+    </div>
+    <div class="product-slider-controls" role="group" aria-label="Navigasi kartu Karya dan Produk">
+      <button type="button" class="product-slider-prev" aria-label="Geser ke kartu sebelumnya" aria-controls="productGrid">‹</button>
+      <div class="product-slider-dots" role="group" aria-label="Pilih kartu produk">
+        <button type="button" aria-label="Tampilkan kartu Buku" aria-current="true" data-product-slide-index="0"></button>
+        <button type="button" aria-label="Tampilkan kartu Aplikasi Produktif" aria-current="false" data-product-slide-index="1"></button>
+        <button type="button" aria-label="Tampilkan kartu Ebook" aria-current="false" data-product-slide-index="2"></button>
+      </div>
+      <button type="button" class="product-slider-next" aria-label="Geser ke kartu berikutnya" aria-controls="productGrid">›</button>
     </div>
   </div>
 </section>
@@ -1410,6 +1469,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h4>Jelajahi</h4>
         <a href="#tentang">Tentang Kami</a>
         <a href="#karya">Karya & Produk</a>
+        <a href="katalog-aplikasi.html">Katalog Aplikasi</a>
         <a href="#nilai">Nilai Kami</a>
         <a href="founder.html">Founder</a>
       </div>
@@ -1475,6 +1535,55 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   valueGrid.addEventListener('scroll', updateValueSliderControls, { passive: true });
   window.addEventListener('resize', updateValueSliderControls);
   updateValueSliderControls();
+
+  const productGrid = document.getElementById('productGrid');
+  const productCards = Array.from(productGrid.querySelectorAll('.product-card'));
+  const productSliderControls = document.querySelector('.product-slider-controls');
+  const productSliderPrev = document.querySelector('.product-slider-prev');
+  const productSliderNext = document.querySelector('.product-slider-next');
+  const productSliderDots = Array.from(document.querySelectorAll('[data-product-slide-index]'));
+
+  const getActiveProductIndex = () => {
+    const gridCenter = productGrid.getBoundingClientRect().left + productGrid.clientWidth / 2;
+    return productCards.reduce((activeIndex, card, index) => {
+      const activeCard = productCards[activeIndex];
+      const cardCenter = card.getBoundingClientRect().left + card.getBoundingClientRect().width / 2;
+      const activeCenter = activeCard.getBoundingClientRect().left + activeCard.getBoundingClientRect().width / 2;
+      return Math.abs(cardCenter - gridCenter) < Math.abs(activeCenter - gridCenter) ? index : activeIndex;
+    }, 0);
+  };
+
+  const updateProductSliderControls = () => {
+    const maxScroll = productGrid.scrollWidth - productGrid.clientWidth;
+    const activeIndex = getActiveProductIndex();
+    productSliderControls.classList.toggle('is-visible', maxScroll > 1);
+    productSliderPrev.disabled = productGrid.scrollLeft <= 1;
+    productSliderNext.disabled = productGrid.scrollLeft >= maxScroll - 1;
+    productSliderDots.forEach((dot, index) => {
+      dot.setAttribute('aria-current', String(index === activeIndex));
+    });
+  };
+
+  const showProductCard = index => {
+    const card = productCards[index];
+    const left = productGrid.scrollLeft
+      + card.getBoundingClientRect().left
+      - productGrid.getBoundingClientRect().left;
+    productGrid.scrollTo({ left, behavior: 'smooth' });
+  };
+
+  productSliderPrev.addEventListener('click', () => showProductCard(Math.max(0, getActiveProductIndex() - 1)));
+  productSliderNext.addEventListener('click', () => showProductCard(Math.min(productCards.length - 1, getActiveProductIndex() + 1)));
+  productSliderDots.forEach(dot => {
+    dot.addEventListener('click', () => showProductCard(Number(dot.dataset.productSlideIndex)));
+  });
+  let productSliderFrame = 0;
+  productGrid.addEventListener('scroll', () => {
+    window.cancelAnimationFrame(productSliderFrame);
+    productSliderFrame = window.requestAnimationFrame(updateProductSliderControls);
+  }, { passive: true });
+  window.addEventListener('resize', updateProductSliderControls);
+  updateProductSliderControls();
 
   const journeyCard = document.querySelector('.journey-card');
   const journeyCounters = journeyCard.querySelectorAll('.journey-counter');
