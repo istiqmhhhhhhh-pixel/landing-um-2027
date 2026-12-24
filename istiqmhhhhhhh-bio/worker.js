@@ -1,4 +1,4 @@
-const HTML_SOURCE_URL = 'https://raw.githubusercontent.com/istiqmhhhhhhh-pixel/landing-um-2027/main/istiqmhhhhhhh-bio/index.html?v=966e161';
+const HTML_SOURCE_URL = 'https://raw.githubusercontent.com/istiqmhhhhhhh-pixel/landing-um-2027/main/istiqmhhhhhhh-bio/index.html?v=20261224-2';
 
 const JSON_HEADERS = {
   'Content-Type': 'application/json; charset=UTF-8',
@@ -14,6 +14,42 @@ function json(data, status = 200) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+
+    if (url.pathname === '/api/minsi') {
+      if (request.method === 'OPTIONS') {
+        return new Response(null, { status: 204, headers: JSON_HEADERS });
+      }
+      if (request.method !== 'POST') {
+        return json({ error: 'Method not allowed' }, 405);
+      }
+      if (!env.MINSI_API_KEY) {
+        return json({ error: 'Minsi API key is not configured' }, 500);
+      }
+      let payload = {};
+      try {
+        payload = await request.json();
+      } catch (err) {
+        return json({ error: 'Invalid JSON' }, 400);
+      }
+      if (!Array.isArray(payload.messages) || payload.messages.length === 0) {
+        return json({ error: 'messages array is required' }, 400);
+      }
+      const upstream = await fetch('https://api.nusagate.com/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${env.MINSI_API_KEY}`,
+        },
+        body: JSON.stringify({
+          model: payload.model || 'gpt-6-luna',
+          messages: payload.messages,
+          temperature: typeof payload.temperature === 'number' ? payload.temperature : 0.4,
+          max_tokens: typeof payload.max_tokens === 'number' ? payload.max_tokens : 210,
+        }),
+      });
+      const text = await upstream.text();
+      return new Response(text, { status: upstream.status, headers: JSON_HEADERS });
+    }
 
     if (url.pathname === '/api/submissions') {
       if (request.method === 'OPTIONS') {

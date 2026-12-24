@@ -981,8 +981,9 @@
       appAiAffiliate: 'https://cuan-afiliator-public.cuanaffiliator.workers.dev/',
       instagram: 'https://instagram.com/istiqmhhhhhhh',
       aiAdminExternalUrl: '', // opsional: isi jika nanti punya link bot AI/WA eksternal
-      aiChatApiUrl: 'https://api.nusagate.com/v1/chat/completions',
-      aiChatApiKey: 'nsk_h21ZR1OlKGoShVHvzybZ1S21NEwDQE77',
+      aiChatApiUrl: (window.location.hostname === 'istiqmhhhhhhh.bertumbuh.online' || window.location.hostname.endsWith('.workers.dev'))
+        ? '/api/minsi'
+        : 'https://istiqmhhhhhhh.bertumbuh.online/api/minsi',
       aiChatModel: 'gpt-6-luna',
       videoBedahUrl: '', // kosong dulu, nanti isi link video hasil susun target untuk pesan WA
       adminSyncUrl: (window.location.hostname === 'istiqmhhhhhhh.bertumbuh.online' || window.location.hostname.endsWith('.workers.dev'))
@@ -1871,19 +1872,18 @@
     }
 
     async function fetchAiAdminReply(userText, apiKey) {
-      const endpoint = LINKS_CONFIG.aiChatApiUrl || 'https://api.nusagate.com/v1/chat/completions';
+      const endpoint = LINKS_CONFIG.aiChatApiUrl || '/api/minsi';
       const model = LINKS_CONFIG.aiChatModel || 'gpt-6-luna';
       const messages = [
         { role: 'system', content: MINSI_SYSTEM_PROMPT },
         ...chatHistory.slice(-2),
         { role: 'user', content: userText.slice(0, 220) },
       ];
+      const headers = { 'Content-Type': 'application/json' };
+      if (apiKey) headers['Authorization'] = `Bearer ${apiKey}`;
       const res = await fetch(endpoint, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${apiKey}`,
-        },
+        headers,
         body: JSON.stringify({
           model,
           messages,
@@ -1949,7 +1949,8 @@
       if (!clean) return;
       appendMessage('user', escapeHtml(clean));
       const apiKey = getMinsiApiKey();
-      if (!apiKey) {
+      const hasProxy = Boolean(LINKS_CONFIG.aiChatApiUrl);
+      if (!apiKey && !hasProxy) {
         const reply = getAdminReply(clean);
         setTimeout(() => renderBotReply(reply), 220);
         return;
