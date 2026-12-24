@@ -600,6 +600,54 @@
 
     <!-- ===== HALAMAN 4: ADMIN KIRIMAN TARGET 2027 (#/admin) ===== -->
     <div id="view-admin" class="hidden">
+      <!-- Login Gate -->
+      <div id="adminLoginGate">
+        <header class="anim-fade mb-6 flex items-center justify-between gap-2">
+          <button
+            type="button"
+            id="backFromAdminLoginBtn"
+            class="nb-pill inline-flex items-center gap-1.5 bg-white px-3 py-1 text-[12px] font-bold text-ink hover:bg-panelBlueSoft"
+          >
+            <i data-lucide="arrow-left" class="h-3.5 w-3.5 stroke-[2.5]"></i>
+            Kembali
+          </button>
+          <span class="rounded-lg border-2 border-ink bg-panelNavy px-2.5 py-0.5 text-[10.5px] font-extrabold uppercase tracking-wide text-panelBlueSoft">
+            Admin
+          </span>
+        </header>
+
+        <div class="nb-card anim-pop p-5">
+          <div class="mb-4 text-center">
+            <div class="mx-auto mb-2.5 flex h-11 w-11 items-center justify-center rounded-2xl border-2 border-ink bg-panelBlueSoft shadow-[2.5px_2.5px_0_#0F233A]">
+              <i data-lucide="lock" class="h-5 w-5 text-ink"></i>
+            </div>
+            <h1 class="text-[19px] font-extrabold tracking-tight text-ink">Masuk Halaman Admin</h1>
+            <p class="mt-1 text-[12px] font-medium text-muted">Masukkan username &amp; password untuk melihat kiriman Target 2027.</p>
+          </div>
+
+          <form id="adminLoginForm" class="space-y-3" novalidate>
+            <div>
+              <label for="adminUserInput" class="mb-1 block text-[11.5px] font-bold text-ink">Username</label>
+              <input id="adminUserInput" type="text" required autocomplete="username" placeholder="admin"
+                class="nb-input w-full px-3 py-2 text-[13px] font-medium text-ink placeholder:text-muted/50" />
+            </div>
+            <div>
+              <label for="adminPassInput" class="mb-1 block text-[11.5px] font-bold text-ink">Password</label>
+              <input id="adminPassInput" type="password" required autocomplete="current-password" placeholder="Masukkan password..."
+                class="nb-input w-full px-3 py-2 text-[13px] font-medium text-ink placeholder:text-muted/50" />
+            </div>
+            <p id="adminLoginError" class="hidden rounded-xl border-2 border-ink bg-red-100 px-3 py-2 text-[12px] font-bold text-red-900"></p>
+            <button type="submit"
+              class="nb-btn flex w-full items-center justify-center gap-1.5 bg-cta px-4 py-2.5 text-[13.5px] font-extrabold text-white hover:bg-ctaHover">
+              Masuk Admin
+              <i data-lucide="arrow-right" class="h-4 w-4 stroke-[2.5]"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Admin Dashboard (muncul setelah login) -->
+      <div id="adminDashboard" class="hidden">
       <header class="anim-fade mb-6 flex items-center justify-between gap-2">
         <button
           type="button"
@@ -621,6 +669,15 @@
           <span id="adminSyncBadge" class="rounded-lg border-2 border-ink bg-panelNavy px-2.5 py-0.5 text-[10.5px] font-extrabold uppercase tracking-wide text-panelBlueSoft">
             Lokal
           </span>
+          <button
+            type="button"
+            id="adminLogoutBtn"
+            class="nb-pill inline-flex items-center justify-center bg-white p-1.5 text-ink hover:bg-red-100"
+            aria-label="Keluar Admin"
+            title="Kunci Admin"
+          >
+            <i data-lucide="log-out" class="h-3.5 w-3.5"></i>
+          </button>
         </div>
       </header>
 
@@ -707,6 +764,7 @@
         <button type="button" id="clearAllAdminBtn" class="nb-btn w-full bg-white px-3 py-2 text-[12px] font-bold text-ink hover:bg-red-100">
           Hapus semua data kiriman
         </button>
+      </div>
       </div>
     </div>
   </main>
@@ -2033,6 +2091,51 @@
       }
     });
 
+    const ADMIN_AUTH_KEY = 'bio_isti_admin_auth_v1';
+    function isAdminAuthed() {
+      try {
+        return sessionStorage.getItem(ADMIN_AUTH_KEY) === '1';
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function updateAdminGateUI() {
+      const authed = isAdminAuthed();
+      $('adminLoginGate').classList.toggle('hidden', authed);
+      $('adminDashboard').classList.toggle('hidden', !authed);
+      if (authed) {
+        renderAdminPage();
+        if (getAdminSyncUrl()) pullAdminCloud(true);
+      }
+      lucide.createIcons();
+    }
+
+    $('backFromAdminLoginBtn').addEventListener('click', () => navigateTo('#/'));
+
+    $('adminLoginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const user = $('adminUserInput').value.trim();
+      const pass = $('adminPassInput').value;
+      const errEl = $('adminLoginError');
+      if (user === 'admin' && pass === 'bismillah31') {
+        errEl.classList.add('hidden');
+        try { sessionStorage.setItem(ADMIN_AUTH_KEY, '1'); } catch (e) {}
+        $('adminPassInput').value = '';
+        updateAdminGateUI();
+        showToast('Berhasil masuk Admin');
+      } else {
+        errEl.textContent = 'Username atau password salah.';
+        errEl.classList.remove('hidden');
+      }
+    });
+
+    $('adminLogoutBtn').addEventListener('click', () => {
+      try { sessionStorage.removeItem(ADMIN_AUTH_KEY); } catch (e) {}
+      updateAdminGateUI();
+      showToast('Admin dikunci');
+    });
+
     // ===== HASH ROUTING (SATU LINK, MULTI HALAMAN) =====
     function renderRoute() {
       const hash = window.location.hash || '#/';
@@ -2045,8 +2148,7 @@
       $('view-admin').classList.toggle('hidden', !isAdmin);
       $('fabChatBtn').classList.toggle('hidden', isAdmin);
       if (isAdmin) {
-        renderAdminPage();
-        if (getAdminSyncUrl()) pullAdminCloud(true);
+        updateAdminGateUI();
       }
       window.scrollTo({ top: 0, behavior: 'instant' });
       lucide.createIcons();
