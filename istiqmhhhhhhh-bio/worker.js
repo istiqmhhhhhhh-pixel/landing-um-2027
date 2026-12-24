@@ -1,0 +1,121 @@
+import html from './index.html';
+
+const JSON_HEADERS = {
+  'Content-Type': 'application/json; charset=UTF-8',
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+  'Access-Control-Allow-Headers': 'Content-Type',
+};
+
+function json(data, status = 200) {
+  return new Response(JSON.stringify(data), { status, headers: JSON_HEADERS });
+}
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+
+    if (url.pathname === '/api/submissions') {
+      if (request.method === 'OPTIONS') {
+        return new Response(null, { status: 204, headers: JSON_HEADERS });
+      }
+
+      if (request.method === 'GET') {
+        const { results } = await env.DB.prepare(
+          'SELECT id, created_at, nama, ig, wa, peran, waktu, kapasitas, pilar, target, kondisi, alasan, done FROM submissions ORDER BY id DESC'
+        ).all();
+        const cfg = await env.DB.prepare(
+          "SELECT value FROM admin_config WHERE key = 'videoBedahUrl'"
+        ).first();
+        const items = (results || []).map((r) => ({
+          id: Number(r.id),
+          createdAt: r.created_at || '',
+          nama: r.nama || '',
+          ig: r.ig || '',
+          wa: r.wa || '-',
+          peran: r.peran || '',
+          waktu: r.waktu || '',
+          kapasitas: r.kapasitas || '',
+          pilar: r.pilar || '',
+          target: r.target || '',
+          kondisi: r.kondisi || '',
+          alasan: r.alasan || '-',
+          done: Boolean(r.done),
+        }));
+        return json({ status: 'success', items, videoUrl: cfg?.value || '' });
+      }
+
+      if (request.method === 'POST') {
+        let payload = {};
+        try {
+          payload = await request.json();
+        } catch (err) {
+          return json({ status: 'error', message: 'Invalid JSON' }, 400);
+        }
+
+        const action = payload.action || 'create';
+
+        if (action === 'create' && payload.record) {
+          const rec = payload.record;
+          await env.DB.prepare(
+            `INSERT INTO submissions (id, created_at, nama, ig, wa, peran, waktu, kapasitas, pilar, target, kondisi, alasan, done)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+          ).bind(
+            Number(rec.id || Date.now()),
+            String(rec.createdAt || ''),
+            String(rec.nama || ''),
+            String(rec.ig || ''),
+            String(rec.wa || '-'),
+            String(rec.peran || ''),
+            String(rec.waktu || ''),
+            String(rec.kapasitas || ''),
+            String(rec.pilar || ''),
+            String(rec.target || ''),
+            String(rec.kondisi || ''),
+            String(rec.alasan || '-'),
+            rec.done ? 1 : 0
+          ).run();
+          return json({ status: 'success' });
+        }
+
+        if (action === 'toggle') {
+          await env.DB.prepare('UPDATE submissions SET done = ? WHERE id = ?')
+            .bind(payload.done ? 1 : 0, Number(payload.id))
+            .run();
+          return json({ status: 'success' });
+        }
+
+        if (action === 'delete') {
+          await env.DB.prepare('DELETE FROM submissions WHERE id = ?')
+            .bind(Number(payload.id))
+            .run();
+          return json({ status: 'success' });
+        }
+
+        if (action === 'clear') {
+          await env.DB.prepare('DELETE FROM submissions').run();
+          return json({ status: 'success' });
+        }
+
+        if (action === 'saveVideoUrl') {
+          await env.DB.prepare(
+            `INSERT INTO admin_config (key, value) VALUES ('videoBedahUrl', ?)
+             ON CONFLICT(key) DO UPDATE SET value = excluded.value`
+          ).bind(String(payload.videoUrl || '')).run();
+          return json({ status: 'success' });
+        }
+
+        return json({ status: 'error', message: 'Unknown action' }, 400);
+      }
+
+      return json({ status: 'error', message: 'Method not allowed' }, 405);
+    }
+
+    return new Response(html, {
+      headers: {
+        'Content-Type': 'text/html; charset=UTF-8',
+        'Cache-Control': 'no-cache',
+      },
+    });
+  },
+};

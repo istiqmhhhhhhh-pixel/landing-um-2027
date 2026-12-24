@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "isti-link-bio",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "isti-bio-db",
+      "database_id": "f76ff80b-c23c-4a07-a1c2-12cc72e28ef0"
+    }
+  ],
+  "routes": [
+    {
+      "pattern": "istiqmhhhhhhh.bertumbuh.online",
+      "custom_domain": true
+    }
+  ]
+}
