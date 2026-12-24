@@ -25,7 +25,7 @@ export default {
           'SELECT id, created_at, nama, ig, wa, peran, waktu, kapasitas, pilar, target, kondisi, alasan, done FROM submissions ORDER BY id DESC'
         ).all();
         const { results: zoomRes } = await env.DB.prepare(
-          'SELECT id, created_at, nama, phone, email, level, kendala FROM zoom_registrations ORDER BY id DESC'
+          'SELECT id, created_at, nama, phone, email, level, fokus, kendala FROM zoom_registrations ORDER BY id DESC'
         ).all();
         const cfg = await env.DB.prepare(
           "SELECT value FROM admin_config WHERE key = 'videoBedahUrl'"
@@ -52,6 +52,7 @@ export default {
           phone: z.phone || '',
           email: z.email || '',
           level: z.level || '',
+          fokus: z.fokus || '',
           kendala: z.kendala || '-',
         }));
         return json({ status: 'success', items, zoomItems, videoUrl: cfg?.value || '' });
@@ -93,8 +94,8 @@ export default {
         if (action === 'zoomCreate' && payload.record) {
           const z = payload.record;
           await env.DB.prepare(
-            `INSERT INTO zoom_registrations (id, created_at, nama, phone, email, level, kendala)
-             VALUES (?, ?, ?, ?, ?, ?, ?)`
+            `INSERT INTO zoom_registrations (id, created_at, nama, phone, email, level, fokus, kendala)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
           ).bind(
             Number(z.id || Date.now()),
             String(z.createdAt || ''),
@@ -102,6 +103,7 @@ export default {
             String(z.phone || ''),
             String(z.email || ''),
             String(z.level || ''),
+            String(z.fokus || ''),
             String(z.kendala || '-')
           ).run();
           return json({ status: 'success' });

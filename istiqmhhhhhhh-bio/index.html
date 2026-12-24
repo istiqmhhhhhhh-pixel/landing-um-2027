@@ -368,17 +368,17 @@
       <!-- Hero -->
       <section class="mb-6 text-center">
         <h1 class="text-[20px] font-extrabold leading-[1.3] tracking-[-0.02em] text-ink sm:text-[22px]">
-          Kelas <span class="hl-word">Affiliate</span> Free 12 Sesi
+          Kelas <span class="hl-word">Affiliate</span> 2027 Free 12 Sesi
         </h1>
         <p class="mt-2.5 text-[12.5px] font-semibold leading-relaxed text-ink/75 sm:text-[13px]">
-          Live Zoom <strong class="font-extrabold text-ink">40 menit tiap bulan</strong>, fokus, terstruktur, dan ramah pemula untuk muslimah yang ingin belajar mandiri finansial.
+          Belajar dasar affiliate sampai konsisten ngonten &amp; berpenghasilan gratis, live via Zoom bareng Isti.
         </p>
       </section>
 
       <!-- Slot Poster Sesi Bulan Ini (kosongan dulu) -->
       <section class="mb-4">
         <div class="nb-card overflow-hidden p-3">
-          <div id="posterFrame" class="relative flex aspect-[4/5] w-full flex-col items-center justify-center overflow-hidden rounded-xl border-2 border-dashed border-ink/45 bg-gradient-to-br from-[#F0F7FF] via-white to-[#DBEAFE] p-5 text-center">
+          <div id="posterFrame" class="relative flex aspect-square w-full flex-col items-center justify-center overflow-hidden rounded-xl border-2 border-dashed border-ink/45 bg-gradient-to-br from-[#F0F7FF] via-white to-[#DBEAFE] p-5 text-center">
             <img id="posterImg" src="" alt="Poster Kelas Affiliate Free 12 Sesi" class="hidden h-full w-full rounded-lg object-cover" />
             <div id="posterPlaceholder" class="flex flex-col items-center">
               <div class="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl border-2 border-ink bg-panelGold shadow-[3px_3px_0_#0F233A]">
@@ -387,34 +387,38 @@
               <p class="text-[15px] font-extrabold text-ink">Slot Poster Sesi Bulan Ini</p>
               <p class="mt-1 text-[12px] font-medium text-muted">Kosongan dulu • nanti tinggal ganti URL di <code class="rounded bg-slate-100 px-1 text-[11px] text-ink">LINKS_CONFIG.posterKelasAffiliate</code></p>
               <span class="mt-2.5 inline-block rounded-lg border border-ink/25 bg-white px-2.5 py-1 text-[11px] font-bold text-ink/70">
-                Rasio ideal 4:5 (1080 × 1350 px)
+                Rasio ideal 1:1 (1080 × 1080 px)
               </span>
             </div>
           </div>
 
-          <div class="mt-2.5 flex items-center justify-between gap-2">
-            <label class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-ink/30 bg-slate-50 px-2.5 py-1.5 text-[11.5px] font-bold text-ink transition hover:bg-panelGold/50">
-              <i data-lucide="upload" class="h-3.5 w-3.5"></i>
-              <span>Uji preview poster</span>
-              <input id="posterFileInput" type="file" accept="image/*" class="hidden" />
-            </label>
-            <button
-              type="button"
-              id="resetPosterBtn"
-              class="hidden text-[11.5px] font-bold text-muted underline underline-offset-2 hover:text-ink"
-            >
-              Reset kosong
-            </button>
-          </div>
         </div>
       </section>
 
-      <!-- Format 40 Menit (3 blok ringkas) -->
+      <!-- Info Jadwal & Format (kotak ringkas) -->
       <section class="nb-card mb-4 p-4">
         <div class="mb-3 flex items-center justify-between gap-2">
-          <h2 class="text-[16px] font-extrabold tracking-tight text-ink">Format 40 Menit Tiap Sesi</h2>
-          <span id="affiliateScheduleText" class="rounded-md border border-ink/25 bg-panelSky/35 px-2 py-0.5 text-[10.5px] font-extrabold text-ink">1x / Bulan</span>
+          <h2 class="text-[16px] font-extrabold tracking-tight text-ink">Info Jadwal &amp; Format</h2>
+          <span id="affiliateScheduleText" class="rounded-md border border-ink/25 bg-panelSky/35 px-2 py-0.5 text-[10.5px] font-extrabold text-ink">1 Bulan Sekali</span>
         </div>
+
+        <div class="mb-3 grid grid-cols-2 gap-2 text-[12px]">
+          <div class="rounded-xl border border-ink/20 bg-slate-50 p-2.5">
+            <p class="text-[10px] font-extrabold uppercase text-muted">Jadwal</p>
+            <p class="mt-0.5 font-extrabold text-ink">1 bulan sekali</p>
+          </div>
+          <div class="rounded-xl border border-ink/20 bg-slate-50 p-2.5">
+            <p class="text-[10px] font-extrabold uppercase text-muted">Platform</p>
+            <p class="mt-0.5 font-extrabold text-ink">Live Zoom</p>
+          </div>
+          <div class="col-span-2 rounded-xl border border-ink/20 bg-panelBlueSoft/35 p-2.5">
+            <p class="text-[10px] font-extrabold uppercase text-muted">Hari &amp; Jam</p>
+            <p class="mt-0.5 font-extrabold text-ink">Setiap Jumat pukul 19.30 WIB</p>
+            <p class="text-[11px] font-medium text-muted">Tanggal tiap sesi diinfokan di grup WA kelas</p>
+          </div>
+        </div>
+
+        <p class="mb-2 text-[11px] font-extrabold uppercase tracking-wide text-muted">Durasi 40 Menit</p>
         <div class="grid grid-cols-3 gap-2 text-center">
           <div class="rounded-xl border-2 border-ink bg-panelSky/35 p-2.5">
             <p class="text-[16px] font-extrabold leading-none text-ink">20m</p>
@@ -431,6 +435,44 @@
         </div>
       </section>
 
+      <!-- Cocok Buat Siapa? -->
+      <section class="nb-card mb-4 p-4">
+        <h2 class="text-[16px] font-extrabold tracking-tight text-ink">Cocok Buat Siapa?</h2>
+        <ul class="mt-2.5 space-y-2 text-[12.5px] font-medium text-ink">
+          <li class="flex items-start gap-2">
+            <i data-lucide="check-circle-2" class="mt-0.5 h-4 w-4 shrink-0 text-cta"></i>
+            <span>Pemula yang belum tahu harus mulai affiliate dari mana.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <i data-lucide="check-circle-2" class="mt-0.5 h-4 w-4 shrink-0 text-cta"></i>
+            <span>Yang sudah daftar affiliate tapi bingung bikin konten &amp; promosi.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <i data-lucide="check-circle-2" class="mt-0.5 h-4 w-4 shrink-0 text-cta"></i>
+            <span>Yang mau konsisten ngonten tanpa harus ribet di sela kesibukan.</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Perlu Disiapkan Sebelum Kelas -->
+      <section class="nb-card mb-4 bg-panelBlueSoft/30 p-4">
+        <h2 class="text-[16px] font-extrabold tracking-tight text-ink">Perlu Disiapkan Sebelum Kelas</h2>
+        <ul class="mt-2.5 space-y-2 text-[12.5px] font-medium text-ink">
+          <li class="flex items-start gap-2">
+            <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-ink bg-white text-[10.5px] font-extrabold">1</span>
+            <span>HP / laptop + aplikasi Zoom.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-ink bg-white text-[10.5px] font-extrabold">2</span>
+            <span>Catatan kecil (atau langsung ikut praktik di sesi 10 menit).</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-ink bg-white text-[10.5px] font-extrabold">3</span>
+            <span>Komitmen hadir 40 menit tepat waktu.</span>
+          </li>
+        </ul>
+      </section>
+
       <!-- Daftar Sesi 1–12 (Tanpa Bocoran Judul Materi) -->
       <section class="nb-card mb-4 p-4">
         <div class="flex items-center justify-between gap-2">
@@ -443,11 +485,11 @@
           Topik tiap sesi dibagikan menjelang jadwal Live Zoom. Ikuti berurutan dari <strong>Sesi 1</strong> sampai <strong>Sesi 12</strong>.
         </p>
 
-        <div id="sessionGrid" class="mt-3.5 grid grid-cols-3 gap-2"></div>
+        <div id="sessionGrid" class="mt-3.5 flex gap-2.5 overflow-x-auto pb-2 snap-x snap-mandatory"></div>
       </section>
 
       <!-- CTA Daftar -->
-      <section class="mb-5 space-y-3">
+      <section class="mb-4 space-y-3">
         <button
           id="affiliateRegisterBtn"
           type="button"
@@ -458,19 +500,23 @@
         </button>
       </section>
 
-      <!-- Bukti Asli Pemateri (Slot Galeri 2x2 Kosongan Dulu) -->
+      <!-- FAQ Singkat -->
       <section class="nb-card mb-4 p-4">
-        <div class="flex items-center justify-between gap-2">
-          <h2 class="text-[17px] font-extrabold tracking-tight text-ink">Bukti Asli Pemateri</h2>
-          <span class="rounded-md border border-ink/25 bg-panelMint/60 px-2 py-0.5 text-[10px] font-extrabold uppercase text-ink">
-            Slot Foto
-          </span>
+        <h2 class="text-[16px] font-extrabold tracking-tight text-ink">FAQ Singkat</h2>
+        <div class="mt-2.5 space-y-2.5 text-[12px]">
+          <div class="rounded-xl border border-ink/20 bg-slate-50 p-3">
+            <p class="font-extrabold text-ink">Apakah kelasnya benar-benar gratis?</p>
+            <p class="mt-1 text-muted">Ya, 100% gratis untuk 12 sesi (1 bulan sekali) tanpa biaya pendaftaran.</p>
+          </div>
+          <div class="rounded-xl border border-ink/20 bg-slate-50 p-3">
+            <p class="font-extrabold text-ink">Kalau masih nol &amp; followers sedikit, boleh ikut?</p>
+            <p class="mt-1 text-muted">Boleh banget. Materinya disusun ramah pemula dan langsung ada sesi praktik 10 menit.</p>
+          </div>
+          <div class="rounded-xl border border-ink/20 bg-slate-50 p-3">
+            <p class="font-extrabold text-ink">Bagaimana cara dapat link Zoom-nya?</p>
+            <p class="mt-1 text-muted">Setelah klik Daftar, kamu langsung masuk ke grup WhatsApp khusus kelas untuk jadwal &amp; link Zoom tiap sesi.</p>
+          </div>
         </div>
-        <p class="mt-1 text-[12px] font-medium text-muted">
-          Kosongan dulu, nanti isi dengan foto penghasilan affiliate, paket sampel gratis, dan dokumentasi Zoom kamu di <code class="rounded bg-slate-100 px-1 text-[11px] text-ink">LINKS_CONFIG.buktiFotos</code>.
-        </p>
-
-        <div id="proofGrid" class="mt-3.5 grid grid-cols-2 gap-2.5"></div>
       </section>
 
       <footer class="mt-7 flex flex-col items-center gap-2 text-center">
@@ -482,7 +528,6 @@
           <i data-lucide="link-2" class="h-3.5 w-3.5"></i>
           Salin link kelas ini
         </button>
-        <p class="text-[12px] font-bold text-ink/70">@istiqmhhhhhhh</p>
       </footer>
     </div>
 
@@ -694,8 +739,8 @@
         <button type="button" id="adminTabZoomBtn" class="nb-pill flex-1 bg-white px-3 py-1.5 text-[12px] font-extrabold text-ink">Peserta Zoom (<span id="adminZoomCount">0</span>)</button>
       </section>
 
-      <!-- Ringkasan -->
-      <section class="mb-4 grid grid-cols-3 gap-2 text-center">
+      <!-- Ringkasan Target 2027 -->
+      <section id="adminTargetSummary" class="mb-4 grid grid-cols-3 gap-2 text-center">
         <div class="nb-card p-2.5">
           <p class="text-[10px] font-extrabold uppercase text-muted">Total</p>
           <p id="adminStatTotal" class="mt-0.5 text-[16px] font-extrabold text-ink">0</p>
@@ -711,7 +756,7 @@
       </section>
 
       <!-- Link Video Detail & Sinkronisasi Cloud -->
-      <section class="nb-card mb-4 space-y-3 p-3.5">
+      <section id="adminConfigBox" class="nb-card mb-4 space-y-3 p-3.5">
         <div>
           <label for="adminVideoUrlInput" class="mb-1 block text-[11.5px] font-extrabold text-ink">
             Link Video Detail (untuk pesan Chat WA)
@@ -754,8 +799,24 @@
         </div>
       </section>
 
+      <!-- Header Clean Peserta Zoom -->
+      <section id="adminZoomHeaderBox" class="mb-4 hidden space-y-2.5">
+        <div class="nb-card bg-panelBlueSoft/55 p-3.5 text-center">
+          <p class="text-[11px] font-extrabold uppercase tracking-wide text-muted">Total Pendaftar Kelas Zoom</p>
+          <p id="adminZoomTotalBig" class="mt-0.5 text-[24px] font-extrabold leading-tight text-ink">0</p>
+        </div>
+        <button
+          type="button"
+          id="downloadZoomCsvBtn"
+          class="nb-btn flex w-full items-center justify-center gap-2 bg-panelMint px-4 py-2.5 text-[13px] font-extrabold text-ink hover:brightness-95"
+        >
+          <i data-lucide="file-spreadsheet" class="h-4 w-4"></i>
+          Unduh Semua Data ke Spreadsheet (.csv)
+        </button>
+      </section>
+
       <!-- Filter Tab -->
-      <section class="mb-3 flex gap-1.5">
+      <section id="adminTargetFilters" class="mb-3 flex gap-1.5">
         <button type="button" data-admin-filter="all" class="nb-pill flex-1 bg-ink px-2.5 py-1.5 text-[11.5px] font-bold text-white">Semua</button>
         <button type="button" data-admin-filter="pending" class="nb-pill flex-1 bg-white px-2.5 py-1.5 text-[11.5px] font-bold text-ink">Belum Disusun</button>
         <button type="button" data-admin-filter="done" class="nb-pill flex-1 bg-white px-2.5 py-1.5 text-[11.5px] font-bold text-ink">Sudah Disusun</button>
@@ -764,7 +825,7 @@
       <!-- Daftar Kiriman -->
       <section id="adminSubmissionsList" class="space-y-3"></section>
 
-      <div class="mt-5">
+      <div id="adminTargetClearWrap" class="mt-5">
         <button type="button" id="clearAllAdminBtn" class="nb-btn w-full bg-white px-3 py-2 text-[12px] font-bold text-ink hover:bg-red-100">
           Hapus semua data kiriman
         </button>
@@ -908,9 +969,9 @@
       kalenderPdf2027: 'https://istiqmhhhhhhh.lynk.id/p/kalenderplan',
       visionBoardApp: 'https://bertumbuh.online/vision',
       kelasBulananAffiliate: 'https://bertumbuh.online/daftar',
-      kelasAffiliateWaGroupUrl: '', // isi link Grup WhatsApp khusus Kelas Zoom Affiliate
-      posterKelasAffiliate: '', // isi URL gambar poster 4:5 nanti jika sudah siap
-      jadwalKelasAffiliate: '1x / Bulan', // contoh: 'Sabtu, 27 Des • 19.30 WIB'
+      kelasAffiliateWaGroupUrl: 'https://chat.whatsapp.com/B4zsz3hWmlrBdFyoQoi42w?s=cl&p=i&iam=2', // isi link Grup WhatsApp khusus Kelas Zoom Affiliate
+      posterKelasAffiliate: 'https://raw.githubusercontent.com/istiqmhhhhhhh-pixel/landing-um-2027/main/istiqmhhhhhhh-bio/poster-affiliate.webp',
+      jadwalKelasAffiliate: '1 Bulan Sekali • Jumat 19.30 WIB',
       buktiFotos: [
         { label: 'Bukti Komisi', note: 'Screenshot penghasilan affiliate', url: '' },
         { label: 'Sampel Gratis', note: 'Foto produk sampel dari seller', url: '' },
@@ -1195,7 +1256,7 @@
         badgeBg: 'bg-panelGold',
         title: 'Daftar Kelas Zoom Affiliate',
         bodyHtml: `
-          <p class="mb-3.5 text-[12.5px] font-medium leading-relaxed text-muted">
+          <p id="zoomFormIntro" class="mb-3.5 text-[12.5px] font-medium leading-relaxed text-muted">
             Isi data singkatmu di bawah. Setelah klik Daftar, kamu langsung diarahkan ke grup WhatsApp khusus kelas untuk pengingat &amp; link Zoom.
           </p>
 
@@ -1233,6 +1294,24 @@
                 <label class="flex cursor-pointer items-start gap-2.5 rounded-xl border-2 border-ink bg-white p-2.5 transition hover:bg-panelBlueSoft/40">
                   <input type="radio" name="zoomLevel" value="Sudah mulai posting, tapi belum konsisten / belum ada komisi" class="mt-0.5 h-4 w-4 accent-[#2563EB]" />
                   <span class="text-[12.5px] font-semibold leading-snug text-ink">Sudah mulai posting, tapi belum konsisten / belum ada komisi</span>
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <p class="mb-1.5 text-[11.5px] font-bold text-ink">5. Fokus affiliate yang mau dijalani? *</p>
+              <div class="grid grid-cols-3 gap-1.5">
+                <label class="flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border-2 border-ink bg-white px-2 py-2 text-center transition hover:bg-panelBlueSoft/40">
+                  <input type="radio" name="zoomFokus" value="Shopee" required class="h-3.5 w-3.5 accent-[#2563EB]" />
+                  <span class="text-[11.5px] font-bold text-ink">Shopee</span>
+                </label>
+                <label class="flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border-2 border-ink bg-white px-2 py-2 text-center transition hover:bg-panelBlueSoft/40">
+                  <input type="radio" name="zoomFokus" value="TikTok / Lynk.id" class="h-3.5 w-3.5 accent-[#2563EB]" />
+                  <span class="text-[11px] font-bold text-ink">TikTok / Lynk</span>
+                </label>
+                <label class="flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border-2 border-ink bg-white px-2 py-2 text-center transition hover:bg-panelBlueSoft/40">
+                  <input type="radio" name="zoomFokus" value="Semua Affiliate" class="h-3.5 w-3.5 accent-[#2563EB]" />
+                  <span class="text-[11.5px] font-bold text-ink">Semua</span>
                 </label>
               </div>
             </div>
@@ -1283,10 +1362,12 @@
         const email = $('zoomEmailInput').value.trim();
         const levelEl = form.querySelector('input[name="zoomLevel"]:checked');
         const level = levelEl ? levelEl.value : '';
+        const fokusEl = form.querySelector('input[name="zoomFokus"]:checked');
+        const fokus = fokusEl ? fokusEl.value : '';
         const kendala = $('zoomKendalaInput').value.trim();
 
-        if (!nama || !phone || !email || !level) {
-          errEl.textContent = 'Lengkapi Nama, No. HP, Email, dan pilihan status affiliate dulu ya.';
+        if (!nama || !phone || !email || !level || !fokus) {
+          errEl.textContent = 'Lengkapi Nama, No. HP, Email, status affiliate, dan pilihan fokus dulu ya.';
           errEl.classList.remove('hidden');
           return;
         }
@@ -1298,6 +1379,7 @@
           phone,
           email,
           level,
+          fokus,
           kendala: kendala || '-',
           createdAt: new Date().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }),
         };
@@ -1310,6 +1392,7 @@
         $('zoomSuccessText').textContent = waGroupUrl
           ? `Makasih ${nama}! Kamu langsung diarahkan ke Grup WhatsApp khusus kelas ya.`
           : `Makasih ${nama}! Data pendaftaranmu sudah tersimpan.`;
+        $('zoomFormIntro').classList.add('hidden');
         form.classList.add('hidden');
         success.classList.remove('hidden');
         lucide.createIcons();
@@ -2074,6 +2157,15 @@
           : 'nb-pill flex-1 bg-white px-3 py-1.5 text-[12px] font-extrabold text-ink';
       }
 
+      const isZoom = adminTab === 'zoom';
+      $('adminTargetSummary').classList.toggle('hidden', isZoom);
+      $('adminConfigBox').classList.toggle('hidden', isZoom);
+      $('adminTargetFilters').classList.toggle('hidden', isZoom);
+      $('adminTargetClearWrap').classList.toggle('hidden', isZoom);
+      $('adminZoomHeaderBox').classList.toggle('hidden', !isZoom);
+      const zoomBigEl = $('adminZoomTotalBig');
+      if (zoomBigEl) zoomBigEl.textContent = zoomAll.length;
+
       const doneCount = all.filter((i) => !!i.done).length;
       const pendingCount = all.length - doneCount;
       $('adminStatTotal').textContent = all.length;
@@ -2126,6 +2218,7 @@
             </div>
             <div class="mt-2.5 space-y-1 rounded-xl border border-ink/20 bg-slate-50/80 p-2.5 text-[12px]">
               <p><strong class="text-ink">Status:</strong> ${escapeHtml(z.level)}</p>
+              ${z.fokus ? `<p><strong class="text-ink">Fokus:</strong> ${escapeHtml(z.fokus)}</p>` : ''}
               <p><strong class="text-ink">Kendala:</strong> ${escapeHtml(z.kendala || '-')}</p>
             </div>
           </article>
@@ -2291,6 +2384,36 @@
       renderAdminPage();
     });
 
+    $('downloadZoomCsvBtn').addEventListener('click', () => {
+      const list = readZoomRegistrations();
+      if (list.length === 0) {
+        showToast('Belum ada data pendaftar untuk diunduh.');
+        return;
+      }
+      const csvEscape = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const headers = ['Waktu Daftar', 'Nama', 'No. HP', 'Email', 'Status Affiliate', 'Fokus Affiliate', 'Kendala Terbesar'];
+      const rows = list.map((z) => [
+        csvEscape(z.createdAt || ''),
+        csvEscape(z.nama),
+        csvEscape(z.phone),
+        csvEscape(z.email),
+        csvEscape(z.level),
+        csvEscape(z.fokus || '-'),
+        csvEscape(z.kendala || '-'),
+      ].join(','));
+      const csvContent = '\uFEFF' + [headers.map(csvEscape).join(','), ...rows].join('\r\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `peserta-kelas-zoom-${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('File spreadsheet (.csv) diunduh!');
+    });
+
     $('syncAdminNowBtn').addEventListener('click', () => {
       if (getAdminSyncUrl()) {
         pullAdminCloud(false);
@@ -2410,14 +2533,14 @@
         img.src = src;
         img.classList.remove('hidden');
         ph.classList.add('hidden');
-        resetBtn.classList.remove('hidden');
+        if (resetBtn) resetBtn.classList.remove('hidden');
         $('posterFrame').classList.remove('border-dashed', 'p-5');
         $('posterFrame').classList.add('p-0');
       } else {
         img.src = '';
         img.classList.add('hidden');
         ph.classList.remove('hidden');
-        resetBtn.classList.add('hidden');
+        if (resetBtn) resetBtn.classList.add('hidden');
         $('posterFrame').classList.add('border-dashed', 'p-5');
         $('posterFrame').classList.remove('p-0');
       }
@@ -2426,23 +2549,6 @@
     if (LINKS_CONFIG.posterKelasAffiliate) {
       setPosterSrc(LINKS_CONFIG.posterKelasAffiliate);
     }
-
-    $('posterFileInput').addEventListener('change', (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        setPosterSrc(ev.target.result);
-        showToast('Preview poster tampil!');
-      };
-      reader.readAsDataURL(file);
-    });
-
-    $('resetPosterBtn').addEventListener('click', () => {
-      $('posterFileInput').value = '';
-      setPosterSrc(LINKS_CONFIG.posterKelasAffiliate || '');
-      showToast('Poster dikembalikan ke kosong');
-    });
 
     $('shareAffiliateBtn').addEventListener('click', () => {
       const baseUrl = window.location.href.split('#')[0];
@@ -2477,7 +2583,7 @@
           ? 'bg-white text-ink border-ink'
           : (isDone ? 'bg-slate-200 text-muted border-ink/25' : 'bg-slate-50 text-muted border-ink/20');
         return `
-          <div class="flex flex-col items-center justify-center rounded-xl border-2 border-ink px-2 py-2.5 text-center ${cardStyle}">
+          <div class="flex min-w-[96px] shrink-0 snap-start flex-col items-center justify-center rounded-xl border-2 border-ink px-3 py-2.5 text-center ${cardStyle}">
             <p class="text-[13px] font-extrabold leading-tight text-ink">Sesi ${sesi.no}</p>
             <span class="mt-1 inline-block rounded-md border px-1.5 py-0.5 text-[9.5px] font-extrabold uppercase ${badgeStyle}">${sesi.status}</span>
           </div>
@@ -2486,51 +2592,6 @@
     }
 
     renderSessions();
-
-    // ===== GALERI BUKTI ASLI PEMATERI (KOSONGAN + UJI PREVIEW) =====
-    function renderProofGallery() {
-      const grid = $('proofGrid');
-      grid.innerHTML = LINKS_CONFIG.buktiFotos.map((item, idx) => `
-        <div class="flex flex-col">
-          <div class="relative flex aspect-square w-full flex-col items-center justify-center overflow-hidden rounded-xl border-2 border-dashed border-ink/40 bg-slate-50 text-center" id="proofFrame_${idx}">
-            <img id="proofImg_${idx}" src="${item.url || ''}" alt="${escapeHtml(item.label)}" class="${item.url ? '' : 'hidden '}h-full w-full object-cover" />
-            <div id="proofPh_${idx}" class="${item.url ? 'hidden ' : ''}flex flex-col items-center p-2">
-              <i data-lucide="image-plus" class="mb-1.5 h-6 w-6 text-ink/50"></i>
-              <p class="text-[11.5px] font-extrabold leading-tight text-ink">${escapeHtml(item.label)}</p>
-              <p class="mt-0.5 text-[10px] leading-tight text-muted">${escapeHtml(item.note)}</p>
-            </div>
-          </div>
-          <label class="mt-1.5 inline-flex cursor-pointer items-center justify-center gap-1 rounded-lg border border-ink/25 bg-white px-2 py-1 text-[10.5px] font-bold text-ink hover:bg-panelGold/40">
-            <i data-lucide="upload" class="h-3 w-3"></i>
-            <span>Uji foto</span>
-            <input type="file" accept="image/*" class="hidden" data-proof-idx="${idx}" />
-          </label>
-        </div>
-      `).join('');
-
-      grid.querySelectorAll('input[data-proof-idx]').forEach((input) => {
-        input.addEventListener('change', (e) => {
-          const file = e.target.files && e.target.files[0];
-          const idx = input.getAttribute('data-proof-idx');
-          if (!file) return;
-          const reader = new FileReader();
-          reader.onload = (ev) => {
-            const img = $(`proofImg_${idx}`);
-            const ph = $(`proofPh_${idx}`);
-            const frame = $(`proofFrame_${idx}`);
-            img.src = ev.target.result;
-            img.classList.remove('hidden');
-            ph.classList.add('hidden');
-            frame.classList.remove('border-dashed');
-            showToast('Preview foto bukti tampil!');
-          };
-          reader.readAsDataURL(file);
-        });
-      });
-      lucide.createIcons();
-    }
-
-    renderProofGallery();
 
     renderRoute();
     updateSubmissionsBadge();
