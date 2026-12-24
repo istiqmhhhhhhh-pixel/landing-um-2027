@@ -24,6 +24,9 @@ export default {
         const { results } = await env.DB.prepare(
           'SELECT id, created_at, nama, ig, wa, peran, waktu, kapasitas, pilar, target, kondisi, alasan, done FROM submissions ORDER BY id DESC'
         ).all();
+        const { results: zoomRes } = await env.DB.prepare(
+          'SELECT id, created_at, nama, phone, email, level, kendala FROM zoom_registrations ORDER BY id DESC'
+        ).all();
         const cfg = await env.DB.prepare(
           "SELECT value FROM admin_config WHERE key = 'videoBedahUrl'"
         ).first();
@@ -42,7 +45,16 @@ export default {
           alasan: r.alasan || '-',
           done: Boolean(r.done),
         }));
-        return json({ status: 'success', items, videoUrl: cfg?.value || '' });
+        const zoomItems = (zoomRes || []).map((z) => ({
+          id: Number(z.id),
+          createdAt: z.created_at || '',
+          nama: z.nama || '',
+          phone: z.phone || '',
+          email: z.email || '',
+          level: z.level || '',
+          kendala: z.kendala || '-',
+        }));
+        return json({ status: 'success', items, zoomItems, videoUrl: cfg?.value || '' });
       }
 
       if (request.method === 'POST') {
@@ -75,6 +87,30 @@ export default {
             String(rec.alasan || '-'),
             rec.done ? 1 : 0
           ).run();
+          return json({ status: 'success' });
+        }
+
+        if (action === 'zoomCreate' && payload.record) {
+          const z = payload.record;
+          await env.DB.prepare(
+            `INSERT INTO zoom_registrations (id, created_at, nama, phone, email, level, kendala)
+             VALUES (?, ?, ?, ?, ?, ?, ?)`
+          ).bind(
+            Number(z.id || Date.now()),
+            String(z.createdAt || ''),
+            String(z.nama || ''),
+            String(z.phone || ''),
+            String(z.email || ''),
+            String(z.level || ''),
+            String(z.kendala || '-')
+          ).run();
+          return json({ status: 'success' });
+        }
+
+        if (action === 'zoomDelete') {
+          await env.DB.prepare('DELETE FROM zoom_registrations WHERE id = ?')
+            .bind(Number(payload.id))
+            .run();
           return json({ status: 'success' });
         }
 

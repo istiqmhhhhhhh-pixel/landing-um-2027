@@ -448,16 +448,14 @@
 
       <!-- CTA Daftar -->
       <section class="mb-5 space-y-3">
-        <a
-          id="affiliateRegisterLink"
-          href="https://bertumbuh.online/daftar"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="nb-btn flex w-full items-center justify-center gap-2 bg-cta px-4 py-3.5 text-[14.5px] font-extrabold text-white hover:bg-ctaHover"
+        <button
+          id="affiliateRegisterBtn"
+          type="button"
+          class="nb-btn nb-cta-shine flex w-full items-center justify-center gap-2 bg-cta px-4 py-3.5 text-[14.5px] font-extrabold text-white hover:bg-ctaHover"
         >
           Daftar Sesi Bulan Ini (Gratis)
           <i data-lucide="arrow-right" class="h-4 w-4 stroke-[2.5]"></i>
-        </a>
+        </button>
       </section>
 
       <!-- Bukti Asli Pemateri (Slot Galeri 2x2 Kosongan Dulu) -->
@@ -683,11 +681,17 @@
 
       <section class="mb-4 text-center">
         <h1 class="text-[20px] font-extrabold leading-[1.3] tracking-[-0.02em] text-ink sm:text-[22px]">
-          Data Kiriman <span class="hl-word">Target 2027</span>
+          Data Kiriman <span class="hl-word">Admin</span>
         </h1>
         <p class="mt-1.5 text-[12px] font-medium text-muted">
-          Tandai yang sudah disusun di App Vision, salin datanya, atau langsung kirim pemberitahuan via WhatsApp.
+          Tandai yang sudah disusun di App Vision, cek kendala peserta Zoom, atau kirim pemberitahuan via WhatsApp.
         </p>
+      </section>
+
+      <!-- Switch Mode Admin: Target 2027 vs Peserta Zoom -->
+      <section class="mb-3 flex gap-2">
+        <button type="button" id="adminTabTargetBtn" class="nb-pill flex-1 bg-ink px-3 py-1.5 text-[12px] font-extrabold text-white">Target 2027</button>
+        <button type="button" id="adminTabZoomBtn" class="nb-pill flex-1 bg-white px-3 py-1.5 text-[12px] font-extrabold text-ink">Peserta Zoom (<span id="adminZoomCount">0</span>)</button>
       </section>
 
       <!-- Ringkasan -->
@@ -904,6 +908,7 @@
       kalenderPdf2027: 'https://istiqmhhhhhhh.lynk.id/p/kalenderplan',
       visionBoardApp: 'https://bertumbuh.online/vision',
       kelasBulananAffiliate: 'https://bertumbuh.online/daftar',
+      kelasAffiliateWaGroupUrl: '', // isi link Grup WhatsApp khusus Kelas Zoom Affiliate
       posterKelasAffiliate: '', // isi URL gambar poster 4:5 nanti jika sudah siap
       jadwalKelasAffiliate: '1x / Bulan', // contoh: 'Sabtu, 27 Des • 19.30 WIB'
       buktiFotos: [
@@ -1165,6 +1170,154 @@
           navigateTo('#/kelas-affiliate');
         });
       }
+    }
+
+    // Form Daftar Kelas Zoom Affiliate
+    const ZOOM_STORAGE_KEY = 'bio_isti_zoom_v1';
+    function readZoomRegistrations() {
+      try {
+        const raw = localStorage.getItem(ZOOM_STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+    function saveZoomRegistrations(list) {
+      try {
+        localStorage.setItem(ZOOM_STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    function openAffiliateFormModal() {
+      const waGroupUrl = (LINKS_CONFIG.kelasAffiliateWaGroupUrl || '').trim();
+      openModal({
+        badge: 'Gratis • Live Zoom 40m',
+        badgeBg: 'bg-panelGold',
+        title: 'Daftar Kelas Zoom Affiliate',
+        bodyHtml: `
+          <p class="mb-3.5 text-[12.5px] font-medium leading-relaxed text-muted">
+            Isi data singkatmu di bawah. Setelah klik Daftar, kamu langsung diarahkan ke grup WhatsApp khusus kelas untuk pengingat &amp; link Zoom.
+          </p>
+
+          <form id="zoomRegForm" class="space-y-3" novalidate>
+            <div>
+              <label for="zoomNamaInput" class="mb-1 block text-[11.5px] font-bold text-ink">1. Nama *</label>
+              <input id="zoomNamaInput" type="text" required placeholder="Nama panggilan / lengkap"
+                class="nb-input w-full px-3 py-2 text-[13px] font-medium text-ink placeholder:text-muted/50" />
+            </div>
+
+            <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              <div>
+                <label for="zoomPhoneInput" class="mb-1 block text-[11.5px] font-bold text-ink">2. No. HP / WA *</label>
+                <input id="zoomPhoneInput" type="tel" required placeholder="08xxxxxxxxxx"
+                  class="nb-input w-full px-3 py-2 text-[13px] font-medium text-ink placeholder:text-muted/50" />
+              </div>
+              <div>
+                <label for="zoomEmailInput" class="mb-1 block text-[11.5px] font-bold text-ink">3. Email *</label>
+                <input id="zoomEmailInput" type="email" required placeholder="kamu@email.com"
+                  class="nb-input w-full px-3 py-2 text-[13px] font-medium text-ink placeholder:text-muted/50" />
+              </div>
+            </div>
+
+            <div>
+              <p class="mb-1.5 text-[11.5px] font-bold text-ink">4. Sudah mulai affiliate atau belum? *</p>
+              <div class="space-y-2">
+                <label class="flex cursor-pointer items-start gap-2.5 rounded-xl border-2 border-ink bg-white p-2.5 transition hover:bg-panelBlueSoft/40">
+                  <input type="radio" name="zoomLevel" value="Baru banget mau mulai (masih nol)" required class="mt-0.5 h-4 w-4 accent-[#2563EB]" />
+                  <span class="text-[12.5px] font-semibold leading-snug text-ink">Baru banget mau mulai (masih nol)</span>
+                </label>
+                <label class="flex cursor-pointer items-start gap-2.5 rounded-xl border-2 border-ink bg-white p-2.5 transition hover:bg-panelBlueSoft/40">
+                  <input type="radio" name="zoomLevel" value="Sudah daftar, tapi masih bingung bikin konten" class="mt-0.5 h-4 w-4 accent-[#2563EB]" />
+                  <span class="text-[12.5px] font-semibold leading-snug text-ink">Sudah daftar, tapi masih bingung bikin konten</span>
+                </label>
+                <label class="flex cursor-pointer items-start gap-2.5 rounded-xl border-2 border-ink bg-white p-2.5 transition hover:bg-panelBlueSoft/40">
+                  <input type="radio" name="zoomLevel" value="Sudah mulai posting, tapi belum konsisten / belum ada komisi" class="mt-0.5 h-4 w-4 accent-[#2563EB]" />
+                  <span class="text-[12.5px] font-semibold leading-snug text-ink">Sudah mulai posting, tapi belum konsisten / belum ada komisi</span>
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <label for="zoomKendalaInput" class="mb-1 block text-[11.5px] font-bold text-ink">
+                Satu kendala terbesar kamu sekarang? <span class="font-normal text-muted">(opsional)</span>
+              </label>
+              <input id="zoomKendalaInput" type="text"
+                placeholder="Misal: bingung cari produk laris / susah bagi waktu..."
+                class="nb-input w-full px-3 py-2 text-[13px] font-medium text-ink placeholder:text-muted/50" />
+            </div>
+
+            <p id="zoomFormError" class="hidden rounded-xl border-2 border-ink bg-red-100 px-3 py-2 text-[12px] font-bold text-red-900"></p>
+
+            <button type="submit"
+              class="nb-btn nb-cta-shine flex w-full items-center justify-center gap-1.5 bg-cta px-4 py-2.5 text-[14px] font-extrabold text-white hover:bg-ctaHover">
+              Daftar &amp; Gabung Grup WA Kelas
+              <i data-lucide="arrow-right" class="h-4 w-4 stroke-[2.5]"></i>
+            </button>
+          </form>
+
+          <div id="zoomFormSuccess" class="hidden rounded-2xl border-2 border-ink bg-panelMint p-4 text-center shadow-[3px_3px_0_#0F233A]">
+            <h4 class="text-[17px] font-extrabold text-ink">Pendaftaran Berhasil!</h4>
+            <p id="zoomSuccessText" class="mt-1 text-[12.5px] font-semibold text-ink/85"></p>
+            <div class="mt-3.5 space-y-2">
+              <a id="zoomWaGroupBtn" href="${waGroupUrl || '#'}" target="_blank" rel="noopener noreferrer"
+                class="nb-btn flex w-full items-center justify-center gap-1.5 bg-[#25D366] px-4 py-2.5 text-[13.5px] font-extrabold text-ink hover:brightness-95 ${waGroupUrl ? '' : 'hidden'}">
+                <i data-lucide="message-circle" class="h-4 w-4"></i>
+                Masuk Grup WhatsApp Kelas
+              </a>
+              <p id="zoomNoWaNote" class="rounded-xl border border-ink/25 bg-white/80 px-3 py-2 text-[11.5px] font-semibold text-ink ${waGroupUrl ? 'hidden' : ''}">
+                Link Grup WA belum diisi di <code class="font-bold">LINKS_CONFIG.kelasAffiliateWaGroupUrl</code>.
+              </p>
+            </div>
+          </div>
+        `
+      });
+
+      const form = $('zoomRegForm');
+      const success = $('zoomFormSuccess');
+      const errEl = $('zoomFormError');
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nama = $('zoomNamaInput').value.trim();
+        const phone = $('zoomPhoneInput').value.trim();
+        const email = $('zoomEmailInput').value.trim();
+        const levelEl = form.querySelector('input[name="zoomLevel"]:checked');
+        const level = levelEl ? levelEl.value : '';
+        const kendala = $('zoomKendalaInput').value.trim();
+
+        if (!nama || !phone || !email || !level) {
+          errEl.textContent = 'Lengkapi Nama, No. HP, Email, dan pilihan status affiliate dulu ya.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        errEl.classList.add('hidden');
+
+        const record = {
+          id: Date.now(),
+          nama,
+          phone,
+          email,
+          level,
+          kendala: kendala || '-',
+          createdAt: new Date().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }),
+        };
+
+        const list = readZoomRegistrations();
+        list.unshift(record);
+        saveZoomRegistrations(list);
+        postAdminCloud({ action: 'zoomCreate', record });
+
+        $('zoomSuccessText').textContent = waGroupUrl
+          ? `Makasih ${nama}! Kamu langsung diarahkan ke Grup WhatsApp khusus kelas ya.`
+          : `Makasih ${nama}! Data pendaftaranmu sudah tersimpan.`;
+        form.classList.add('hidden');
+        success.classList.remove('hidden');
+        lucide.createIcons();
+
+        if (waGroupUrl) {
+          window.open(waGroupUrl, '_blank', 'noopener,noreferrer');
+        }
+      });
     }
 
     // Form Susun Rencana 2027 Bareng Isti (3-Step Minimalis)
@@ -1789,6 +1942,7 @@
     const ADMIN_VIDEO_URL_KEY = 'bio_isti_admin_video_url_v1';
     const ADMIN_SYNC_URL_KEY = 'bio_isti_admin_sync_url_v1';
     let adminFilter = 'all';
+    let adminTab = 'target';
 
     function getAdminSyncUrl() {
       if (LINKS_CONFIG.adminSyncUrl && LINKS_CONFIG.adminSyncUrl.trim()) {
@@ -1837,6 +1991,16 @@
           });
           const merged = Array.from(byId.values()).sort((a, b) => Number(b.id) - Number(a.id));
           saveSubmissions(merged);
+        }
+        if (Array.isArray(data.zoomItems)) {
+          const localZoom = readZoomRegistrations();
+          const zById = new Map();
+          data.zoomItems.forEach((item) => zById.set(Number(item.id), item));
+          localZoom.forEach((item) => {
+            if (!zById.has(Number(item.id))) zById.set(Number(item.id), item);
+          });
+          const mergedZoom = Array.from(zById.values()).sort((a, b) => Number(b.id) - Number(a.id));
+          saveZoomRegistrations(mergedZoom);
         }
         if (typeof data.videoUrl === 'string' && data.videoUrl.trim()) {
           try { localStorage.setItem(ADMIN_VIDEO_URL_KEY, data.videoUrl.trim()); } catch (e) {}
@@ -1896,6 +2060,20 @@
 
     function renderAdminPage() {
       const all = readSubmissions();
+      const zoomAll = readZoomRegistrations();
+      const zoomCountEl = $('adminZoomCount');
+      if (zoomCountEl) zoomCountEl.textContent = zoomAll.length;
+      const tabTargetBtn = $('adminTabTargetBtn');
+      const tabZoomBtn = $('adminTabZoomBtn');
+      if (tabTargetBtn && tabZoomBtn) {
+        tabTargetBtn.className = adminTab === 'target'
+          ? 'nb-pill flex-1 bg-ink px-3 py-1.5 text-[12px] font-extrabold text-white'
+          : 'nb-pill flex-1 bg-white px-3 py-1.5 text-[12px] font-extrabold text-ink';
+        tabZoomBtn.className = adminTab === 'zoom'
+          ? 'nb-pill flex-1 bg-ink px-3 py-1.5 text-[12px] font-extrabold text-white'
+          : 'nb-pill flex-1 bg-white px-3 py-1.5 text-[12px] font-extrabold text-ink';
+      }
+
       const doneCount = all.filter((i) => !!i.done).length;
       const pendingCount = all.length - doneCount;
       $('adminStatTotal').textContent = all.length;
@@ -1921,6 +2099,49 @@
           ? 'nb-pill flex-1 bg-ink px-2.5 py-1.5 text-[11.5px] font-bold text-white'
           : 'nb-pill flex-1 bg-white px-2.5 py-1.5 text-[11.5px] font-bold text-ink';
       });
+
+      const container = $('adminSubmissionsList');
+      if (adminTab === 'zoom') {
+        if (zoomAll.length === 0) {
+          container.innerHTML = `
+            <div class="nb-card p-6 text-center">
+              <p class="text-[13px] font-bold text-ink">Belum ada pendaftar Kelas Zoom.</p>
+              <p class="mt-1 text-[12px] text-muted">Data pendaftar &amp; kendala mereka akan muncul di sini.</p>
+            </div>
+          `;
+          lucide.createIcons();
+          return;
+        }
+        container.innerHTML = zoomAll.map((z) => `
+          <article class="nb-card bg-white p-3.5">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <p class="text-[14px] font-extrabold text-ink">${escapeHtml(z.nama)}</p>
+                <p class="text-[11.5px] font-bold text-cta">${escapeHtml(z.phone)} • ${escapeHtml(z.email)}</p>
+                <p class="mt-0.5 text-[10.5px] text-muted">${escapeHtml(z.createdAt || '')}</p>
+              </div>
+              <button type="button" data-zoom-delete="${z.id}" class="rounded-lg border border-ink/25 bg-white p-1.5 text-muted hover:bg-red-100 hover:text-red-800" aria-label="Hapus pendaftar">
+                <i data-lucide="trash-2" class="h-3.5 w-3.5"></i>
+              </button>
+            </div>
+            <div class="mt-2.5 space-y-1 rounded-xl border border-ink/20 bg-slate-50/80 p-2.5 text-[12px]">
+              <p><strong class="text-ink">Status:</strong> ${escapeHtml(z.level)}</p>
+              <p><strong class="text-ink">Kendala:</strong> ${escapeHtml(z.kendala || '-')}</p>
+            </div>
+          </article>
+        `).join('');
+        container.querySelectorAll('[data-zoom-delete]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = Number(btn.getAttribute('data-zoom-delete'));
+            saveZoomRegistrations(readZoomRegistrations().filter((i) => i.id !== id));
+            renderAdminPage();
+            postAdminCloud({ action: 'zoomDelete', id });
+            showToast('Data pendaftar dihapus');
+          });
+        });
+        lucide.createIcons();
+        return;
+      }
 
       const filtered = all.filter((item) => {
         if (adminFilter === 'done') return !!item.done;
@@ -2061,6 +2282,16 @@
       }
     });
 
+    $('adminTabTargetBtn').addEventListener('click', () => {
+      adminTab = 'target';
+      renderAdminPage();
+    });
+
+    $('adminTabZoomBtn').addEventListener('click', () => {
+      adminTab = 'zoom';
+      renderAdminPage();
+    });
+
     $('syncAdminNowBtn').addEventListener('click', () => {
       if (getAdminSyncUrl()) {
         pullAdminCloud(false);
@@ -2170,7 +2401,7 @@
 
     // Sync affiliate page links & poster config
     $('affiliateScheduleText').textContent = LINKS_CONFIG.jadwalKelasAffiliate;
-    $('affiliateRegisterLink').href = LINKS_CONFIG.kelasBulananAffiliate;
+    $('affiliateRegisterBtn').addEventListener('click', openAffiliateFormModal);
 
     function setPosterSrc(src) {
       const img = $('posterImg');
