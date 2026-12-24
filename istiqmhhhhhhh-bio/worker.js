@@ -1,4 +1,4 @@
-const HTML_SOURCE_URL = 'https://raw.githubusercontent.com/istiqmhhhhhhh-pixel/landing-um-2027/main/istiqmhhhhhhh-bio/index.html';
+const HTML_SOURCE_URL = 'https://raw.githubusercontent.com/istiqmhhhhhhh-pixel/landing-um-2027/main/istiqmhhhhhhh-bio/index.html?v=966e161';
 
 const JSON_HEADERS = {
   'Content-Type': 'application/json; charset=UTF-8',
