@@ -1,4 +1,4 @@
-import html from './index.html';
+const HTML_SOURCE_URL = 'https://raw.githubusercontent.com/istiqmhhhhhhh-pixel/landing-um-2027/main/istiqmhhhhhhh-bio/index.html';
 
 const JSON_HEADERS = {
   'Content-Type': 'application/json; charset=UTF-8',
@@ -12,7 +12,7 @@ function json(data, status = 200) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
     if (url.pathname === '/api/submissions') {
@@ -111,11 +111,23 @@ export default {
       return json({ status: 'error', message: 'Method not allowed' }, 405);
     }
 
-    return new Response(html, {
-      headers: {
-        'Content-Type': 'text/html; charset=UTF-8',
-        'Cache-Control': 'no-cache',
-      },
-    });
+    const cache = caches.default;
+    const cacheKey = new Request(HTML_SOURCE_URL, { method: 'GET' });
+    let cached = await cache.match(cacheKey);
+    if (!cached) {
+      const upstream = await fetch(HTML_SOURCE_URL);
+      if (!upstream.ok) {
+        return new Response('Gagal memuat halaman.', { status: 502 });
+      }
+      const html = await upstream.text();
+      cached = new Response(html, {
+        headers: {
+          'Content-Type': 'text/html; charset=UTF-8',
+          'Cache-Control': 'public, max-age=60',
+        },
+      });
+      ctx.waitUntil(cache.put(cacheKey, cached.clone()));
+    }
+    return cached;
   },
 };
