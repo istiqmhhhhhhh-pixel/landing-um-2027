@@ -135,6 +135,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 const API_URL = "https://script.google.com/macros/s/AKfycbzSNGjTI5gMJlRD2-JfPPbvDGLOeTor56EzmtsD2_BXDv5vO1OEU0UU7qfoPnbj3iC7XQ/exec";
 const $=id=>document.getElementById(id);
 const nameInput=$("nameSearch"),nameOptions=$("nameOptions"),comboBox=document.querySelector(".combo-box");
+const LAST_USER_KEY="ubMorningLastParticipant";
 let participants=[],selectedParticipantId="";
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function msg(t,cls="error"){$("loginMessage").className="message "+cls;$("loginMessage").textContent=t}
@@ -143,7 +144,7 @@ function setOptionsOpen(open){nameOptions.hidden=!open;nameInput.setAttribute("a
 function renderNameOptions(query=""){
  const normalized=query.trim().toLocaleLowerCase("id");
  const matches=participants.filter(p=>String(p.name).toLocaleLowerCase("id").includes(normalized));
- if(!matches.length){nameOptions.innerHTML='<div class="option-empty" role="option" aria-disabled="true">Nama tidak ditemukan</div>';return}
+ if(!matches.length){nameOptions.innerHTML='<div class="option-empty" role="option" aria-disabled="true">Nama tidak ditemukan. <a href="daftar.html" style="color:#315f8c;font-weight:700;text-decoration:underline">Daftar di sini</a></div>';return}
  nameOptions.innerHTML=matches.map(p=>`<button class="option" type="button" role="option" data-id="${esc(p.id)}">${esc(p.name)}</button>`).join("");
  nameOptions.querySelectorAll("[data-id]").forEach(option=>option.addEventListener("click",()=>chooseParticipant(option.dataset.id)));
 }
@@ -162,6 +163,11 @@ async function loadNames(){
   if(!participants.length){nameInput.placeholder="Belum ada peserta terdaftar";msg("Daftar peserta belum tersedia.");return}
   nameInput.disabled=false;
   nameInput.placeholder="Ketik untuk mencari nama...";
+  const lastId=localStorage.getItem(LAST_USER_KEY);
+  if(lastId&&participants.some(p=>String(p.id)===String(lastId))){
+   chooseParticipant(lastId);
+   msg("Nama terakhir dipilih otomatis. Ketik jika ingin ganti peserta.","success");
+  }
  }catch(e){nameInput.placeholder="Daftar peserta belum tersedia";msg(e.message)}
 }
 nameInput.addEventListener("input",()=>{
@@ -191,14 +197,16 @@ $("toggleNames").addEventListener("click",()=>{
 document.addEventListener("click",event=>{if(!$("participantPicker").contains(event.target))setOptionsOpen(false)});
 $("todayDate").textContent=new Intl.DateTimeFormat("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date());
 $("loginBtn").onclick=async()=>{
- const btn=$("loginBtn");
+ const btn=$("loginBtn"),defaultLabel=btn.innerHTML;
  if(!selectedParticipantId){msg("Cari dan pilih nama peserta terlebih dahulu.");nameInput.focus();return}
  btn.disabled=true;
+ btn.textContent="Memproses absen...";
  try{
   const d=await api("checkin",{id:selectedParticipantId});
+  localStorage.setItem(LAST_USER_KEY,d.participant.id);
   sessionStorage.setItem("ubMorningParticipantId",d.participant.id);
   location.href="checklist.html";
- }catch(e){msg(e.message);btn.disabled=false}
+ }catch(e){msg(e.message);btn.innerHTML=defaultLabel;btn.disabled=false}
 };
 loadNames();
 </script></body></html>
